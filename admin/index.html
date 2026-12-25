@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#04060a">
+<meta name="theme-color" content="#070b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MK Admin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; connect-src https://api.github.com https://tessynav.mznwattar.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>MapKoon Admin</title>
 <link rel="icon" href="/img/rocco.svg" type="image/svg+xml">
+<!-- installable app (MK Admin): the manifest is fetched with the Cloudflare Access cookie (use-credentials), or the sign-in page would answer instead -->
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- MapKoon admin: user reports, beta testers and road hazards.
      Protected at the edge by Cloudflare Access (mapkoon.com/admin*). This file holds no key: the GitHub token is typed in
-     and kept in this browser (localStorage); the reports key (to open the encrypted clips) only for this tab (sessionStorage). -->
+     and kept in this browser (localStorage), like the reports key (to open the encrypted clips), so the installed app (MK Admin) keeps both.
+     "Sync to phone" shows both in a QR code (/admin/#sync=...): the phone saves them and removes them from the address bar at once. -->
 <style>
 :root{--bg:#04060a;--bg2:#080c13;--card:rgba(16,22,32,.62);--line:rgba(120,220,255,.10);--line2:rgba(34,211,238,.32);--text:#eaf6ff;--sub:#8fa3b8;--accent:#22d3ee;--accent2:#7cf0ff;--blue:#3b82f6;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -87,6 +95,16 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;border-radius:18px;
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(34,211,238,.25);border-top-color:var(--accent);animation:sp .8s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+.qr{display:grid;justify-items:center;gap:10px;margin-top:16px;padding:16px;border-radius:16px;border:1px solid var(--line2);background:rgba(4,6,10,.6)}
+.qr svg{width:min(260px,70vw);height:auto;background:#fff;border-radius:10px;padding:10px}
+.qr .note{text-align:center;max-width:420px}
+/* phones and touch screens: thumb-sized targets (44 px), nothing wider than the screen */
+@media (max-width:860px),(pointer:coarse){.btn,.btn.sm,.tab,.seg button,.shot,input[type=search],input[type=text],input[type=password],select{min-height:44px}.btn.sm{padding:8px 12px;font-size:13px}.seg button{padding:8px 12px}.tabs .tab{padding:10px 14px}}
+@media (max-width:600px){.top .logo small{display:none}.kpis{gap:8px;margin:14px 0}.kpi{padding:12px}.kpi b{font-size:22px}.bar{gap:8px}.bar .seg{width:100%;overflow-x:auto}.bar .seg button{flex:1}.bar select,input[type=search]{flex:1 1 100%;min-width:0;width:100%}.bar .sp{display:none}.item{padding:14px}.acts .btn{flex:1 1 auto}.box{padding:18px}.box .row .btn{flex:1 1 auto}.box .row .sp{display:none}.lb .row .btn{min-width:52px}.twrap{max-width:100%}}
+html,body{overflow-x:hidden}
+/* phones: the three tabs side by side, table rows as cards (their buttons always in view, no sideways scrolling) */
+@media (max-width:600px){.tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.tabs .tab{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;font-size:12.5px;line-height:1.25;padding:8px 6px;gap:4px}
+.t thead{display:none}.t,.t tbody,.t tr,.t td{display:block;width:100%}.t tr{padding:12px 14px;border-bottom:1px solid var(--line)}.t tr:last-child{border-bottom:0}.t td,.t tr:last-child td{border:0;padding:3px 0}.t td:last-child{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}.t td:last-child .btn{flex:1 1 auto}.t td[colspan]{text-align:center}.t tbody tr:hover td{background:none}}
 @media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.list{grid-template-columns:1fr}.top{padding:10px 14px;gap:10px}.conn span{display:none}main{padding:16px 14px 50px}.hide-sm{display:none}}
 </style>
 </head>
@@ -154,9 +172,10 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;border-radius:18px;
   <h2 id="setH">Settings</h2>
   <p class="note">Nothing here leaves your browser except to GitHub, Firebase and the MapKoon server.</p>
   <label>GitHub token (stays in this browser)<input type="password" id="sTok" autocomplete="off" spellcheck="false" placeholder="github_pat_… or ghp_…"></label>
-  <label>Reports key: opens the encrypted clips (64 hex characters, forgotten when this tab closes)<input type="password" id="sKey" autocomplete="off" spellcheck="false" placeholder="optional"></label>
+  <label>Reports key: opens the encrypted clips (64 hex characters, stays in this browser)<input type="password" id="sKey" autocomplete="off" spellcheck="false" placeholder="optional"></label>
   <label>App PIN to put in beta invites (optional)<input type="text" id="sPin" inputmode="numeric" maxlength="8" placeholder="leave empty to leave it out"></label>
-  <div class="row"><button class="btn warn" id="sForget">Forget all</button><span class="sp"></span><button class="btn" id="sCancel">Cancel</button><button class="btn pri" id="sSave">Save &amp; connect</button></div>
+  <div class="qr" id="qrBox" hidden><div id="qrImg"></div><p class="note"><b style="color:var(--text)">Scan with your phone's camera.</b> It opens MK Admin with your GitHub token and reports key already saved; add it to the home screen from Chrome's menu. Sign in to mapkoon.com/admin on the phone first (Cloudflare Access), or the sign-in page drops the code. Anyone who sees this code gets both keys: it hides itself after 60 seconds.</p></div>
+  <div class="row"><button class="btn warn" id="sForget">Forget all</button><button class="btn" id="sQr">📱 Sync to Phone (QR)</button><span class="sp"></span><button class="btn" id="sCancel">Cancel</button><button class="btn pri" id="sSave">Save &amp; connect</button></div>
 </div></div>
 
 <!-- confirm -->
@@ -178,7 +197,7 @@ var LIFE={police:60,accident:120,jam:30,stand:30,breakdown:60,fog:120,rain:120,w
 var KIND_ICON={police:'🚓',accident:'💥',jam:'🚗',stand:'⛔',closed:'🚧',lane:'↔️',works:'🦺',breakdown:'🛻',pothole:'🕳️',hazard:'⚠️',ice:'🧊',fog:'🌫️',flood:'🌊',rain:'🌧️',wind:'💨'};
 var KIND_NAME={bug:'Something went wrong',route:'Wrong route',map:'Map error',idea:'Idea',moment:'Moment while driving'};
 var $=function(id){return document.getElementById(id);};
-var S={tok:ls('mk_admin_gh'),key:ss('mk_admin_rkey'),pin:ls('mk_admin_pin'),issues:[],haz:[],spots:null,tab:'reports',rState:'open',bState:'all',hState:'active',hKind:'',blobs:{}};
+var S={tok:ls('mk_admin_gh'),key:ls('mk_admin_rkey')||ss('mk_admin_rkey'),pin:ls('mk_admin_pin'),issues:[],haz:[],spots:null,tab:'reports',rState:'open',bState:'all',hState:'active',hKind:'',blobs:{}};
 function ls(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
 function ss(k){try{return sessionStorage.getItem(k)||'';}catch(e){return '';}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -359,14 +378,14 @@ function show(tab){S.tab=tab;[].forEach.call(document.querySelectorAll('.tab'),f
   if(tab==='haz'&&!S.hazLoaded){S.hazLoaded=true;loadHaz();}}
 [].forEach.call(document.querySelectorAll('.tab'),function(t){t.onclick=function(){show(t.dataset.tab);};});
 function openSet(){$('sTok').value=S.tok;$('sKey').value=S.key;$('sPin').value=S.pin;$('set').classList.add('on');$('sTok').focus();}
-$('openSet').onclick=openSet;$('gateSet').onclick=openSet;$('sCancel').onclick=function(){$('set').classList.remove('on');};
+$('openSet').onclick=openSet;$('gateSet').onclick=openSet;$('sCancel').onclick=function(){hideQr();$('set').classList.remove('on');};
 $('sSave').onclick=function(){var t=$('sTok').value.trim(),k=$('sKey').value.trim(),p=$('sPin').value.trim();
   if(k&&!/^[0-9a-f]{64}$/i.test(k)){toast('The reports key is 64 hex characters.',true);return;}
-  try{t?localStorage.setItem('mk_admin_gh',t):localStorage.removeItem('mk_admin_gh');k?sessionStorage.setItem('mk_admin_rkey',k):sessionStorage.removeItem('mk_admin_rkey');p?localStorage.setItem('mk_admin_pin',p):localStorage.removeItem('mk_admin_pin');}catch(e){}
-  S.tok=t;S.key=k;S.pin=p;$('set').classList.remove('on');load();};
-$('sForget').onclick=function(){try{['mk_admin_gh','mk_admin_pin','mk_admin_fb'].forEach(function(k){localStorage.removeItem(k);});sessionStorage.removeItem('mk_admin_rkey');}catch(e){}
-  S.tok=S.key=S.pin='';S.issues=[];$('set').classList.remove('on');load();toast('Everything forgotten on this browser');};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){['set','ask'].forEach(function(id){$(id).classList.remove('on');});$('lbX').onclick();}});
+  try{t?localStorage.setItem('mk_admin_gh',t):localStorage.removeItem('mk_admin_gh');k?localStorage.setItem('mk_admin_rkey',k):localStorage.removeItem('mk_admin_rkey');sessionStorage.removeItem('mk_admin_rkey');p?localStorage.setItem('mk_admin_pin',p):localStorage.removeItem('mk_admin_pin');}catch(e){}
+  S.tok=t;S.key=k;S.pin=p;hideQr();$('set').classList.remove('on');load();};
+$('sForget').onclick=function(){try{['mk_admin_gh','mk_admin_rkey','mk_admin_pin','mk_admin_fb'].forEach(function(k){localStorage.removeItem(k);});sessionStorage.removeItem('mk_admin_rkey');}catch(e){}
+  S.tok=S.key=S.pin='';S.issues=[];hideQr();$('set').classList.remove('on');load();toast('Everything forgotten on this browser');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){hideQr();['set','ask'].forEach(function(id){$(id).classList.remove('on');});$('lbX').onclick();}});
 $('refresh').onclick=function(){S.blobs={};S.hazLoaded=false;load();if(S.tab==='haz'){S.hazLoaded=true;loadHaz();}};
 function conn(on,t){$('conn').classList.toggle('on',on);$('conn').querySelector('span').textContent=t;}
 function load(){show(S.tab);
@@ -374,6 +393,31 @@ function load(){show(S.tab);
   conn(false,'Loading…');$('rList').innerHTML='<div class="empty glass"><span class="spin"></span></div>';
   loadIssues().then(function(a){S.issues=a;conn(true,'GitHub connected · '+a.length+' issues');renderReports();renderBeta();}).catch(function(e){conn(false,'GitHub error');$('rList').innerHTML='<div class="empty glass"><b>Couldn\'t load the reports</b>'+esc(e.message)+'</div>';toast(e.message,true);});
   loadSpots();}
+/* ---------- 1-scan phone sync: the Settings QR opens /admin/#sync=<base64url {t:token,k:key}> ---------- */
+function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4) s+='=';return decodeURIComponent(escape(atob(s)));}
+var qrT=0;
+function hideQr(){clearTimeout(qrT);$('qrBox').hidden=true;$('qrImg').innerHTML='';$('sQr').textContent='📱 Sync to Phone (QR)';}
+function qrLib(){return window.qrcode?Promise.resolve(window.qrcode):new Promise(function(ok,no){var s=document.createElement('script');s.src='qrcode.js';s.onload=function(){ok(window.qrcode);};s.onerror=function(){no(new Error('The QR code maker did not load.'));};document.head.appendChild(s);});}
+$('sQr').onclick=function(){if(!$('qrBox').hidden){hideQr();return;}
+  var t=$('sTok').value.trim(),k=$('sKey').value.trim();
+  if(!t){toast('Add the GitHub token first.',true);return;}
+  if(k&&!/^[0-9a-f]{64}$/i.test(k)){toast('The reports key is 64 hex characters.',true);return;}
+  var url=location.origin+location.pathname+'#sync='+b64u(JSON.stringify(k?{t:t,k:k}:{t:t}));
+  qrLib().then(function(q){var c=q(0,'L');c.addData(url);c.make();var n=c.getModuleCount(),m=4,d='';
+    for(var y=0;y<n;y++) for(var x=0;x<n;x++) if(c.isDark(y,x)) d+='M'+(x+m)+' '+(y+m)+'h1v1h-1z';
+    $('qrImg').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" shape-rendering="crispEdges" role="img" aria-label="QR code to sync this admin to a phone"><path fill="#fff" d="M0 0h'+(n+2*m)+'v'+(n+2*m)+'H0z"/><path fill="#05080d" d="'+d+'"/></svg>';
+    $('qrBox').hidden=false;$('sQr').textContent='Hide QR';$('qrBox').scrollIntoView({block:'nearest',behavior:'smooth'});
+    clearTimeout(qrT);qrT=setTimeout(hideQr,60000);}).catch(function(e){toast(e.message,true);});};
+(function(){var m=/(?:^#|&)sync=([A-Za-z0-9_-]+)/.exec(location.hash||'');if(!m) return;
+  /* strip it from the address bar (and this page's history entry) before anything else */
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  var o=null;try{o=JSON.parse(unb64u(m[1]));}catch(e){}
+  var t=o&&typeof o.t==='string'?o.t.trim():'',k=o&&typeof o.k==='string'?o.k.trim():'';
+  if(!t||/\s/.test(t)||(k&&!/^[0-9a-f]{64}$/i.test(k))){setTimeout(function(){toast('That sync code could not be read. Show a new QR code in Settings.',true);},0);return;}
+  try{localStorage.setItem('mk_admin_gh',t);if(k){localStorage.setItem('mk_admin_rkey',k);sessionStorage.setItem('mk_admin_rkey',k);}}catch(e){}
+  S.tok=t;if(k) S.key=k;setTimeout(function(){toast('Synced: GitHub token'+(k?' and reports key':'')+' saved on this phone');},0);})();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
 var h=(location.hash||'').slice(1);if(h==='beta'||h==='haz'||h==='reports') S.tab=h;
 load();
 })();
