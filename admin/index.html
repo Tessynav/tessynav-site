@@ -89,7 +89,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;border-radius:18px;
 .box .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
 .lb{position:fixed;inset:0;z-index:55;background:rgba(2,4,8,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
 .lb.on{display:flex}.lb video{width:min(640px,96vw);max-width:96vw;max-height:84vh;border-radius:12px;box-shadow:0 0 0 1px var(--line2);background:#000}.lb img[hidden],.lb video[hidden]{display:none}.lb img{max-width:96vw;max-height:84vh;border-radius:12px;box-shadow:0 0 0 1px var(--line2)}
-.lb .cap{color:var(--sub);font-size:13px}
+.lb .row{flex-wrap:wrap;justify-content:center}.lb a[hidden]{display:none}.lb .cap{color:var(--sub);font-size:13px}
 .gate{max-width:620px;margin:40px auto;border-radius:24px;padding:30px}
 .gate ol{color:#d6e4f0;padding-left:20px}.gate li{margin:6px 0}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(34,211,238,.25);border-top-color:var(--accent);animation:sp .8s linear infinite;display:inline-block}
@@ -184,7 +184,7 @@ html,body{overflow-x:hidden}
   <div class="row"><button class="btn" id="askNo">Cancel</button><button class="btn pri" id="askYes">Yes</button></div>
 </div></div>
 
-<div class="lb" id="lb"><img id="lbImg" alt=""><video id="lbVid" controls playsinline muted loop hidden></video><div class="cap" id="lbCap"></div><div class="row" style="display:flex;gap:8px"><button class="btn sm" id="lbPrev">◀</button><button class="btn sm" id="lbPlay">⏯</button><button class="btn sm" id="lbNext">▶</button><button class="btn sm" id="lbX">Close ✕</button></div></div>
+<div class="lb" id="lb"><img id="lbImg" alt=""><video id="lbVid" controls playsinline muted loop hidden></video><div class="cap" id="lbCap"></div><div class="row" style="display:flex;gap:8px"><a class="btn sm pri" id="lbDl" hidden>⬇ Download video</a><button class="btn sm" id="lbPrev">◀</button><button class="btn sm" id="lbPlay">⏯</button><button class="btn sm" id="lbNext">▶</button><button class="btn sm" id="lbX">Close ✕</button></div></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -203,7 +203,7 @@ function ss(k){try{return sessionStorage.getItem(k)||'';}catch(e){return '';}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function ago(t){var s=(Date.now()-t)/1000,f=s<0?'in ':'',a=Math.abs(s),x=a<60?Math.round(a)+' s':a<3600?Math.round(a/60)+' min':a<86400?Math.round(a/3600)+' h':Math.round(a/86400)+' d';return s<0?f+x:x+' ago';}
 function when(t){return new Date(t).toLocaleString('en-CA',{timeZone:'America/Montreal',dateStyle:'medium',timeStyle:'short'});}
-var toastT;function toast(t,bad){var e=$('toast');e.textContent=t;e.style.color=bad?'#fecdd3':'';e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on');},3600);}
+var toastT;function toast(t,bad,ms){var e=$('toast');e.textContent=t;e.style.color=bad?'#fecdd3':'';e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on');},ms||3600);}
 function ask(title,text){return new Promise(function(res){$('askH').textContent=title;$('askP').textContent=text;$('ask').classList.add('on');
   $('askYes').onclick=function(){$('ask').classList.remove('on');res(true);};$('askNo').onclick=function(){$('ask').classList.remove('on');res(false);};$('askYes').focus();});}
 
@@ -252,7 +252,7 @@ function renderReports(){var R=reports(),q=$('rQ').value.trim().toLowerCase(),k=
       '<div class="chips"><span class="chip '+(r.state==='open'?'open':'closed')+'">'+(r.state==='open'?'● Open':'✓ Resolved')+'</span><span class="chip" title="'+esc(when(r.created))+'">🕒 '+esc(ago(r.created))+'</span>'+(r.comments?'<span class="chip">💬 '+r.comments+'</span>':'')+tags.map(function(l){return '<span class="chip">'+esc(l)+'</span>';}).join('')+'</div>'+
       (r.msg?'<p class="msg">'+esc(r.msg)+'</p>':'<p class="msg none">No message</p>')+
       '<dl class="meta">'+[['Build',m.Build],['Device',dev],['Screen',m.Screen],['GPS',m.GPS],['Route',m.Route],['Tester',m.Tester],['Language',m.Language],['Position',r.pos?r.pos.lat.toFixed(5)+', '+r.pos.lon.toFixed(5):'not shared']].filter(function(x){return x[1]&&x[1]!=='—';}).map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'</dl>'+
-      ((r.shots.length||r.clip)?'<div class="shots">'+r.shots.map(function(s,j){return '<button class="shot" data-shot="'+j+'" aria-label="'+(s.auto?'Automatic snapshot':'Screenshot')+'">'+(s.auto?'auto':'…')+'</button>';}).join('')+(r.clip?'<button class="shot clip" data-clip="1">▶ '+r.clip+' s clip</button>':'')+'</div>':'')+
+      ((r.shots.length||r.clip)?'<div class="shots">'+r.shots.map(function(s,j){return '<button class="shot" data-shot="'+j+'" aria-label="'+(s.auto?'Automatic snapshot':'Screenshot')+'">'+(s.auto?'auto':'…')+'</button>';}).join('')+(r.clip?'<button class="shot clip" data-clip="1">▶ clip</button>':'')+'</div>':'')+
       '<div class="acts">'+(r.pos?'<a class="btn pri sm" target="_blank" rel="noopener" href="'+APP+'#'+r.pos.lat.toFixed(6)+','+r.pos.lon.toFixed(6)+'">🗺 Inspect in 3D Map</a>':'<button class="btn sm" disabled title="The driver did not share the position">🗺 No GPS</button>')+
       (r.state==='open'?'<button class="btn ok sm" data-close="1">✓ Mark Resolved</button>':'<button class="btn sm" data-open="1">↺ Reopen</button>')+
       '<a class="btn sm" target="_blank" rel="noopener" href="'+esc(r.url)+'">GitHub ↗</a></div></article>';}).join('');
@@ -265,32 +265,78 @@ function blob(repo,path){var k=repo+'/'+path;if(S.blobs[k]) return S.blobs[k];
 function loadShot(b){var r=rOf(b),s=r&&r.shots[+b.dataset.shot];if(!s) return;
   blob(s.repo,s.path).then(function(u){b.style.backgroundImage='url("'+u+'")';b.textContent='';b.dataset.url=u;}).catch(function(){b.textContent='not found';});}
 
-/* the encrypted copy (tessynav-reports, r/YYYY-MM/DD/HHMMSS-kind-NUM.json): AES-GCM + gzip, opened with the reports key */
+/* the encrypted copy (tessynav-reports, r/YYYY-MM/DD/HHMMSS-kind-NUM.json, or .enc / .bin), opened with the reports key */
 function sealed(r){var days=[0,1].map(function(d){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montreal',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(r.created+d*864e5)),g=function(t){return p.filter(function(x){return x.type===t;})[0].value;};return 'r/'+g('year')+'-'+g('month')+'/'+g('day');});
-  function tryDay(i){if(i>=days.length) return Promise.reject(new Error('The encrypted copy of #'+r.n+' was not found.'));
-    return gh('/repos/'+REPORTS_REPO+'/contents/'+days[i]).then(function(a){var f=(a||[]).filter(function(x){return new RegExp('-'+r.n+'\\.json$').test(x.name);})[0];return f?f.path:tryDay(i+1);},function(){return tryDay(i+1);});}
-  return tryDay(0).then(function(p){return gh('/repos/'+REPORTS_REPO+'/contents/'+p,{accept:'application/vnd.github.raw',raw:true});}).then(function(x){return x.json();}).then(function(env){
-    var kb=new Uint8Array(S.key.match(/../g).map(function(h){return parseInt(h,16);})),ub=function(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i);return u;};
-    return crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(env.iv)},k,ub(env.data));}).catch(function(){throw new Error('The reports key does not open this copy.');})
-      .then(function(pt){return env.gz?new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(pt);}).then(JSON.parse);});}
+  /* a folder that isn't there and a token that can't see the repository both answer 404: ask for the repository itself to tell them apart */
+  function none(){return gh('/repos/'+REPORTS_REPO).then(function(){throw new Error('The encrypted copy of #'+r.n+' was not found.');},function(){throw new Error('The GitHub token cannot read '+REPORTS_REPO+'. Give it Contents: read there.');});}
+  function tryDay(i){if(i>=days.length) return none();
+    return gh('/repos/'+REPORTS_REPO+'/contents/'+days[i]).catch(function(){return [];}).then(function(a){var f=(a||[]).filter(function(x){return new RegExp('-'+r.n+'\\.(json|enc|bin)$').test(x.name);})[0];return f?f.path:tryDay(i+1);});}
+  return tryDay(0).then(function(p){return gh('/repos/'+REPORTS_REPO+'/contents/'+p,{accept:'application/vnd.github.raw',raw:true});}).then(function(x){return x.arrayBuffer();}).then(function(b){return unseal(new Uint8Array(b),S.key);});}
+function ub64(s){s=String(s).replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');while(s.length%4) s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i);return u;}
+/* two layouts: the server's JSON {v,gz,iv,data} (base64), or plain bytes [12-byte IV][AES-GCM ciphertext and its 16-byte tag]. Inside: the report (JSON,
+   gzipped or not), or the video itself. Gives back the report, always with a clip list */
+function unseal(u,hex){var iv,ct,env=null;
+  if(u[0]===123||(u[0]===239&&u[3]===123)) try{env=JSON.parse(new TextDecoder().decode(u));}catch(e){}
+  try{if(env&&env.iv&&env.data){iv=ub64(env.iv);ct=ub64(env.data);}else{iv=u.slice(0,12);ct=u.slice(12);}}catch(e){return Promise.reject(new Error('This copy is damaged (base64).'));}
+  if(iv.length!==12) return Promise.reject(new Error('This copy is damaged (its IV is '+iv.length+' bytes, not 12).'));
+  if(ct.length<17) return Promise.reject(new Error('This copy is damaged (too short).'));
+  var kb=new Uint8Array(hex.match(/../g).map(function(h){return parseInt(h,16);}));
+  return crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct);})
+    .catch(function(){/* (AES-GCM checks the key and every byte at once: a complete copy that doesn't open means another key) */
+      var e=new Error('Saved key (prefix: '+hex.slice(0,4)+') does not match this clip — paste the current 64-char REPORTS_KEY in ⚙ Settings');e.key=true;throw e;})
+    .then(function(pt){var p=new Uint8Array(pt);return p[0]===31&&p[1]===139?new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function(x){return new Uint8Array(x);}):p;})
+    .then(function(p){if(vidType(p)) return {clip:[{bytes:p}]};try{return JSON.parse(new TextDecoder().decode(p));}catch(e){throw new Error('Opened, but the content is not a report or a video.');}});}
+/* what a video really is, from its first bytes (not from its label): WebM or MP4 */
+function vidType(u){return u[0]===0x1A&&u[1]===0x45&&u[2]===0xDF&&u[3]===0xA3?'video/webm':u[4]===0x66&&u[5]===0x74&&u[6]===0x79&&u[7]===0x70?'video/mp4':'';}
 function playClip(r,btn){if(!/^[0-9a-f]{64}$/i.test(S.key)){toast('Add the reports key in Settings to open clips.',true);openSet();return;}
-  btn.innerHTML='<span class="spin"></span>';sealed(r).then(function(o){btn.textContent='▶ '+r.clip+' s clip';var c=clipParts(o.clip);
-    if(c.video){lbVideo(c.video,'Clip · report #'+r.n);return;}
-    if(!c.frames.length){toast('This copy has no clip frames.',true);return;}lightbox(c.frames,'Clip · report #'+r.n,true);}).catch(function(e){btn.textContent='▶ '+r.clip+' s clip';toast(e.message,true);});}
+  var lbl=btn.textContent;btn.innerHTML='<span class="spin"></span>';sealed(r).then(function(o){btn.textContent=lbl;var c=clipParts(o.clip),cap='Clip · report #'+r.n;
+    if(c.video){lbVideo(c.video,cap,c.frames,'mapkoon-report-'+r.n);return;}
+    if(!c.frames.length){toast('This copy has no clip.',true);return;}
+    btn.innerHTML='<span class="spin"></span>';return framesVideo(c.frames).catch(function(){return null;}).then(function(v){btn.textContent=lbl;
+      if(v) lbVideo(v,cap,c.frames,'mapkoon-report-'+r.n);else lightbox(c.frames,cap,true);});}).catch(function(e){btn.textContent=lbl;toast(e.message,true,e.key?12000:0);});}
 
-/* a clip is either pictures (data:image/jpeg|png|webp, one per second) or a video (data:video/webm|mp4, as a string or
-   {type,data} with base64 data); a video is turned into a blob: URL (the page's CSP allows media from blob: only) */
+/* a clip sent as pictures (one per second) made into a real video, to play and download: each picture is redrawn as WebP, whose content is one VP8 frame, and
+   the frames are wrapped in a WebM file. A browser that can't write WebP shows the pictures one by one instead */
+function framesVideo(frames){var cv=document.createElement('canvas'),g=cv.getContext('2d'),out=[];
+  function next(i){if(i>=frames.length) return Promise.resolve(webm(out,cv.width,cv.height,1000));
+    return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=frames[i];}).then(function(im){
+      if(!i){cv.width=im.naturalWidth&~1;cv.height=im.naturalHeight&~1;}
+      g.drawImage(im,0,0,cv.width,cv.height);var u=cv.toDataURL('image/webp',.88);if(!/^data:image\/webp/.test(u)) throw new Error('no WebP');
+      out.push(vp8(ub64(u.slice(u.indexOf(',')+1))));return next(i+1);});}
+  return next(0);}
+function vp8(u){var d=new DataView(u.buffer);for(var p=12;p+8<=u.length;){var n=d.getUint32(p+4,true);if(d.getUint32(p)===0x56503820) return u.subarray(p+8,p+8+n);p+=8+n+(n&1);}throw new Error('no VP8');}
+function webm(fr,w,h,ms){
+  function cat(a){var n=0,o;a.forEach(function(x){n+=x.length;});o=new Uint8Array(n);n=0;a.forEach(function(x){o.set(x,n);n+=x.length;});return o;}
+  function num(n,l){var o=[];for(var i=l-1;i>=0;i--) o.push(Math.floor(n/Math.pow(256,i))%256);return o;}
+  function el(id,b){b=typeof b==='number'?num(b,4):typeof b==='string'?b.split('').map(function(c){return c.charCodeAt(0);}):b;var i=[];for(;id;id=Math.floor(id/256)) i.unshift(id%256);
+    var z=num(b.length,8);z[0]=1;return cat([i,z,b]);}
+  var dur=new Uint8Array(8);new DataView(dur.buffer).setFloat64(0,fr.length*ms);
+  var info=el(0x1549A966,cat([el(0x2AD7B1,1000000),el(0x4489,dur),el(0x4D80,'MapKoon'),el(0x5741,'MapKoon')]));
+  var trk=el(0x1654AE6B,el(0xAE,cat([el(0xD7,1),el(0x73C5,1),el(0x83,1),el(0x86,'V_VP8'),el(0x23E383,ms*1e6),el(0xE0,cat([el(0xB0,w),el(0xBA,h)]))])));
+  var cl=fr.map(function(f,i){return el(0x1F43B675,cat([el(0xE7,i*ms),el(0xA3,cat([[0x81,0,0,0x80],f]))]));});
+  function cues(at){return el(0x1C53BB6B,cat(cl.map(function(c,i){var p=at;at+=c.length;return el(0xBB,cat([el(0xB3,i*ms),el(0xB7,cat([el(0xF7,1),el(0xF1,p)]))]));})));}
+  var head=info.length+trk.length,cu=cues(head+cues(0).length);
+  return cat([el(0x1A45DFA3,cat([el(0x4286,1),el(0x42F7,1),el(0x42F2,4),el(0x42F3,8),el(0x4282,'webm'),el(0x4287,2),el(0x4285,2)])),el(0x18538067,cat([info,trk,cu].concat(cl)))]);}
+
+/* a clip: pictures (data:image/..., one per second), a video (data:video/webm|mp4, {type,data} in base64, or the bytes), or both: the video, and the
+   pictures for a browser that can't play it. The video becomes a blob: URL (the page's CSP allows media from blob: only) */
 function clipParts(c){c=Array.isArray(c)?c:(c?[c]:[]);var frames=[],video=null;
-  c.forEach(function(x){if(x&&typeof x==='object'&&typeof x.data==='string') x=/^data:/.test(x.data)?x.data:'data:'+(x.type||x.mime||'video/webm')+';base64,'+x.data;
+  c.forEach(function(x){if(x&&x.bytes){video=video||x.bytes;return;}
+    if(x&&typeof x==='object'&&typeof x.data==='string') x=/^data:/.test(x.data)?x.data:'data:'+(x.type||x.mime||'video/webm')+';base64,'+x.data;
     if(typeof x!=='string') return;
     if(/^data:image\/(jpeg|png|webp);base64,/.test(x)) frames.push(x);
-    else if(!video&&/^data:video\/(webm|mp4)[^,]*;base64,/.test(x)) video=x;});
+    else if(!video&&/^data:video\//.test(x)) try{video=ub64(x.slice(x.indexOf(';base64,')+8));}catch(e){}});
   return {frames:frames,video:video};}
-function lbVideo(d,cap){var m=/^data:([^;,]+)[^,]*;base64,(.*)$/.exec(d),b=atob(m[2].replace(/\s+/g,'')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
-  var v=$('lbVid');lbStopVid();LB.f=[];LB.cap=cap;v.src=LB.url=URL.createObjectURL(new Blob([u],{type:m[1]}));
+function lbVideo(u,cap,frames,name){var type=vidType(u)||'video/webm',v=$('lbVid'),d=$('lbDl');lbStopVid();clearInterval(LB.t);LB.t=0;LB.f=[];LB.cap=cap;
+  LB.url=URL.createObjectURL(new Blob([u],{type:type}));d.href=LB.url;d.download=name+(type==='video/mp4'?'.mp4':'.webm');d.hidden=false;
   $('lbImg').hidden=true;v.hidden=false;['lbPrev','lbNext'].forEach(function(id){$(id).hidden=true;});$('lbCap').textContent=cap;$('lb').classList.add('on');
-  v.onerror=function(){toast('This browser cannot play the clip ('+m[1]+').',true);};var p=v.play();if(p&&p.catch) p.catch(function(){});}
-function lbStopVid(){var v=$('lbVid');v.pause();v.removeAttribute('src');v.load();v.hidden=true;if(LB.url){URL.revokeObjectURL(LB.url);LB.url='';}
+  v.onerror=function(){if(!LB.url) return;
+    if(frames&&frames.length){v.hidden=true;$('lbImg').hidden=false;['lbPrev','lbNext'].forEach(function(id){$(id).hidden=false;});LB.f=frames;LB.i=0;LB.cap=cap+' · pictures (this browser cannot play the video)';lbShow();LB.t=setInterval(function(){LB.i=(LB.i+1)%LB.f.length;lbShow();},1000);}
+    else $('lbCap').textContent=cap+' · this browser cannot play it here: download it below';};
+  /* (a recorded WebM doesn't say how long it is: jumping to its end makes the browser find out, then back to the start) */
+  v.onloadedmetadata=function(){if(v.duration!==Infinity) return;var back=function(){if(v.duration===Infinity) return;v.removeEventListener('durationchange',back);v.currentTime=0;};v.addEventListener('durationchange',back);v.currentTime=1e7;};
+  v.src=LB.url;var p=v.play();if(p&&p.catch) p.catch(function(){});}
+function lbStopVid(){var v=$('lbVid'),u=LB.url;LB.url='';v.onerror=v.onloadedmetadata=null;v.pause();if(u){v.removeAttribute('src');v.load();URL.revokeObjectURL(u);}v.hidden=true;$('lbDl').hidden=true;$('lbDl').removeAttribute('href');
   $('lbImg').hidden=false;['lbPrev','lbNext'].forEach(function(id){$(id).hidden=false;});}
 /* lightbox (pictures and clip frames) */
 var LB={f:[],i:0,t:0,cap:'',url:''};
@@ -394,7 +440,7 @@ function show(tab){S.tab=tab;[].forEach.call(document.querySelectorAll('.tab'),f
 [].forEach.call(document.querySelectorAll('.tab'),function(t){t.onclick=function(){show(t.dataset.tab);};});
 function openSet(){$('sTok').value=S.tok;$('sKey').value=S.key;$('sPin').value=S.pin;$('set').classList.add('on');$('sTok').focus();}
 $('openSet').onclick=openSet;$('gateSet').onclick=openSet;$('sCancel').onclick=function(){hideQr();$('set').classList.remove('on');};
-$('sSave').onclick=function(){var t=$('sTok').value.trim(),k=$('sKey').value.trim(),p=$('sPin').value.trim();
+$('sSave').onclick=function(){var t=$('sTok').value.trim(),k=$('sKey').value.replace(/\s+/g,''),p=$('sPin').value.trim();
   if(k&&!/^[0-9a-f]{64}$/i.test(k)){toast('The reports key is 64 hex characters.',true);return;}
   try{t?localStorage.setItem('mk_admin_gh',t):localStorage.removeItem('mk_admin_gh');k?localStorage.setItem('mk_admin_rkey',k):localStorage.removeItem('mk_admin_rkey');sessionStorage.removeItem('mk_admin_rkey');p?localStorage.setItem('mk_admin_pin',p):localStorage.removeItem('mk_admin_pin');}catch(e){}
   S.tok=t;S.key=k;S.pin=p;hideQr();$('set').classList.remove('on');load();};
@@ -415,7 +461,7 @@ var qrT=0;
 function hideQr(){clearTimeout(qrT);$('qrBox').hidden=true;$('qrImg').innerHTML='';$('sQr').textContent='📱 Sync to Phone (QR)';}
 function qrLib(){return window.qrcode?Promise.resolve(window.qrcode):new Promise(function(ok,no){var s=document.createElement('script');s.src='qrcode.js';s.onload=function(){ok(window.qrcode);};s.onerror=function(){no(new Error('The QR code maker did not load.'));};document.head.appendChild(s);});}
 $('sQr').onclick=function(){if(!$('qrBox').hidden){hideQr();return;}
-  var t=$('sTok').value.trim(),k=$('sKey').value.trim();
+  var t=$('sTok').value.trim(),k=$('sKey').value.replace(/\s+/g,'');
   if(!t){toast('Add the GitHub token first.',true);return;}
   if(k&&!/^[0-9a-f]{64}$/i.test(k)){toast('The reports key is 64 hex characters.',true);return;}
   var url=location.origin+location.pathname+'#sync='+b64u(JSON.stringify(k?{t:t,k:k}:{t:t}));

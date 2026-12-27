@@ -1,7 +1,7 @@
 /* MK Admin service worker: network first for the admin's own files (always the latest version, and the Cloudflare
    Access sign-in still works), the last good copy only when offline. Nothing else is touched: GitHub, Firebase and the
    MapKoon server go straight to the network and are never stored. */
-var CACHE='mk-admin-v2',SHELL=['./','manifest.json','icon-192.png','icon-512.png','qrcode.js'];
+var CACHE='mk-admin-v3',SHELL=['./','manifest.json','icon-192.png','icon-512.png','qrcode.js'];
 self.addEventListener('install',function(e){self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){
     return fetch(u,{credentials:'include'}).then(function(r){if(r.ok&&r.type==='basic') return c.put(u,r);}).catch(function(){});}));}));});
