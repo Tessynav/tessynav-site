@@ -85,7 +85,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;border-radius:18px;
 .modal{position:fixed;inset:0;z-index:50;background:rgba(2,4,8,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.on{display:flex}
 .box{border-radius:22px;padding:24px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 0 0 1px var(--line2),0 30px 80px rgba(0,0,0,.6)}
-.box h2{font-size:20px;margin-bottom:6px}.box label{display:grid;gap:6px;margin-top:14px;font-size:13px;color:var(--sub)}.box input{width:100%}
+.box h2{font-size:20px;margin-bottom:6px}.box label{display:grid;gap:6px;margin-top:14px;font-size:13px;color:var(--sub)}.box input{width:100%}.box .keyrow{display:flex;gap:8px;margin-top:6px;align-items:stretch}.box .keyrow input{flex:1 1 auto;min-width:0;font-family:ui-monospace,Consolas,monospace}.box .keyrow .btn{flex:0 0 auto;min-width:64px}
 .box .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
 .lb{position:fixed;inset:0;z-index:55;background:rgba(2,4,8,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
 .lb.on{display:flex}.lb video{width:min(640px,96vw);max-width:96vw;max-height:84vh;border-radius:12px;box-shadow:0 0 0 1px var(--line2);background:#000}.lb img[hidden],.lb video[hidden]{display:none}.lb img{max-width:96vw;max-height:84vh;border-radius:12px;box-shadow:0 0 0 1px var(--line2)}
@@ -172,7 +172,8 @@ html,body{overflow-x:hidden}
   <h2 id="setH">Settings</h2>
   <p class="note">Nothing here leaves your browser except to GitHub, Firebase and the MapKoon server.</p>
   <label>GitHub token (stays in this browser)<input type="password" id="sTok" autocomplete="off" spellcheck="false" placeholder="github_pat_… or ghp_…"></label>
-  <label>Reports key: opens the encrypted clips (64 hex characters, stays in this browser)<input type="password" id="sKey" autocomplete="off" spellcheck="false" placeholder="optional"></label>
+  <label for="sKey">Reports key: opens the encrypted clips (64 hex characters, stays in this browser)</label>
+  <div class="keyrow"><input type="password" id="sKey" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="optional"><button type="button" class="btn sm" id="sKeyEye" aria-controls="sKey" aria-pressed="false">Show</button><button type="button" class="btn sm" id="sKeyCopy">Copy</button></div>
   <label>App PIN to put in beta invites (optional)<input type="text" id="sPin" inputmode="numeric" maxlength="8" placeholder="leave empty to leave it out"></label>
   <div class="qr" id="qrBox" hidden><div id="qrImg"></div><p class="note"><b style="color:var(--text)">Scan with your phone's camera.</b> It opens MK Admin with your GitHub token and reports key already saved; add it to the home screen from Chrome's menu. Sign in to mapkoon.com/admin on the phone first (Cloudflare Access), or the sign-in page drops the code. Anyone who sees this code gets both keys: it hides itself after 60 seconds.</p></div>
   <div class="row"><button class="btn warn" id="sForget">Forget all</button><button class="btn" id="sQr">📱 Sync to Phone (QR)</button><span class="sp"></span><button class="btn" id="sCancel">Cancel</button><button class="btn pri" id="sSave">Save &amp; connect</button></div>
@@ -438,7 +439,13 @@ function show(tab){S.tab=tab;[].forEach.call(document.querySelectorAll('.tab'),f
   $('gate').hidden=!!S.tok||tab==='haz';try{history.replaceState(null,'','#'+tab);}catch(e){}
   if(tab==='haz'&&!S.hazLoaded){S.hazLoaded=true;loadHaz();}}
 [].forEach.call(document.querySelectorAll('.tab'),function(t){t.onclick=function(){show(t.dataset.tab);};});
-function openSet(){$('sTok').value=S.tok;$('sKey').value=S.key;$('sPin').value=S.pin;$('set').classList.add('on');$('sTok').focus();}
+function keyVis(on){var i=$('sKey'),b=$('sKeyEye');i.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-pressed',on?'true':'false');}
+function openSet(){$('sTok').value=S.tok;$('sKey').value=S.key;$('sPin').value=S.pin;keyVis(false);$('set').classList.add('on');$('sTok').focus();}
+$('sKeyEye').onclick=function(){keyVis($('sKey').type==='password');};
+$('sKeyCopy').onclick=function(){var k=$('sKey').value.replace(/\s+/g,'');if(!k){toast('No reports key to copy.',true);return;}
+  function done(){toast(k.length===64?'Reports key copied.':'Copied ('+k.length+' characters, a key has 64).',k.length!==64);}
+  function old(){var t=document.createElement('textarea');t.value=k;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,k.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);ok?done():toast('Copy did not work here: tap Show and copy it by hand.',true);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(k).then(done,old);else old();};
 $('openSet').onclick=openSet;$('gateSet').onclick=openSet;$('sCancel').onclick=function(){hideQr();$('set').classList.remove('on');};
 $('sSave').onclick=function(){var t=$('sTok').value.trim(),k=$('sKey').value.replace(/\s+/g,''),p=$('sPin').value.trim();
   if(k&&!/^[0-9a-f]{64}$/i.test(k)){toast('The reports key is 64 hex characters.',true);return;}
