@@ -22,7 +22,7 @@
      and kept in this browser (localStorage), like the reports key (to open the encrypted clips), so the installed app (MK Admin) keeps both.
      "Sync to phone" shows both in a QR code (/admin/#sync=...): the phone saves them and removes them from the address bar at once. -->
 <style>
-:root{--bg:#04060a;--bg2:#080c13;--card:rgba(16,22,32,.62);--line:rgba(120,220,255,.10);--line2:rgba(34,211,238,.32);--text:#eaf6ff;--sub:#8fa3b8;--accent:#22d3ee;--accent2:#7cf0ff;--blue:#3b82f6;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
+:root{color-scheme:dark;--bg:#04060a;--bg2:#080c13;--card:rgba(16,22,32,.62);--line:rgba(120,220,255,.10);--line2:rgba(34,211,238,.32);--text:#eaf6ff;--sub:#8fa3b8;--accent:#22d3ee;--accent2:#7cf0ff;--blue:#3b82f6;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;background:radial-gradient(1000px 600px at 90% -10%,rgba(34,211,238,.09),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(59,130,246,.07),transparent 60%),var(--bg)}
 a{color:var(--accent2);text-decoration:none}button{font:inherit;color:inherit}
@@ -50,7 +50,7 @@ main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .seg{display:flex;padding:3px;border-radius:10px;border:1px solid var(--line);background:rgba(4,6,10,.5)}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--sub);font-weight:600;font-size:13px}.seg button.on{background:rgba(34,211,238,.16);color:var(--text)}
-input[type=search],input[type=text],input[type=password],select{font:inherit;color:var(--text);background:rgba(4,6,10,.65);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:36px}
+input[type=search],input[type=text],input[type=password],input[type=date],select{font:inherit;color:var(--text);background:rgba(4,6,10,.65);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:36px}
 input:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
 input[type=search]{flex:1;min-width:200px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px}
@@ -104,6 +104,44 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;border-radius:18px;
 @media (max-width:860px),(pointer:coarse){.btn,.btn.sm,.tab,.seg button,.shot,input[type=search],input[type=text],input[type=password],select{min-height:44px}.btn.sm{padding:8px 12px;font-size:13px}.seg button{padding:8px 12px}.tabs .tab{padding:10px 14px}}
 @media (max-width:600px){.top .logo small{display:none}.kpis{gap:8px;margin:14px 0}.kpi{padding:12px}.kpi b{font-size:22px}.bar{gap:8px}.bar .seg{width:100%;overflow-x:auto}.bar .seg button{flex:1}.bar select,input[type=search]{flex:1 1 100%;min-width:0;width:100%}.bar .sp{display:none}.item{padding:14px}.acts .btn{flex:1 1 auto}.box{padding:18px}.box .row .btn{flex:1 1 auto}.box .row .sp{display:none}.lb .row .btn{min-width:52px}.twrap{max-width:100%}}
 html,body{overflow-x:hidden}
+/* (Dec 29) promote beta -> live v2: the button and its live status */
+.pbadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--sub);white-space:nowrap;cursor:pointer;border:0}
+.pbadge.ok{background:rgba(52,211,153,.14);color:#6ee7b7}.pbadge.ahead{background:rgba(96,165,250,.16);color:#bfdbfe}.pbadge.busy{background:rgba(251,191,36,.16);color:#fcd34d}.pbadge.bad,.pbadge.err{background:rgba(251,113,133,.14);color:#fda4af}
+.btn.launch{border-color:rgba(192,132,252,.55);background:linear-gradient(135deg,rgba(192,132,252,.22),rgba(124,58,237,.22));color:#f3e8ff}
+#prom ul{margin:10px 0 0;padding:0;list-style:none;font-size:13px;max-height:200px;overflow:auto}#prom li{padding:6px 0;border-top:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#prom li code{color:#c4b5fd;margin-right:8px}
+#prom .chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--sub)}#prom .chk input{width:auto}#prom .pmsg{margin:12px 0 0;font-size:13px;min-height:18px;color:#fcd34d}#prom .pmsg.bad{color:#fda4af}#prom .pmsg.good{color:#6ee7b7}
+/* (Dec 29) reports: Jump to Spot, Copy Claude Prompt, To Roadmap */
+.btn.road.on{border-color:rgba(52,211,153,.45);color:#a7f3d0}
+/* (Dec 29) campaign hub: Mon-Sun */
+.wkbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.wkbar h3{font-size:16px;min-width:210px;text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:240px;min-width:0}
+.day.today{box-shadow:inset 0 0 0 1px var(--accent)}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:6px}.dh b{font:700 14px "Space Grotesk"}.dh span{font-size:11px;color:var(--sub)}
+.ci{border-radius:12px;padding:9px;background:rgba(4,6,10,.55);border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:5px;min-width:0;text-align:left;font:inherit;color:inherit;width:100%}
+.ci:hover{border-color:var(--line2)}.ci .t{font-weight:600;font-size:13px;line-height:1.3;overflow-wrap:anywhere}.ci .h{font-size:12px;color:var(--sub);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ci.posted{opacity:.6}.ci .tp{font-size:11px;color:var(--sub);display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.pf{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.08);color:#cbd5e1;letter-spacing:.02em}
+.stp{align-self:flex-start;border:0;font:600 11px Inter;padding:3px 9px;border-radius:99px;cursor:pointer}
+.stp.idea{background:rgba(148,163,184,.16);color:#cbd5e1}.stp.ready{background:rgba(251,191,36,.16);color:#fcd34d}.stp.posted{background:rgba(52,211,153,.16);color:#6ee7b7}
+.addi{border:1px dashed var(--line2);background:none;color:var(--sub);border-radius:10px;padding:7px;cursor:pointer;font-weight:600;font-size:12px;margin-top:auto}.addi:hover{color:var(--text);background:rgba(34,211,238,.06)}
+.pfs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pfs button{border:1px solid var(--line);background:rgba(4,6,10,.5);color:var(--sub);border-radius:99px;padding:5px 11px;cursor:pointer;font-weight:600;font-size:12px}.pfs button.on{border-color:var(--line2);background:rgba(34,211,238,.16);color:var(--text)}
+.box textarea{width:100%;min-height:110px;font:inherit;color:var(--text);background:rgba(4,6,10,.65);border:1px solid var(--line);border-radius:10px;padding:8px 12px;resize:vertical}
+.box select{width:100%}.box .seg{margin-top:6px;width:max-content;max-width:100%}
+.sync{font-size:12px;color:var(--sub)}.sync.bad{color:#fda4af}
+/* (Dec 29) roadmap: Backlog / Building next / Shipped in v2 */
+.addrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.addrow input[type=text]{flex:1;min-width:220px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:300px;min-width:0}
+.col>h3{font-size:15px;display:flex;justify-content:space-between;align-items:center}.col>h3 em{font-style:normal;font-size:12px;color:var(--sub)}
+.ri{border-radius:12px;padding:10px;background:rgba(4,6,10,.55);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.ri .t{font-weight:600;font-size:14px;overflow-wrap:anywhere;cursor:pointer}.ri .n{font-size:12px;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere;max-height:80px;overflow:hidden}
+.ri .rb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ri .rb .sp{flex:1}
+.prio{border:0;font:700 11px Inter;padding:2px 8px;border-radius:99px;cursor:pointer}.prio.p1{background:rgba(251,113,133,.18);color:#fda4af}.prio.p2{background:rgba(251,191,36,.16);color:#fcd34d}.prio.p3{background:rgba(148,163,184,.16);color:#cbd5e1}
+.mini{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);border-radius:7px;min-width:30px;height:28px;cursor:pointer;font-size:12px}.mini:hover{color:var(--text);border-color:var(--line2)}.mini[disabled]{opacity:.3;cursor:default}
+@media (max-width:1100px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.col{min-height:0}.top .pbadge{display:none}}
+@media (max-width:600px){.week{grid-template-columns:1fr}.mini{min-width:44px;height:44px}.stp,.prio{padding:6px 12px}}
 /* phones: the three tabs side by side, table rows as cards (their buttons always in view, no sideways scrolling) */
 @media (max-width:600px){.tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.tabs .tab{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;font-size:12.5px;line-height:1.25;padding:8px 6px;gap:4px}
 .t thead{display:none}.t,.t tbody,.t tr,.t td{display:block;width:100%}.t tr{padding:12px 14px;border-bottom:1px solid var(--line)}.t tr:last-child{border-bottom:0}.t td,.t tr:last-child td{border:0;padding:3px 0}.t td:last-child{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}.t td:last-child .btn{flex:1 1 auto}.t td[colspan]{text-align:center}.t tbody tr:hover td{background:none}}
@@ -115,6 +153,8 @@ html,body{overflow-x:hidden}
   <a class="logo" href="/"><i></i>MapKoon<small>Admin</small></a>
   <span class="sp"></span>
   <span class="conn" id="conn"><b></b><span>Not connected</span></span>
+  <button class="pbadge" id="pBadge" title="What is live on app.mapkoon.com/v2/">v2 · …</button>
+  <button class="btn launch" id="promote" title="Copy the tested app.mapkoon.com/beta/ to the public app.mapkoon.com/v2/">🚀<span class="hide-sm">Promote Beta → Live v2</span></button>
   <button class="btn" id="refresh" title="Reload everything">⟳<span class="hide-sm">Refresh</span></button>
   <button class="btn" id="openSet">⚙<span class="hide-sm">Settings</span></button>
 </header>
@@ -124,12 +164,14 @@ html,body{overflow-x:hidden}
     <button class="tab on" role="tab" data-tab="reports" aria-selected="true">📸 User reports <em id="nRep">–</em></button>
     <button class="tab" role="tab" data-tab="beta" aria-selected="false">🧪 Beta &amp; waitlist <em id="nBeta">–</em></button>
     <button class="tab" role="tab" data-tab="haz" aria-selected="false">⚠️ Road hazards <em id="nHaz">–</em></button>
+    <button class="tab" role="tab" data-tab="camp" aria-selected="false">📣 Campaign <em id="nCamp">–</em></button>
+    <button class="tab" role="tab" data-tab="road" aria-selected="false">🚀 Roadmap <em id="nRoad">–</em></button>
   </nav>
 
   <section class="gate glass" id="gate" hidden>
     <h2>Connect GitHub</h2>
     <p class="note" style="font-size:14px">Reports and sign-ups are issues in the private repository <b style="color:var(--text)">Tessynav/tessynav-feedback</b>. Paste a GitHub token that can read and edit them. It stays in this browser only.</p>
-    <ol><li>GitHub → Settings → Developer settings → <b>Fine-grained token</b> (recommended): repository <i>tessynav-feedback</i>, <b>Issues: Read and write</b>, <b>Contents: Read</b>. Add <i>tessynav-reports</i> (Contents: Read) to open clips.</li><li>Or a classic token with the <b>repo</b> scope.</li></ol>
+    <ol><li>GitHub → Settings → Developer settings → <b>Fine-grained token</b> (recommended): repository <i>tessynav-feedback</i>, <b>Issues: Read and write</b>, <b>Contents: Read</b>. Add <i>tessynav-reports</i> (Contents: Read) to open clips, and <i>tessynav.github.io</i> (Actions: Read and write) for 🚀 Promote Beta → Live v2.</li><li>Or a classic token with the <b>repo</b> scope.</li></ol>
     <button class="btn pri" id="gateSet">Paste token</button>
   </section>
 
@@ -167,6 +209,28 @@ html,body{overflow-x:hidden}
     <div class="twrap glass"><table class="t"><thead><tr><th>Kind</th><th>Where</th><th>Posted</th><th>Ends</th><th>👍 / 👎</th><th>Status</th><th></th></tr></thead><tbody id="hList"></tbody></table></div>
     <p class="note">Firestore project <b>tessynav-958f3</b>, collection <b>reports</b>, read with the app's anonymous sign-in. Each kind's lifetime matches the app (police 1 h, accident 2 h, jam 30 min…, 4 h by default, +20 min for each "still there"). The nightly <i>alert-cleanup</i> job also deletes everything after 30 days.</p>
   </section>
+
+  <!-- 4. campaign hub: a week, Monday to Sunday -->
+  <section id="tab-camp" data-pane="camp" hidden>
+    <div class="kpis"><div class="kpi glass"><b id="kC1">–</b><span>This week</span></div><div class="kpi glass"><b id="kC2">–</b><span>Ideas</span></div><div class="kpi glass"><b id="kC3">–</b><span>Ready</span></div><div class="kpi glass"><b id="kC4">–</b><span>Posted</span></div></div>
+    <div class="wkbar">
+      <button class="btn sm" id="wPrev" aria-label="Previous week">◀</button><h3 id="wTitle">Week 1</h3><button class="btn sm" id="wNext" aria-label="Next week">▶</button>
+      <div class="seg" id="cType"><button data-v="" class="on">All</button><button data-v="video">🎬 Short videos</button><button data-v="post">💬 Community posts</button><button data-v="article">📝 Articles</button></div>
+      <span class="sp"></span>
+      <label class="note" style="display:flex;gap:8px;align-items:center">Week 1 starts <input type="date" id="cStart" style="min-height:36px"></label>
+      <span class="sync" id="cSync"></span>
+    </div>
+    <div class="week" id="cWeek"></div>
+    <p class="note">Tap a card to edit its hook, caption and platforms; tap its status to move it Idea → Ready → Posted. Week 1 comes with launch templates for MapKoon v2. Saved in this browser and in the private repository (one issue labelled <i>admin-data</i>), so the phone sees the same plan.</p>
+  </section>
+
+  <!-- 5. feature roadmap -->
+  <section id="tab-road" data-pane="road" hidden>
+    <div class="kpis"><div class="kpi glass"><b id="kM1">–</b><span>Backlog</span></div><div class="kpi glass"><b id="kM2">–</b><span>Building next</span></div><div class="kpi glass"><b id="kM3">–</b><span>Shipped in v2</span></div><div class="kpi glass"><b id="kM4">–</b><span>From user reports</span></div></div>
+    <form class="addrow" id="mAdd"><input type="text" id="mTitle" maxlength="140" placeholder="New feature… (e.g. Lane guidance on the Décarie)" aria-label="New feature"><select id="mPri" aria-label="Priority"><option value="1">P1 · high</option><option value="2" selected>P2 · medium</option><option value="3">P3 · low</option></select><button class="btn pri" type="submit">＋ Add to Backlog</button><span class="sync" id="mSync" style="align-self:center"></span></form>
+    <div class="cols" id="mCols"></div>
+    <p class="note">◀ ▶ move a feature between columns, ▲ ▼ order it, the P chip changes its priority. A report's <b>🚀 To Roadmap</b> button adds it to the Backlog with a link back to its ticket.</p>
+  </section>
 </main>
 
 <!-- settings -->
@@ -187,13 +251,45 @@ html,body{overflow-x:hidden}
   <div class="row"><button class="btn" id="askNo">Cancel</button><button class="btn pri" id="askYes">Yes</button></div>
 </div></div>
 
+<!-- promote beta -> live v2 -->
+<div class="modal" id="prom" role="dialog" aria-modal="true" aria-labelledby="promH"><div class="box glass" style="background:rgba(8,12,19,.97);width:min(620px,100%)">
+  <h2 id="promH">🚀 Promote Beta → Live v2</h2>
+  <p class="note" style="font-size:14px">Copies <b style="color:var(--text)">app.mapkoon.com/beta/</b> to <b style="color:var(--text)">app.mapkoon.com/v2/</b>, the app every driver uses, with new cache-bust versions for the files that changed. GitHub Pages publishes it about a minute after the run.</p>
+  <div id="promSt"></div><p class="note" id="promLive" style="margin:10px 0 0"></p><ul id="promList"></ul><p class="note" id="promRun" style="margin:8px 0 0"></p>
+  <label class="chk"><input type="checkbox" id="promForce"> Overwrite files edited straight in v2/ since the last promote (only if the run stopped on them)</label>
+  <p class="pmsg" id="promMsg"></p>
+  <div class="row"><button class="btn" id="promNo">Cancel</button><button class="btn launch" id="promGo">🚀 Promote to every driver</button></div>
+</div></div>
+
+<!-- campaign item -->
+<div class="modal" id="cEd" role="dialog" aria-modal="true" aria-labelledby="cEdH"><div class="box glass" style="background:rgba(8,12,19,.97);width:min(640px,100%)">
+  <h2 id="cEdH">Content</h2>
+  <label>Type<div class="seg" id="eType"><button type="button" data-v="video">🎬 Short video</button><button type="button" data-v="post">💬 Community post</button><button type="button" data-v="article">📝 Article</button></div></label>
+  <label>Platforms<div class="pfs" id="ePf"></div></label>
+  <label>Day<select id="eDay"></select></label>
+  <label>Title<input type="text" id="eTitle" maxlength="140"></label>
+  <label>Hook (the first 2 seconds / the first line)<input type="text" id="eHook" maxlength="220"></label>
+  <label>Caption / outline<textarea id="eCap" maxlength="4000"></textarea></label>
+  <label>Status<div class="seg" id="eSt"><button type="button" data-v="idea">Idea</button><button type="button" data-v="ready">Ready</button><button type="button" data-v="posted">Posted</button></div></label>
+  <label>Link once posted (optional)<input type="text" id="eUrl" maxlength="300" placeholder="https://…"></label>
+  <div class="row"><button class="btn warn" id="eDel">Delete</button><button class="btn" id="eCopy">📋 Copy hook + caption</button><span class="sp"></span><button class="btn" id="eNo">Cancel</button><button class="btn pri" id="eSave">Save</button></div>
+</div></div>
+
+<!-- roadmap item -->
+<div class="modal" id="mEd" role="dialog" aria-modal="true" aria-labelledby="mEdH"><div class="box glass" style="background:rgba(8,12,19,.97)">
+  <h2 id="mEdH">Feature</h2>
+  <label>Title<input type="text" id="rTitle" maxlength="140"></label>
+  <label>Notes<textarea id="rNote" maxlength="3000"></textarea></label>
+  <div class="row"><button class="btn warn" id="rDel">Delete</button><span class="sp"></span><button class="btn" id="rNo">Cancel</button><button class="btn pri" id="rSave">Save</button></div>
+</div></div>
+
 <div class="lb" id="lb"><img id="lbImg" alt=""><video id="lbVid" controls playsinline muted loop hidden></video><div class="cap" id="lbCap"></div><div class="row" style="display:flex;gap:8px"><a class="btn sm pri" id="lbDl" hidden>⬇ Download video</a><button class="btn sm" id="lbPrev">◀</button><button class="btn sm" id="lbPlay">⏯</button><button class="btn sm" id="lbNext">▶</button><button class="btn sm" id="lbX">Close ✕</button></div></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
 'use strict';
-var REPO='Tessynav/tessynav-feedback',REPORTS_REPO='Tessynav/tessynav-reports',SERVER='https://tessynav.mznwattar.workers.dev',APP='https://app.mapkoon.com/v2/';
+var REPO='Tessynav/tessynav-feedback',REPORTS_REPO='Tessynav/tessynav-reports',SERVER='https://tessynav.mznwattar.workers.dev',APP='https://app.mapkoon.com/v2/',BETA_APP='https://app.mapkoon.com/beta/';
 /* the app's Firebase web settings (public by design, the same ones as in app.mapkoon.com/v2/js/incidents.js) */
 var FB={apiKey:'AIzaSyCBRR9gPPRnhNALC2V5uHmbtr7pR0R7EA8',projectId:'tessynav-958f3'};
 var LIFE={police:60,accident:120,jam:30,stand:30,breakdown:60,fog:120,rain:120,wind:120,flood:180},YES=20;
@@ -232,9 +328,12 @@ function parseReport(i){var b=String(i.body||''),t=table(b),L=labels(i),msg=[];
   var shots=[],re=/!\[([^\]]*)\]\((https:\/\/github\.com\/[^)\s]+)\)/g,x;
   while((x=re.exec(b))){var p=/github\.com\/([^/]+\/[^/]+)\/blob\/[^/]+\/([^?]+)/.exec(x[2]);if(p) shots.push({repo:p[1],path:p[2],auto:x[1]==='auto'});}
   var clip=/_Clip: last (\d+) seconds/.exec(b);
+  /* (Dec 29) the errors the app logged in the 2 minutes before the report, and the heading (degrees) when the driver shared the position */
+  var errs=[],eb=b.split('**Errors (last 2 min)**')[1];if(eb) eb.replace(/^\n+/,'').split('\n').some(function(l){if(!/^- /.test(l)) return true;errs.push(l.slice(2).trim());return false;});
+  var hd=/^(\d{1,3})/.exec(t.Heading||'');
   var kind=(L.filter(function(l){return KIND_NAME[l];})[0])||((/^\[(\w+)\]/.exec(i.title)||[])[1])||'bug';
   return {n:i.number,title:i.title.replace(/^\[\w+\]\s*/,''),kind:kind,labels:L,state:i.state,created:Date.parse(i.created_at),closed:i.closed_at?Date.parse(i.closed_at):0,
-    url:i.html_url,msg:msg.join('\n'),meta:t,pos:pos,shots:shots,clip:clip?+clip[1]:0,comments:i.comments,
+    url:i.html_url,msg:msg.join('\n'),meta:t,pos:pos,heading:hd?+hd[1]%360:null,errs:errs,channel:t.Channel||'',shots:shots,clip:clip?+clip[1]:0,comments:i.comments,
     hay:(i.title+' '+b+' #'+i.number+' '+L.join(' ')).toLowerCase()};}
 function parseSignup(i){var t=table(i.body),L=labels(i);
   return {n:i.number,title:i.title,email:t.Email||'',name:(t.Name&&t.Name!=='-')?t.Name:'',car:(t.Car&&t.Car!=='-')?t.Car:'',lang:t.Language||'en',
@@ -242,7 +341,24 @@ function parseSignup(i){var t=table(i.body),L=labels(i);
     beta:L.indexOf('beta')>=0,invited:L.indexOf('invited')>=0,welcomed:L.indexOf('welcomed')>=0,uns:L.indexOf('unsubscribed')>=0,state:i.state,url:i.html_url,labels:L};}
 
 /* ---------- 1. reports ---------- */
-function reports(){return S.issues.filter(function(i){return labels(i).indexOf('waitlist')<0;}).map(parseReport);}
+function reports(){return S.issues.filter(function(i){var L=labels(i);return L.indexOf('waitlist')<0&&L.indexOf('admin-data')<0;}).map(parseReport);}
+/* (Dec 29) Jump to Spot: the beta app on the exact spot, looking the way the car was going, with the debug panel */
+function spotUrl(r){return BETA_APP+'?lat='+r.pos.lat.toFixed(6)+'&lon='+r.pos.lon.toFixed(6)+(r.heading!=null?'&heading='+r.heading:'')+'&debug=1';}
+/* (Dec 29) Copy Claude Prompt: everything Claude Code needs to reproduce and fix a ticket, to paste in the CLI */
+function claudePrompt(r){var m=r.meta,st=stOf(r),rep=S.replies[r.n];
+  var L=['Fix MapKoon ticket #MK-'+r.n+' ('+(KIND_NAME[r.kind]||r.kind)+', status '+ST_NAME[st]+(r.channel?', reported on '+r.channel:'')+(m.Build?', build '+m.Build:'')+').',''];
+  L.push('Driver note: '+(r.msg?'"'+r.msg.replace(/\s*\n\s*/g,' / ')+'"':'(none)'));
+  L.push('Exact spot: '+(r.pos?'['+r.pos.lat.toFixed(5)+', '+r.pos.lon.toFixed(5)+']'+(r.heading!=null?', heading '+r.heading+'°':''):'not shared by the driver'));
+  if(r.pos) L.push('Open it: http://localhost:8080/beta/?lat='+r.pos.lat.toFixed(6)+'&lon='+r.pos.lon.toFixed(6)+(r.heading!=null?'&heading='+r.heading:'')+'&debug=1 (live: '+spotUrl(r)+')');
+  L.push('Active route destination: '+(m.Route&&m.Route!=='none'?m.Route:'none'));
+  if(m.GPS) L.push('GPS: '+m.GPS);if(m.Device) L.push('Device: '+String(m.Device).slice(0,120)+(m.Screen?' · screen '+m.Screen:''));
+  L.push('Logged errors (last 2 min before the report):');L=L.concat(r.errs.length&&!(r.errs.length===1&&r.errs[0]==='none')?r.errs.map(function(e){return '  - '+e;}):['  none']);
+  if(rep) L.push('Our reply so far: '+rep);
+  L.push('GitHub issue (private): '+r.url,'');
+  L.push('Task: reproduce this in beta/ at the spot above (CLAUDE.md: beta first, headed 1280x800 Playwright, the Think-Ahead and Sibling Sweep protocols), find the root cause, fix it in beta/ and every sibling prop that shares it, bump ?v= for the changed files in beta/index.html, check the screenshots and zero console errors, then commit and push to main. Do not promote to v2.');
+  return L.join('\n');}
+function copyText(t,okMsg){function done(){toast(okMsg);}function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);ok?done():toast('Copy did not work in this browser.',true);}
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,old);else old();}
 function renderReports(){var R=reports(),q=$('rQ').value.trim().toLowerCase(),k=$('rKind').value;
   $('nRep').textContent=R.filter(function(r){return r.state==='open';}).length;
   $('kR1').textContent=R.length;$('kR2').textContent=R.filter(function(r){return r.state==='open';}).length;$('kR3').textContent=R.filter(function(r){return r.state==='closed';}).length;$('kR4').textContent=R.filter(function(r){return r.pos;}).length;
@@ -259,7 +375,9 @@ function renderReports(){var R=reports(),q=$('rQ').value.trim().toLowerCase(),k=
       (r.msg?'<p class="msg">'+esc(r.msg)+'</p>':'<p class="msg none">No message</p>')+
       '<dl class="meta">'+[['Build',m.Build],['Device',dev],['Screen',m.Screen],['GPS',m.GPS],['Route',m.Route],['Tester',m.Tester],['Language',m.Language],['Position',r.pos?r.pos.lat.toFixed(5)+', '+r.pos.lon.toFixed(5):'not shared']].filter(function(x){return x[1]&&x[1]!=='—';}).map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'</dl>'+
       ((r.shots.length||r.clip)?'<div class="shots">'+r.shots.map(function(s,j){return '<button class="shot" data-shot="'+j+'" aria-label="'+(s.auto?'Automatic snapshot':'Screenshot')+'">'+(s.auto?'auto':'…')+'</button>';}).join('')+(r.clip?'<button class="shot clip" data-clip="1">▶ clip</button>':'')+'</div>':'')+
-      '<div class="acts">'+(r.pos?'<a class="btn pri sm" target="_blank" rel="noopener" href="'+APP+'#'+r.pos.lat.toFixed(6)+','+r.pos.lon.toFixed(6)+'">🗺 Inspect in 3D Map</a>':'<button class="btn sm" disabled title="The driver did not share the position">🗺 No GPS</button>')+
+      '<div class="acts">'+(r.pos?'<a class="btn pri sm" target="_blank" rel="noopener" data-jump="1" href="'+esc(spotUrl(r))+'" title="Opens the beta app on this exact spot'+(r.heading!=null?', heading '+r.heading+'°':'')+', with the debug panel">📍 Jump to Spot</a>':'<button class="btn sm" disabled title="The driver did not share the position">📍 No GPS</button>')+
+      '<button class="btn sm" data-claude="1" title="Ticket, category, note, exact spot, route and logged errors, ready to paste in Claude Code">📋 Copy Claude Prompt</button>'+
+      (roadOf(r.n)?'<button class="btn sm road on" data-road="1" title="Already on the roadmap: open it">🚀 On Roadmap</button>':'<button class="btn sm road" data-road="1" title="Add this to the roadmap Backlog">🚀 To Roadmap</button>')+
       '<div class="seg stsel" role="group" aria-label="Status">'+['open','investigating','fixed'].map(function(x){return '<button data-st="'+x+'" class="'+(x===st?'on':'')+'">'+ST_NAME[x]+'</button>';}).join('')+'</div>'+
       '<a class="btn sm" target="_blank" rel="noopener" href="'+esc(r.url)+'">GitHub ↗</a></div>'+
       '<div class="reply">'+(rep?'<p class="rsent"><b>Reply shown to the driver</b>'+esc(rep)+'</p>':'')+'<div class="rrow"><input maxlength="500" placeholder="Reply to driver (shown in the app’s My Reports)" aria-label="Reply to driver"><button class="btn sm" data-reply="1">Send reply</button></div></div></article>';}).join('');
@@ -358,6 +476,8 @@ $('lb').onclick=function(e){if(e.target===$('lb')) $('lbX').onclick();};
 $('rList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var r=rOf(b);if(!r) return;
   if(b.dataset.shot!=null){if(b.dataset.url) lightbox([b.dataset.url],(r.shots[+b.dataset.shot].auto?'Automatic snapshot':'Screenshot')+' · report #'+r.n);return;}
   if(b.dataset.clip){playClip(r,b);return;}
+  if(b.dataset.claude){copyText(claudePrompt(r),'Claude prompt for #MK-'+r.n+' copied: paste it in Claude Code');return;}
+  if(b.dataset.road){if(roadOf(r.n)){show('road');return;}roadFromReport(r);return;}
   if(b.dataset.st){setStatus(r,b.dataset.st,b);return;}
   if(b.dataset.reply){var inp=b.parentNode.querySelector('input'),t=inp.value.trim();if(!t){inp.focus();return;}b.disabled=true;
     gh('/repos/'+REPO+'/issues/'+r.n+'/comments',{method:'POST',body:{body:'**Reply to driver:** '+t}}).then(function(){S.replies[r.n]=t;
@@ -452,13 +572,179 @@ $('hList').addEventListener('click',function(e){var b=e.target.closest('button[d
     delHaz([h]).then(function(){toast('Deleted');return loadHaz();}).catch(function(e){toast(e.message,true);});});});
 $('hKinds').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b) return;S.hKind=S.hKind===b.dataset.k?'':b.dataset.k;renderHaz();});
 
+/* ---------- (Dec 29) admin data: the campaign plan and the roadmap ----------
+   Kept in this browser (localStorage mk_admin_data) and, when GitHub is connected, in one issue of the private repository labelled
+   "admin-data" (its body holds the JSON), so the phone and the computer see the same plan. Saved 1.2 s after the last change. */
+var D=(function(){var o=null;try{o=JSON.parse(localStorage.getItem('mk_admin_data')||'null');}catch(e){}return o&&o.v===1?o:null;})();
+var DATA_TITLE='MK Admin data (campaign + roadmap): edited by MK Admin, do not close';
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);}
+function mondayOf(d){d=new Date(d.getFullYear(),d.getMonth(),d.getDate());var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d;}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function parseYmd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+/* Week 1: launch templates for MapKoon v2 (w: week, d: 0 = Monday … 6 = Sunday) */
+function week1(){var T=[
+  [0,'video',['tiktok','reels','shorts'],'Your Tesla’s map, in real 3D','POV: your Tesla’s screen just turned Montréal into a 3D city 🏙️','Every building, bridge and lane of Montréal in 3D, right in your Tesla’s browser. Nothing to install: open app.mapkoon.com.\nBeta is open (100 spots) → mapkoon.com\n#Tesla #Montreal #ModelY #Model3 #TeslaTips','ready'],
+  [0,'post',['x','reddit','facebook'],'Launch: MapKoon v2 beta is open','We built a 3D navigation app for Tesla that runs in the car’s browser. The beta is open: 100 spots.','What it does: 3D city, lane-level route, speed cameras and plate readers ahead, snow-removal alerts on your street, Rocco the co-pilot.\nWhat we need: Montréal Tesla drivers to break it. Every report becomes a ticket you can follow in the app.\nmapkoon.com','ready'],
+  [1,'video',['tiktok','reels','shorts'],'Meet Rocco, the co-pilot','Meet Rocco 🦝: he warns you before the speed camera does','A 15-second cut: Rocco pops up, the camera alert slides in, the car slows down. End card: “Rocco rides along in MapKoon.” Voice-over in French and English versions.','idea'],
+  [1,'post',['x'],'Thread: how a whole city fits in a browser','How do you draw a whole city in 3D inside a car’s web browser? A thread 🧵','1/ The Tesla browser is a regular Chromium, with a GPU.\n2/ We cut Montréal into small road and building packs, loaded as you drive.\n3/ The car keeps them offline, for tunnels and dead zones.\n4/ What we learned about frame rate on the MCU…\n5/ Try it: app.mapkoon.com','idea'],
+  [2,'video',['tiktok','reels','shorts'],'Snow removal on your street','Montréal drivers: your car can now tell you when the plow is coming for your street ❄️','Show a street turning orange on the 3D map, then the “Snow removal tonight: move the car before 19:00” card. Caption: Planif-Neige data, right on your Tesla screen. #Montreal #Neige #Deneigement','idea'],
+  [2,'article',['blog','medium'],'Why we built MapKoon','Navigation made for Tesla owners in Québec, by a Tesla owner in Québec','Outline: the gap (Tesla nav in Québec: French names, snow removal, cameras) → the idea → the 3D map → beta testers and tickets → what is next (roadmap) → call to join the beta.','idea'],
+  [3,'video',['tiktok','reels','shorts'],'Cameras and plate readers ahead','The speed camera you never see coming? Now you do 📸','Screen recording at a real camera spot: the pole in 3D, the alert 500 m before, the speed limit on the dash. Keep it under 20 s.','idea'],
+  [3,'post',['reddit'],'r/montreal: snow removal on a Tesla screen','I made a 3D map for Tesla that shows snow-removal towing on your street: feedback welcome','Plain post, no hype: what it does, one screenshot of a street with a snow-removal warning, the link, and an honest ask for bugs. Answer every comment the same day.','idea'],
+  [4,'video',['tiktok','reels','shorts'],'Turcot Interchange in 3D','The Turcot is confusing. In 3D, it isn’t.','Fly-through of every level of the Turcot interchange, then the blue route line taking the right ramp. Hook text on screen in the first second.','idea'],
+  [4,'post',['facebook'],'Tesla owners Québec (FR)','MapKoon v2 est en bêta : la navigation 3D pour votre Tesla','Bonjour! MapKoon dessine Montréal en 3D dans le navigateur de votre Tesla : caméras, déneigement de votre rue, Rocco le copilote. 100 places en bêta → mapkoon.com/fr/. Vos commentaires sont les bienvenus!','idea'],
+  [5,'video',['tiktok','reels','shorts'],'Day, night and snow','Same street, three moods 🌞🌙❄️','Three 4-second shots of the same intersection: day, night, heavy snow. Music cut on each switch. End: app.mapkoon.com','idea'],
+  [5,'post',['x','reddit'],'Beta: 1 tap to report a bug','Found a bug while driving? One tap → ticket #MK-104 → you see when it’s fixed.','Show the report window (5 categories), the ticket number, then My Reports with “Fixed” and the team’s reply. Thank the first testers by first name (with their OK).','idea'],
+  [6,'article',['blog','medium'],'Week 1 recap','What our first beta testers found (and what we fixed)','Numbers of the week (testers, tickets, fixed), the 3 best bugs with before/after screenshots, what is building next (from the Roadmap), and the link to join.','idea'],
+  [6,'video',['tiktok','reels','shorts'],'From bug report to fix','A driver reported a bug on Monday. Here’s the fix on Sunday 🛠️','Behind the scenes: the report from the car, the ticket in MK Admin, the fix on the 3D map, the driver’s “Fixed” notice. Keep faces out unless they agree.','idea']];
+  return T.map(function(x){return {id:uid(),w:1,d:x[0],type:x[1],pf:x[2],title:x[3],hook:x[4],caption:x[5],st:x[6],url:''};});}
+function freshData(){var mon=mondayOf(new Date());if(new Date().getDay()!==1) mon.setDate(mon.getDate()+7);
+  return {v:1,t:0,camp:{start:ymd(mon),items:week1()},road:[
+    {id:uid(),title:'Lane guidance on highway ramps',note:'Arrows for the lane to be in, 500 m before each exit (Turcot, Décarie, 40).',col:'next',pri:1,t:Date.now()},
+    {id:uid(),title:'Tickets: notify by Telegram directly',note:'Today an @handle sends the owner a reminder; a bot the driver starts first could tell them itself.',col:'backlog',pri:2,t:Date.now()},
+    {id:uid(),title:'Beta channel and 1-tap promote',note:'app.mapkoon.com/beta/ for testing, Promote Beta → Live v2 from MK Admin.',col:'shipped',pri:1,t:Date.now(),shipped:Date.now()}]};}
+function keepLocal(){try{localStorage.setItem('mk_admin_data',JSON.stringify(D));}catch(e){}}
+function dataIssue(){return S.issues.filter(function(i){return labels(i).indexOf('admin-data')>=0;})[0]||null;}
+function fromIssue(i){var m=/```json\n([\s\S]*?)\n```/.exec(String(i&&i.body||''));if(!m) return null;try{var o=JSON.parse(m[1]);return o&&o.v===1?o:null;}catch(e){return null;}}
+function syncText(t,bad){['cSync','mSync'].forEach(function(id){var e=$(id);e.textContent=t;e.classList.toggle('bad',!!bad);});}
+/* after the issues load: the newer of this browser's copy and the repository's */
+function loadData(){var i=dataIssue(),o=fromIssue(i);
+  if(o&&(!D||(o.t||0)>=(D.t||0))) D=o;if(!D) D=freshData();keepLocal();
+  syncText(S.tok?(i?'Synced with GitHub':'Not saved to GitHub yet'):'Saved in this browser only');renderCamp();renderRoad();
+  if(S.tok&&!i&&D) saveData(true);}
+var saveT=0,saving=null;
+function saveData(now){D.t=Date.now();keepLocal();renderCamp();renderRoad();if(!S.tok){syncText('Saved in this browser only');return;}
+  syncText('Saving…');clearTimeout(saveT);saveT=setTimeout(push,now?0:1200);}
+function push(){if(saving){saving.then(push);return;}var body='This issue holds MK Admin\'s campaign plan and roadmap. MK Admin rewrites it; edit them there.\n\n```json\n'+JSON.stringify(D)+'\n```\n',i=dataIssue();
+  saving=(i?gh('/repos/'+REPO+'/issues/'+i.number,{method:'PATCH',body:{body:body}}):gh('/repos/'+REPO+'/issues',{method:'POST',body:{title:DATA_TITLE,body:body,labels:['admin-data']}}))
+    .then(function(x){S.issues=i?S.issues.map(function(y){return y.number===x.number?x:y;}):[x].concat(S.issues);syncText('Synced with GitHub ✓');})
+    .catch(function(e){syncText('Not synced: '+e.message+' (kept in this browser)',true);}).then(function(){saving=null;});}
+
+/* ---------- 4. campaign hub ---------- */
+var PF={tiktok:'TikTok',reels:'Reels',shorts:'Shorts',x:'X',reddit:'Reddit',facebook:'Facebook',blog:'Blog',medium:'Medium',linkedin:'LinkedIn'};
+var TYPE={video:['🎬','Short video',['tiktok','reels','shorts']],post:['💬','Community post',['x','reddit','facebook','linkedin']],article:['📝','Article',['blog','medium','linkedin']]};
+var ST={idea:'Idea',ready:'Ready',posted:'Posted'},NEXT={idea:'ready',ready:'posted',posted:'idea'},DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+S.week=1;S.cType='';
+function weekStart(w){var s=parseYmd(D&&D.camp.start)||mondayOf(new Date());s.setDate(s.getDate()+(w-1)*7);return s;}
+function renderCamp(){if(!D) return;var it=D.camp.items,w=S.week,s=weekStart(w),e=new Date(s);e.setDate(e.getDate()+6);
+  var wk=it.filter(function(x){return x.w===w;});
+  $('nCamp').textContent=it.filter(function(x){return x.st==='ready';}).length;
+  $('kC1').textContent=wk.length;$('kC2').textContent=it.filter(function(x){return x.st==='idea';}).length;$('kC3').textContent=it.filter(function(x){return x.st==='ready';}).length;$('kC4').textContent=it.filter(function(x){return x.st==='posted';}).length;
+  var f={month:'short',day:'numeric'};$('wTitle').textContent='Week '+w+' · '+s.toLocaleDateString('en-CA',f)+' – '+e.toLocaleDateString('en-CA',f);
+  $('wPrev').disabled=w<=1;$('cStart').value=D.camp.start;var today=ymd(new Date());
+  $('cWeek').innerHTML=DAYS.map(function(dn,d){var day=new Date(s);day.setDate(day.getDate()+d);
+    var list=wk.filter(function(x){return x.d===d&&(!S.cType||x.type===S.cType);});
+    return '<div class="day glass'+(ymd(day)===today?' today':'')+'" data-d="'+d+'"><div class="dh"><b>'+dn+'</b><span>'+day.toLocaleDateString('en-CA',f)+'</span></div>'+
+      list.map(function(x){var ty=TYPE[x.type]||TYPE.post;
+        return '<div class="ci '+x.st+'" role="button" tabindex="0" data-id="'+x.id+'"><div class="tp">'+ty[0]+' '+(x.pf||[]).map(function(p){return '<span class="pf">'+esc(PF[p]||p)+'</span>';}).join('')+'</div>'+
+          '<div class="t">'+esc(x.title||'(untitled)')+'</div>'+(x.hook?'<div class="h">'+esc(x.hook)+'</div>':'')+
+          '<button class="stp '+x.st+'" data-st="1" title="Tap: Idea → Ready → Posted">'+(x.st==='posted'?'✓ ':'')+ST[x.st]+'</button></div>';}).join('')+
+      '<button class="addi" data-add="'+d+'">＋ Add</button></div>';}).join('');}
+$('cWeek').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){editItem(null,+a.dataset.add);return;}
+  var c=e.target.closest('.ci');if(!c) return;var x=D.camp.items.filter(function(y){return y.id===c.dataset.id;})[0];if(!x) return;
+  if(e.target.closest('[data-st]')){x.st=NEXT[x.st]||'idea';saveData();toast(x.title+' → '+ST[x.st]);return;}
+  editItem(x);});
+$('cWeek').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('ci')) e.target.click();});
+$('wPrev').onclick=function(){if(S.week>1){S.week--;renderCamp();}};$('wNext').onclick=function(){S.week++;renderCamp();};
+$('cStart').onchange=function(){var d=parseYmd($('cStart').value);if(!d) return;D.camp.start=ymd(mondayOf(d));saveData();};
+$('cType').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;S.cType=b.dataset.v;[].forEach.call($('cType').children,function(x){x.classList.toggle('on',x===b);});renderCamp();});
+var ED=null;
+function edSeg(id,v){[].forEach.call($(id).children,function(x){x.classList.toggle('on',x.dataset.v===v);});}
+function edPf(type,on){var all=Object.keys(PF),pref=(TYPE[type]||TYPE.post)[2];all.sort(function(a,b){return (pref.indexOf(a)<0)-(pref.indexOf(b)<0);});
+  $('ePf').innerHTML=all.map(function(p){return '<button type="button" data-p="'+p+'" class="'+(on.indexOf(p)>=0?'on':'')+'">'+esc(PF[p])+'</button>';}).join('');}
+function editItem(x,d){var s=weekStart(S.week);ED=x?JSON.parse(JSON.stringify(x)):{id:'',w:S.week,d:d||0,type:S.cType||'video',pf:(TYPE[S.cType||'video'])[2].slice(),title:'',hook:'',caption:'',st:'idea',url:''};
+  $('cEdH').textContent=x?'Edit content':'New content';edSeg('eType',ED.type);edSeg('eSt',ED.st);edPf(ED.type,ED.pf);
+  $('eDay').innerHTML=DAYS.map(function(n,i){var dd=new Date(s);dd.setDate(dd.getDate()+i);return '<option value="'+i+'">'+n+' · '+dd.toLocaleDateString('en-CA',{month:'short',day:'numeric'})+'</option>';}).join('');$('eDay').value=ED.d;
+  $('eTitle').value=ED.title;$('eHook').value=ED.hook;$('eCap').value=ED.caption;$('eUrl').value=ED.url||'';$('eDel').hidden=!x;$('cEd').classList.add('on');$('eTitle').focus();}
+$('eType').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var old=ED.type;ED.type=b.dataset.v;edSeg('eType',ED.type);
+  if(JSON.stringify(ED.pf)===JSON.stringify(TYPE[old][2])) ED.pf=TYPE[ED.type][2].slice();edPf(ED.type,ED.pf);});
+$('eSt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;ED.st=b.dataset.v;edSeg('eSt',ED.st);});
+$('ePf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var p=b.dataset.p,i=ED.pf.indexOf(p);if(i>=0) ED.pf.splice(i,1);else ED.pf.push(p);b.classList.toggle('on',i<0);});
+$('eNo').onclick=function(){$('cEd').classList.remove('on');};
+$('eSave').onclick=function(){ED.title=$('eTitle').value.trim();ED.hook=$('eHook').value.trim();ED.caption=$('eCap').value.trim();ED.url=$('eUrl').value.trim();ED.d=+$('eDay').value;
+  if(!ED.title&&!ED.hook){toast('Give it a title or a hook.',true);$('eTitle').focus();return;}
+  if(ED.id) D.camp.items=D.camp.items.map(function(y){return y.id===ED.id?ED:y;});else{ED.id=uid();D.camp.items.push(ED);}
+  $('cEd').classList.remove('on');saveData();toast('Saved: '+(ED.title||ED.hook));};
+$('eDel').onclick=function(){var id=ED.id,t=ED.title;$('cEd').classList.remove('on');ask('Delete “'+(t||'this content')+'”?','It disappears from the plan on every device.').then(function(ok){if(!ok){$('cEd').classList.add('on');return;}
+  D.camp.items=D.camp.items.filter(function(y){return y.id!==id;});saveData();toast('Deleted');});};
+$('eCopy').onclick=function(){var t=[$('eHook').value.trim(),$('eCap').value.trim()].filter(Boolean).join('\n\n');if(!t){toast('Nothing to copy yet.',true);return;}copyText(t,'Hook and caption copied');};
+
+/* ---------- 5. roadmap ---------- */
+var COLS=[['backlog','Backlog'],['next','Building Next'],['shipped','Shipped in v2']];
+function roadOf(n){return D&&D.road.filter(function(x){return x.from===n;})[0];}
+function colList(c){return D.road.filter(function(x){return x.col===c;}).sort(function(a,b){return (a.pri-b.pri)||((a.o||0)-(b.o||0))||(a.t-b.t);});}
+function renderRoad(){if(!D) return;var R=D.road;
+  $('nRoad').textContent=R.filter(function(x){return x.col==='next';}).length;
+  $('kM1').textContent=R.filter(function(x){return x.col==='backlog';}).length;$('kM2').textContent=R.filter(function(x){return x.col==='next';}).length;$('kM3').textContent=R.filter(function(x){return x.col==='shipped';}).length;$('kM4').textContent=R.filter(function(x){return x.from;}).length;
+  $('mCols').innerHTML=COLS.map(function(c,ci){var L=colList(c[0]);
+    return '<div class="col glass" data-col="'+c[0]+'"><h3>'+c[1]+' <em>'+L.length+'</em></h3>'+(L.length?L.map(function(x,i){
+      return '<div class="ri" data-id="'+x.id+'"><div class="rb"><button class="prio p'+x.pri+'" data-pri="1" title="Priority: tap to change">P'+x.pri+'</button>'+(x.from?'<a class="chip k" href="#reports" data-from="'+x.from+'" title="Open the report">#MK-'+x.from+'</a>':'')+(x.shipped?'<span class="chip open">'+esc(new Date(x.shipped).toLocaleDateString('en-CA',{month:'short',day:'numeric'}))+'</span>':'')+'</div>'+
+        '<div class="t" data-edit="1">'+esc(x.title)+'</div>'+(x.note?'<div class="n">'+esc(x.note)+'</div>':'')+
+        '<div class="rb"><button class="mini" data-mv="-1" '+(ci===0?'disabled':'')+' aria-label="Move left">◀</button><button class="mini" data-mv="1" '+(ci===2?'disabled':'')+' aria-label="Move right">▶</button><span class="sp"></span>'+
+        '<button class="mini" data-up="-1" '+(i===0?'disabled':'')+' aria-label="Up">▲</button><button class="mini" data-up="1" '+(i===L.length-1?'disabled':'')+' aria-label="Down">▼</button></div></div>';}).join(''):'<p class="note" style="text-align:center;margin:20px 0">Nothing here yet.</p>')+'</div>';}).join('');}
+$('mAdd').onsubmit=function(e){e.preventDefault();var t=$('mTitle').value.trim();if(!t){$('mTitle').focus();return;}
+  D.road.push({id:uid(),title:t,note:'',col:'backlog',pri:+$('mPri').value||2,t:Date.now()});$('mTitle').value='';saveData();toast('Added to the Backlog');};
+$('mCols').addEventListener('click',function(e){var f=e.target.closest('[data-from]');if(f){e.preventDefault();show('reports');S.rState='all';[].forEach.call($('rState').children,function(x){x.classList.toggle('on',x.dataset.v==='all');});$('rQ').value='#'+f.dataset.from;renderReports();return;}
+  var card=e.target.closest('.ri'),b=e.target.closest('button,[data-edit]');if(!card||!b) return;var x=D.road.filter(function(y){return y.id===card.dataset.id;})[0];if(!x) return;
+  if(b.dataset.pri){x.pri=x.pri>=3?1:x.pri+1;saveData();return;}
+  if(b.dataset.mv){var k=COLS.map(function(c){return c[0];}),n=k.indexOf(x.col)+(+b.dataset.mv);if(n<0||n>2) return;x.col=k[n];x.o=Date.now();if(x.col==='shipped') x.shipped=Date.now();else delete x.shipped;
+    saveData();toast(x.title+' → '+COLS[n][1]);return;}
+  if(b.dataset.up){var L=colList(x.col),i=L.indexOf(x),j=i+(+b.dataset.up);if(j<0||j>=L.length) return;var y=L[j];
+    if(y.pri!==x.pri){x.pri=y.pri;}L.forEach(function(z,q){z.o=q;});x.o=j;y.o=i;saveData();return;}
+  if(b.dataset.edit) editRoad(x);});
+var RE_=null;
+function editRoad(x){RE_=x;$('rTitle').value=x.title;$('rNote').value=x.note||'';$('mEd').classList.add('on');$('rTitle').focus();}
+$('rNo').onclick=function(){$('mEd').classList.remove('on');};
+$('rSave').onclick=function(){var t=$('rTitle').value.trim();if(!t){$('rTitle').focus();return;}RE_.title=t;RE_.note=$('rNote').value.trim();$('mEd').classList.remove('on');saveData();};
+$('rDel').onclick=function(){var x=RE_;$('mEd').classList.remove('on');ask('Delete “'+x.title+'”?','It leaves the roadmap on every device.').then(function(ok){if(!ok) return;D.road=D.road.filter(function(y){return y.id!==x.id;});saveData();renderReports();toast('Deleted');});};
+/* one click from a report: Backlog, P2 (P1 for a crash), linked to the ticket */
+function roadFromReport(r){if(!D) D=freshData();
+  D.road.push({id:uid(),title:((r.msg||'').split('\n')[0]||r.title.replace(/ · build \S+$/,'').replace(/ · [^·]{1,24}$/,'')||KIND_NAME[r.kind]||'Feature').slice(0,140),note:(r.msg||'').split('\n').slice(1).join('\n').trim().slice(0,1000),col:'backlog',pri:r.kind==='lag'?1:2,from:r.n,t:Date.now()});
+  saveData();renderReports();toast('#MK-'+r.n+' added to the Roadmap (Backlog)');}
+
+/* ---------- (Dec 29) promote beta -> live v2, through the MapKoon server ---------- */
+var P={st:null,poll:0,started:0,tick:0};
+function pBadge(s){if(!s||s.ok===false) return ['err','v2 · status unavailable'];var r=s.run||{};
+  if(/queued|in_progress|waiting|requested|pending/.test(r.status||'')) return ['busy','⏳ Promoting…'];
+  if(r.conclusion&&r.conclusion!=='success'&&(!s.live||!s.live.at||Date.parse(r.at)>Date.parse(s.live.at))) return ['bad','✕ Last promote failed'];
+  if(s.ahead>0) return ['ahead','● Beta ahead · '+s.ahead+' change'+(s.ahead>1?'s':'')];
+  return ['ok','✓ Live v2 = beta'+(s.live&&s.live.build?' · build '+s.live.build:'')];}
+function pStatus(fresh){return fetch(SERVER+'/admin/promote/status'+(fresh?'?fresh=1':'')).then(function(r){if(!r.ok) throw new Error(r.status);return r.json();})
+  .then(function(j){P.st=j;pPaint();return j;}).catch(function(){P.st={ok:false};pPaint();return P.st;});}
+function pPaint(){var b=pBadge(P.st),e=$('pBadge');e.className='pbadge '+b[0];e.textContent=b[1];
+  var s=P.st||{},live=s.live,run=s.run;$('promSt').innerHTML='<span class="pbadge '+b[0]+'" style="cursor:default">'+esc(b[1])+'</span>';
+  $('promLive').innerHTML=live&&live.build?'Live v2: build <b style="color:var(--text)">'+esc(live.build)+'</b>'+(live.at?' · promoted '+esc(ago(Date.parse(live.at))):'')+(live.from?' · from <code>'+esc(String(live.from).slice(0,7))+'</code>':'')+(live.by?' · by '+esc(live.by):''):(s.ok===false?'The MapKoon server did not answer.':'v2 has not been promoted from beta yet.');
+  var w=s.waiting||[];$('promList').innerHTML=w.length?w.map(function(c){return '<li title="'+esc(c.msg)+'"><code>'+esc(String(c.sha).slice(0,7))+'</code>'+esc(c.msg)+'</li>';}).join('')+(s.ahead>w.length?'<li>… and '+(s.ahead-w.length)+' more</li>':''):(s.ok===false?'':'<li>No beta changes waiting.</li>');
+  $('promRun').innerHTML=run&&run.at?'Last run: '+esc(run.conclusion||run.status)+' · '+esc(ago(Date.parse(run.at)))+(run.url?' · <a href="'+esc(run.url)+'" target="_blank" rel="noopener">open on GitHub ↗</a>':''):'';
+  $('promGo').disabled=b[0]==='busy'||P.sending||!S.tok;}
+function openPromote(){$('promMsg').textContent='';$('promMsg').className='pmsg';$('promForce').checked=false;
+  if(!S.tok){$('promMsg').className='pmsg bad';$('promMsg').textContent='Add your GitHub token in Settings first: the server checks it may push to Tessynav/tessynav.github.io.';}
+  $('prom').classList.add('on');pPaint();pStatus(true);}
+$('promote').onclick=openPromote;$('pBadge').onclick=openPromote;$('promNo').onclick=function(){$('prom').classList.remove('on');};
+$('promGo').onclick=function(){var m=$('promMsg');m.className='pmsg';m.textContent='Starting…';P.sending=true;pPaint();
+  fetch(SERVER+'/admin/promote',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.tok},body:JSON.stringify({from:'admin',force:$('promForce').checked})})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){j._s=r.status;return j;});})
+  .then(function(j){P.sending=false;
+    if(j.ok){m.textContent='Started. Following the run…';P.started=Date.now();P.st=Object.assign({},P.st||{},{run:{status:'queued',at:new Date().toISOString()}});pPaint();pFollow();toast('🚀 Promote started');return;}
+    m.className='pmsg bad';m.textContent=j.why||j.error||('The server said '+j._s);pPaint();})
+  .catch(function(){P.sending=false;m.className='pmsg bad';m.textContent='The MapKoon server could not be reached.';pPaint();});};
+function pFollow(){clearTimeout(P.poll);if(Date.now()-P.started>480000) return;
+  P.poll=setTimeout(function(){P.poll=0;pStatus(true).then(function(s){var r=s&&s.run||{};
+    if(/queued|in_progress|waiting|requested|pending/.test(r.status||'')||!(r.at&&Date.parse(r.at)>=P.started-60000)){pFollow();return;}
+    var ok=r.conclusion==='success',m=$('promMsg');m.className='pmsg '+(ok?'good':'bad');
+    m.textContent=ok?'✓ Promoted. Pages publishes it in about a minute; drivers get it at their next update check.':'✕ The run failed: open it on GitHub (it lists any file edited straight in v2/).';
+    toast(ok?'✓ Beta promoted to live v2':'✕ Promote failed',!ok,8000);});},5000);}
+/* the live badge: now, then every minute while this page is in view */
+setInterval(function(){if(!document.hidden&&!P.poll) pStatus();},60000);
+
 /* ---------- tabs, filters, settings ---------- */
 function seg(id,key,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;S[key]=b.dataset.v;[].forEach.call($(id).children,function(x){x.classList.toggle('on',x===b);});fn();});}
 seg('rState','rState',renderReports);seg('bState','bState',renderBeta);seg('hState','hState',renderHaz);
 $('rQ').oninput=renderReports;$('rKind').onchange=renderReports;$('bQ').oninput=renderBeta;
 function show(tab){S.tab=tab;[].forEach.call(document.querySelectorAll('.tab'),function(t){var on=t.dataset.tab===tab;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);});
-  [].forEach.call(document.querySelectorAll('[data-pane]'),function(p){p.hidden=p.dataset.pane!==tab||(!S.tok&&tab!=='haz');});
-  $('gate').hidden=!!S.tok||tab==='haz';try{history.replaceState(null,'','#'+tab);}catch(e){}
+  var local=tab==='haz'||tab==='camp'||tab==='road';   /* (the campaign and the roadmap also work without GitHub, in this browser) */
+  [].forEach.call(document.querySelectorAll('[data-pane]'),function(p){p.hidden=p.dataset.pane!==tab||(!S.tok&&!local);});
+  $('gate').hidden=!!S.tok||local;try{history.replaceState(null,'','#'+tab);}catch(e){}
   if(tab==='haz'&&!S.hazLoaded){S.hazLoaded=true;loadHaz();}}
 [].forEach.call(document.querySelectorAll('.tab'),function(t){t.onclick=function(){show(t.dataset.tab);};});
 function keyVis(on){var i=$('sKey'),b=$('sKeyEye');i.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-pressed',on?'true':'false');}
@@ -475,14 +761,14 @@ $('sSave').onclick=function(){var t=$('sTok').value.trim(),k=$('sKey').value.rep
   S.tok=t;S.key=k;S.pin=p;hideQr();$('set').classList.remove('on');load();};
 $('sForget').onclick=function(){try{['mk_admin_gh','mk_admin_rkey','mk_admin_pin','mk_admin_fb'].forEach(function(k){localStorage.removeItem(k);});sessionStorage.removeItem('mk_admin_rkey');}catch(e){}
   S.tok=S.key=S.pin='';S.issues=[];hideQr();$('set').classList.remove('on');load();toast('Everything forgotten on this browser');};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){hideQr();['set','ask'].forEach(function(id){$(id).classList.remove('on');});$('lbX').onclick();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){hideQr();['set','ask','prom','cEd','mEd'].forEach(function(id){$(id).classList.remove('on');});$('lbX').onclick();}});
 $('refresh').onclick=function(){S.blobs={};S.hazLoaded=false;load();if(S.tab==='haz'){S.hazLoaded=true;loadHaz();}};
 function conn(on,t){$('conn').classList.toggle('on',on);$('conn').querySelector('span').textContent=t;}
 function load(){show(S.tab);
-  if(!S.tok){conn(false,'GitHub not connected');renderReports();renderBeta();return;}
+  if(!S.tok){conn(false,'GitHub not connected');if(!D) D=freshData();loadData();renderReports();renderBeta();pStatus();return;}
   conn(false,'Loading…');$('rList').innerHTML='<div class="empty glass"><span class="spin"></span></div>';
-  loadIssues().then(function(a){S.issues=a;conn(true,'GitHub connected · '+a.length+' issues');renderReports();renderBeta();}).catch(function(e){conn(false,'GitHub error');$('rList').innerHTML='<div class="empty glass"><b>Couldn\'t load the reports</b>'+esc(e.message)+'</div>';toast(e.message,true);});
-  loadSpots();}
+  loadIssues().then(function(a){S.issues=a;conn(true,'GitHub connected · '+a.length+' issues');loadData();renderReports();renderBeta();}).catch(function(e){conn(false,'GitHub error');$('rList').innerHTML='<div class="empty glass"><b>Couldn\'t load the reports</b>'+esc(e.message)+'</div>';toast(e.message,true);});
+  loadSpots();pStatus();}
 /* ---------- 1-scan phone sync: the Settings QR opens /admin/#sync=<base64url {t:token,k:key}> ---------- */
 function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4) s+='=';return decodeURIComponent(escape(atob(s)));}
@@ -508,7 +794,7 @@ $('sQr').onclick=function(){if(!$('qrBox').hidden){hideQr();return;}
   try{localStorage.setItem('mk_admin_gh',t);if(k){localStorage.setItem('mk_admin_rkey',k);sessionStorage.setItem('mk_admin_rkey',k);}}catch(e){}
   S.tok=t;if(k) S.key=k;setTimeout(function(){toast('Synced: GitHub token'+(k?' and reports key':'')+' saved on this phone');},0);})();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
-var h=(location.hash||'').slice(1);if(h==='beta'||h==='haz'||h==='reports') S.tab=h;
+var h=(location.hash||'').slice(1);if(/^(beta|haz|reports|camp|road)$/.test(h)) S.tab=h;
 load();
 })();
 </script>
