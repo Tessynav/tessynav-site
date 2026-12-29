@@ -59,7 +59,9 @@ input[type=search]{flex:1;min-width:200px}
 .ih{display:flex;gap:10px;align-items:flex-start}.ih h3{font-size:15px;flex:1;min-width:0;overflow-wrap:anywhere}
 .num{color:var(--sub);font-size:12px;white-space:nowrap}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--sub);white-space:nowrap}
-.chip.k{background:rgba(34,211,238,.14);color:var(--accent2)}.chip.open{background:rgba(52,211,153,.14);color:#6ee7b7}.chip.closed{background:rgba(148,163,184,.14);color:#cbd5e1}
+.chip.k{background:rgba(34,211,238,.14);color:var(--accent2)}.chip.st-open{background:rgba(138,180,248,.16);color:#bfd5ff}.chip.st-investigating{background:rgba(245,185,66,.16);color:#fcd34d}.chip.st-fixed{background:rgba(52,211,153,.14);color:#6ee7b7}
+.stsel button[data-st=investigating].on{background:rgba(245,185,66,.2)}.stsel button[data-st=fixed].on{background:rgba(52,211,153,.2)}.stsel button[disabled]{opacity:.5}
+.reply{margin-top:10px}.reply .rrow{display:flex;gap:8px}.reply input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);background:rgba(0,0,0,.25);color:inherit;font:inherit;font-size:13px}.reply .rsent{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:rgba(52,211,153,.08);border-left:3px solid #34d399;font-size:13px}.reply .rsent b{display:block;font-size:11px;color:#6ee7b7;text-transform:uppercase;letter-spacing:.04em}.chip.open{background:rgba(52,211,153,.14);color:#6ee7b7}.chip.closed{background:rgba(148,163,184,.14);color:#cbd5e1}
 .chip.beta{background:rgba(168,85,247,.16);color:#d8b4fe}.chip.inv{background:rgba(52,211,153,.14);color:#6ee7b7}.chip.uns{background:rgba(251,113,133,.14);color:#fda4af}.chip.warn{background:rgba(251,191,36,.14);color:#fcd34d}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .msg{margin:0;padding:10px 12px;border-left:3px solid var(--accent);background:rgba(34,211,238,.05);border-radius:0 10px 10px 0;color:#d6e4f0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}
@@ -133,9 +135,9 @@ html,body{overflow-x:hidden}
 
   <!-- 1. user reports -->
   <section id="tab-reports" data-pane="reports">
-    <div class="kpis"><div class="kpi glass"><b id="kR1">–</b><span>Reports</span></div><div class="kpi glass"><b id="kR2">–</b><span>Open</span></div><div class="kpi glass"><b id="kR3">–</b><span>Resolved</span></div><div class="kpi glass"><b id="kR4">–</b><span>With GPS</span></div></div>
+    <div class="kpis"><div class="kpi glass"><b id="kR1">–</b><span>Reports</span></div><div class="kpi glass"><b id="kR2">–</b><span>Open</span></div><div class="kpi glass"><b id="kR3">–</b><span>Fixed</span></div><div class="kpi glass"><b id="kR4">–</b><span>With GPS</span></div></div>
     <div class="bar">
-      <div class="seg" id="rState"><button data-v="all">All</button><button data-v="open" class="on">Open</button><button data-v="closed">Resolved</button></div>
+      <div class="seg" id="rState"><button data-v="all">All</button><button data-v="open" class="on">Open</button><button data-v="closed">Fixed</button></div>
       <select id="rKind" aria-label="Report type"><option value="">Every type</option></select>
       <input type="search" id="rQ" placeholder="Search message, device, build, tester, #number…" aria-label="Search reports">
     </div>
@@ -196,9 +198,12 @@ var REPO='Tessynav/tessynav-feedback',REPORTS_REPO='Tessynav/tessynav-reports',S
 var FB={apiKey:'AIzaSyCBRR9gPPRnhNALC2V5uHmbtr7pR0R7EA8',projectId:'tessynav-958f3'};
 var LIFE={police:60,accident:120,jam:30,stand:30,breakdown:60,fog:120,rain:120,wind:120,flood:180},YES=20;
 var KIND_ICON={police:'🚓',accident:'💥',jam:'🚗',stand:'⛔',closed:'🚧',lane:'↔️',works:'🦺',breakdown:'🛻',pothole:'🕳️',hazard:'⚠️',ice:'🧊',fog:'🌫️',flood:'🌊',rain:'🌧️',wind:'💨'};
-var KIND_NAME={bug:'Something went wrong',route:'Wrong route',map:'Map error',idea:'Idea',moment:'Moment while driving'};
+var KIND_NAME={bug:'Something went wrong',route:'Routing / ETA',map:'Map error',idea:'Suggestion',moment:'Moment while driving',visual:'3D Map / Visual',camera:'Camera / Alert',lag:'Lag / Crash'};
+/* (tickets #MK-num) the status the driver sees in the app's My Reports: labels status:open / status:investigating / status:fixed (Fixed also closes the issue) */
+var ST_NAME={open:'Open',investigating:'Investigating',fixed:'Fixed'};
+function stOf(r){return r.labels.indexOf('status:fixed')>=0||r.state==='closed'?'fixed':r.labels.indexOf('status:investigating')>=0?'investigating':'open';}
 var $=function(id){return document.getElementById(id);};
-var S={tok:ls('mk_admin_gh'),key:ls('mk_admin_rkey')||ss('mk_admin_rkey'),pin:ls('mk_admin_pin'),issues:[],haz:[],spots:null,tab:'reports',rState:'open',bState:'all',hState:'active',hKind:'',blobs:{}};
+var S={tok:ls('mk_admin_gh'),key:ls('mk_admin_rkey')||ss('mk_admin_rkey'),pin:ls('mk_admin_pin'),issues:[],haz:[],spots:null,tab:'reports',rState:'open',bState:'all',hState:'active',hKind:'',blobs:{},replies:{}};
 function ls(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
 function ss(k){try{return sessionStorage.getItem(k)||'';}catch(e){return '';}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -247,16 +252,17 @@ function renderReports(){var R=reports(),q=$('rQ').value.trim().toLowerCase(),k=
   var el=$('rList');
   if(!list.length){el.innerHTML='<div class="empty glass"><b>'+(R.length?'Nothing matches':'No reports yet')+'</b>'+(R.length?'Try another filter or search.':'Reports sent from the app appear here.')+'</div>';return;}
   el.innerHTML=list.map(function(r){var m=r.meta,dev=String(m.Device||'').replace(/Mozilla\/5\.0 \(([^)]*)\).*/,'$1').slice(0,70);
-    var tags=r.labels.filter(function(l){return l!==r.kind;});
+    var tags=r.labels.filter(function(l){return l!==r.kind&&!/^status:/.test(l);}),st=stOf(r),rep=S.replies[r.n];if(rep===undefined&&r.comments) loadReply(r);
     return '<article class="item glass'+(r.state==='closed'?' closed':'')+'" data-n="'+r.n+'">'+
-      '<div class="ih"><span class="chip k">'+esc(KIND_NAME[r.kind]||r.kind)+'</span><h3>'+esc(r.title)+'</h3><span class="num">#'+r.n+'</span></div>'+
-      '<div class="chips"><span class="chip '+(r.state==='open'?'open':'closed')+'">'+(r.state==='open'?'● Open':'✓ Resolved')+'</span><span class="chip" title="'+esc(when(r.created))+'">🕒 '+esc(ago(r.created))+'</span>'+(r.comments?'<span class="chip">💬 '+r.comments+'</span>':'')+tags.map(function(l){return '<span class="chip">'+esc(l)+'</span>';}).join('')+'</div>'+
+      '<div class="ih"><span class="chip k">'+esc(KIND_NAME[r.kind]||r.kind)+'</span><h3>'+esc(r.title)+'</h3><span class="num">#MK-'+r.n+'</span></div>'+
+      '<div class="chips"><span class="chip st-'+st+'">'+(st==='fixed'?'✓ ':'● ')+ST_NAME[st]+'</span>'+(r.meta.Notify?'<span class="chip warn" title="'+esc(r.meta.Notify)+'">🔔 notify when fixed'+(r.labels.indexOf('notified')>=0?' · told':'')+'</span>':'')+'<span class="chip" title="'+esc(when(r.created))+'">🕒 '+esc(ago(r.created))+'</span>'+(r.comments?'<span class="chip">💬 '+r.comments+'</span>':'')+tags.map(function(l){return '<span class="chip">'+esc(l)+'</span>';}).join('')+'</div>'+
       (r.msg?'<p class="msg">'+esc(r.msg)+'</p>':'<p class="msg none">No message</p>')+
       '<dl class="meta">'+[['Build',m.Build],['Device',dev],['Screen',m.Screen],['GPS',m.GPS],['Route',m.Route],['Tester',m.Tester],['Language',m.Language],['Position',r.pos?r.pos.lat.toFixed(5)+', '+r.pos.lon.toFixed(5):'not shared']].filter(function(x){return x[1]&&x[1]!=='—';}).map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'</dl>'+
       ((r.shots.length||r.clip)?'<div class="shots">'+r.shots.map(function(s,j){return '<button class="shot" data-shot="'+j+'" aria-label="'+(s.auto?'Automatic snapshot':'Screenshot')+'">'+(s.auto?'auto':'…')+'</button>';}).join('')+(r.clip?'<button class="shot clip" data-clip="1">▶ clip</button>':'')+'</div>':'')+
       '<div class="acts">'+(r.pos?'<a class="btn pri sm" target="_blank" rel="noopener" href="'+APP+'#'+r.pos.lat.toFixed(6)+','+r.pos.lon.toFixed(6)+'">🗺 Inspect in 3D Map</a>':'<button class="btn sm" disabled title="The driver did not share the position">🗺 No GPS</button>')+
-      (r.state==='open'?'<button class="btn ok sm" data-close="1">✓ Mark Resolved</button>':'<button class="btn sm" data-open="1">↺ Reopen</button>')+
-      '<a class="btn sm" target="_blank" rel="noopener" href="'+esc(r.url)+'">GitHub ↗</a></div></article>';}).join('');
+      '<div class="seg stsel" role="group" aria-label="Status">'+['open','investigating','fixed'].map(function(x){return '<button data-st="'+x+'" class="'+(x===st?'on':'')+'">'+ST_NAME[x]+'</button>';}).join('')+'</div>'+
+      '<a class="btn sm" target="_blank" rel="noopener" href="'+esc(r.url)+'">GitHub ↗</a></div>'+
+      '<div class="reply">'+(rep?'<p class="rsent"><b>Reply shown to the driver</b>'+esc(rep)+'</p>':'')+'<div class="rrow"><input maxlength="500" placeholder="Reply to driver (shown in the app’s My Reports)" aria-label="Reply to driver"><button class="btn sm" data-reply="1">Send reply</button></div></div></article>';}).join('');
   lazyShots();}
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);loadShot(e.target);}});},{rootMargin:'200px'}):null;
 function lazyShots(){[].forEach.call(document.querySelectorAll('.shot[data-shot]'),function(b){if(io) io.observe(b);else loadShot(b);});}
@@ -352,10 +358,26 @@ $('lb').onclick=function(e){if(e.target===$('lb')) $('lbX').onclick();};
 $('rList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var r=rOf(b);if(!r) return;
   if(b.dataset.shot!=null){if(b.dataset.url) lightbox([b.dataset.url],(r.shots[+b.dataset.shot].auto?'Automatic snapshot':'Screenshot')+' · report #'+r.n);return;}
   if(b.dataset.clip){playClip(r,b);return;}
+  if(b.dataset.st){setStatus(r,b.dataset.st,b);return;}
+  if(b.dataset.reply){var inp=b.parentNode.querySelector('input'),t=inp.value.trim();if(!t){inp.focus();return;}b.disabled=true;
+    gh('/repos/'+REPO+'/issues/'+r.n+'/comments',{method:'POST',body:{body:'**Reply to driver:** '+t}}).then(function(){S.replies[r.n]=t;
+      S.issues=S.issues.map(function(x){if(x.number===r.n) x.comments=(x.comments||0)+1;return x;});renderReports();toast('Reply sent to #MK-'+r.n+' (the driver sees it in My Reports)');}).catch(function(e){b.disabled=false;toast(e.message,true);});return;}
   if(b.dataset.close||b.dataset.open){var close=!!b.dataset.close;b.disabled=true;
     gh('/repos/'+REPO+'/issues/'+r.n,{method:'PATCH',body:close?{state:'closed',state_reason:'completed'}:{state:'open'}}).then(function(i){
       S.issues=S.issues.map(function(x){return x.number===i.number?i:x;});renderReports();toast(close?'#'+r.n+' marked resolved':'#'+r.n+' reopened');
       if(close) gh('/repos/'+REPO+'/issues/'+r.n+'/labels/new',{method:'DELETE'}).catch(function(){});}).catch(function(e){b.disabled=false;toast(e.message,true);});}});
+
+/* (tickets) one click: the status labels (the other status labels and "new" go), Fixed closes the issue, the others reopen it; Fixed then asks the server to tell a driver who left a contact */
+function setStatus(r,st,b){if(stOf(r)===st) return;var L=r.labels.filter(function(l){return !/^status:/.test(l)&&l!=='new';}).concat(['status:'+st]);
+  [].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.disabled=true;});
+  gh('/repos/'+REPO+'/issues/'+r.n,{method:'PATCH',body:st==='fixed'?{state:'closed',state_reason:'completed',labels:L}:{state:'open',labels:L}}).then(function(i){
+    S.issues=S.issues.map(function(x){return x.number===i.number?i:x;});renderReports();toast('#MK-'+r.n+' → '+ST_NAME[st]);
+    if(st==='fixed'&&r.meta.Notify) fetch(SERVER+'/feedback/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({num:r.n})}).then(function(x){return x.json();}).then(function(j){
+      if(j.sent==='email') toast('#MK-'+r.n+' fixed · the driver was emailed');else if(j.sent==='telegram-owner') toast('#MK-'+r.n+' fixed · message '+r.meta.Notify+' on Telegram (reminder sent to you)',false,9000);else if(j.ok===false) toast('Fixed, but the driver could not be told: '+(j.why||'?'),true);}).catch(function(){toast('Fixed, but the server could not tell the driver.',true);});
+  }).catch(function(e){renderReports();toast(e.message,true);});}
+/* the newest reply posted to a report (a comment starting with **Reply to driver:**), read once */
+function loadReply(r){S.replies[r.n]='';gh('/repos/'+REPO+'/issues/'+r.n+'/comments?per_page=100').then(function(a){var t='';(a||[]).forEach(function(c){var m=/^\*\*Reply to driver:\*\*\s*([\s\S]*)$/.exec(String(c.body||'').trim());if(m) t=m[1].trim();});
+  if(t){S.replies[r.n]=t;renderReports();}}).catch(function(){});}
 
 /* ---------- 2. beta testers & waitlist ---------- */
 function signups(){return S.issues.filter(function(i){return labels(i).indexOf('waitlist')>=0;}).map(parseSignup).sort(function(a,b){return a.created-b.created;});}
