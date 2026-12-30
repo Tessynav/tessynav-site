@@ -3,7 +3,7 @@
    (launchPlan(): every week written there, so a week added later shows up the next time this runs) and its first Monday (ICS_START).
    One reminder per post of the plan, at the best time of its slot, Montréal time, each with a 15-minute pop-up:
      Tuesday 8:30 AM    📣 MapKoon Reddit Post (r/TeslaModel3)
-     Thursday 7:30 PM   📣 MapKoon Facebook Groups Post (FR/EN)
+     Thursday 7:30 PM   📄 MapKoon Facebook Page Post (FR/EN)
      Saturday 12:00 PM  ✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
    UIDs stay the same from run to run (by week and day), so a calendar updates its events instead of adding copies, and the output
    only changes when the plan does (DTSTAMP stays as it was unless something else changed). The workflow calendar-ics.yml
@@ -32,9 +32,10 @@ const SLOTS = {
        body: (x) => [`This week's post: ${x.title}`, '', 'Copy it in MK Admin (📣 Campaign → 📋 Copy Reddit), post it, then answer every comment the same day.', '',
          `MK Admin: ${ADMIN}#camp`, 'Post to r/TeslaModel3: https://www.reddit.com/r/TeslaModel3/submit',
          ...((x.pf || []).includes('rmy') ? ['Also fits r/TeslaModelY: https://www.reddit.com/r/TeslaModelY/submit'] : [])] },
-  3: { key: 'thu', h: 19, m: 30, len: 30, summary: '📣 MapKoon Facebook Groups Post (FR/EN)',
-       body: (x) => [`This week's post: ${x.title}`, '', 'Post from your personal profile, French first then English. No link in the post: paste app.mapkoon.com/v2 as the first comment.', '',
-         `MK Admin: ${ADMIN}#camp`, 'Québec Tesla: https://www.facebook.com/groups/quebectesla/', 'Tesla Model 3 Québec: https://www.facebook.com/groups/Teslamodel3quebec/'] },
+  3: { key: 'thu', h: 19, m: 30, len: 30, summary: '📄 MapKoon Facebook Page Post (FR/EN)',
+       body: (x) => [`This week's post: ${x.title}`, '',
+         'Post on the MapKoon Facebook Page as the Page, audience Public (a post with the picture, or a Reel). Copy it in MK Admin (📣 Campaign → 📋 Copy FR + EN): French then English, the link and 5 hashtags included. Then answer every comment the same evening.', '',
+         `MK Admin: ${ADMIN}#camp`] },
   5: { key: 'sat', h: 12, m: 0, len: 15, summary: '✅ Verify MapKoon Auto-Posts (TikTok / IG / X)',
        body: (x) => [`Today's video: ${x.title}`, '', '1-minute check: Buffer published it cleanly on TikTok, Instagram and X, then reply to the early comments.', '',
          `MK Admin: ${ADMIN}#camp`] },

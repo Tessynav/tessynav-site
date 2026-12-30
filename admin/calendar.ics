@@ -27,8 +27,8 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:mapkoon-campaign-w1-tue@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270105T083000
 DTEND;TZID=America/Toronto:20270105T090000
 SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
@@ -48,30 +48,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w1-thu@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270107T193000
 DTEND;TZID=America/Toronto:20270107T200000
-SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+SUMMARY:📄 MapKoon Facebook Page Post (FR/EN)
 DESCRIPTION:Week 1 of the MapKoon campaign.\nThis week's post: Planif-Neige
- : snow removal on your curb\n\nPost from your personal profile\, French fi
- rst then English. No link in the post: paste app.mapkoon.com/v2 as the fir
- st comment.\n\nMK Admin: https://mapkoon.com/admin/#camp\nQuébec Tesla: h
- ttps://www.facebook.com/groups/quebectesla/\nTesla Model 3 Québec: https:
- //www.facebook.com/groups/Teslamodel3quebec/
+ : snow removal on your curb\n\nPost on the MapKoon Facebook Page as the Pa
+ ge\, audience Public (a post with the picture\, or a Reel). Copy it in MK 
+ Admin (📣 Campaign → 📋 Copy FR + EN): French then English\, the lin
+ k and 5 hashtags included. Then answer every comment the same evening.\n\n
+ MK Admin: https://mapkoon.com/admin/#camp
 URL:https://mapkoon.com/admin/#camp
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:📄 MapKoon Facebook Page Post (FR/EN)
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w1-sat@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270109T120000
 DTEND;TZID=America/Toronto:20270109T121500
 SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
@@ -90,8 +90,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w2-tue@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270112T083000
 DTEND;TZID=America/Toronto:20270112T090000
 SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
@@ -112,30 +112,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w2-thu@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270114T193000
 DTEND;TZID=America/Toronto:20270114T200000
-SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+SUMMARY:📄 MapKoon Facebook Page Post (FR/EN)
 DESCRIPTION:Week 2 of the MapKoon campaign.\nThis week's post: The REM on t
- he map\n\nPost from your personal profile\, French first then English. No 
- link in the post: paste app.mapkoon.com/v2 as the first comment.\n\nMK Adm
- in: https://mapkoon.com/admin/#camp\nQuébec Tesla: https://www.facebook.c
- om/groups/quebectesla/\nTesla Model 3 Québec: https://www.facebook.com/gr
- oups/Teslamodel3quebec/
+ he map\n\nPost on the MapKoon Facebook Page as the Page\, audience Public 
+ (a post with the picture\, or a Reel). Copy it in MK Admin (📣 Campaign 
+ → 📋 Copy FR + EN): French then English\, the link and 5 hashtags incl
+ uded. Then answer every comment the same evening.\n\nMK Admin: https://map
+ koon.com/admin/#camp
 URL:https://mapkoon.com/admin/#camp
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:📄 MapKoon Facebook Page Post (FR/EN)
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w2-sat@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270116T120000
 DTEND;TZID=America/Toronto:20270116T121500
 SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
@@ -154,8 +154,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w3-tue@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270119T083000
 DTEND;TZID=America/Toronto:20270119T090000
 SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
@@ -175,30 +175,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w3-thu@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270121T193000
 DTEND;TZID=America/Toronto:20270121T200000
-SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+SUMMARY:📄 MapKoon Facebook Page Post (FR/EN)
 DESCRIPTION:Week 3 of the MapKoon campaign.\nThis week's post: One tap to r
- eport a snow or road problem\n\nPost from your personal profile\, French f
- irst then English. No link in the post: paste app.mapkoon.com/v2 as the fi
- rst comment.\n\nMK Admin: https://mapkoon.com/admin/#camp\nQuébec Tesla: 
- https://www.facebook.com/groups/quebectesla/\nTesla Model 3 Québec: https
- ://www.facebook.com/groups/Teslamodel3quebec/
+ eport a snow or road problem\n\nPost on the MapKoon Facebook Page as the P
+ age\, audience Public (a post with the picture\, or a Reel). Copy it in MK
+  Admin (📣 Campaign → 📋 Copy FR + EN): French then English\, the li
+ nk and 5 hashtags included. Then answer every comment the same evening.\n\
+ nMK Admin: https://mapkoon.com/admin/#camp
 URL:https://mapkoon.com/admin/#camp
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:📄 MapKoon Facebook Page Post (FR/EN)
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w3-sat@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270123T120000
 DTEND;TZID=America/Toronto:20270123T121500
 SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
@@ -217,8 +217,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w4-tue@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270126T083000
 DTEND;TZID=America/Toronto:20270126T090000
 SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
@@ -239,30 +239,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w4-thu@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270128T193000
 DTEND;TZID=America/Toronto:20270128T200000
-SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+SUMMARY:📄 MapKoon Facebook Page Post (FR/EN)
 DESCRIPTION:Week 4 of the MapKoon campaign.\nThis week's post: Snow + REM: 
- one map for a Montréal winter\n\nPost from your personal profile\, French
-  first then English. No link in the post: paste app.mapkoon.com/v2 as the 
- first comment.\n\nMK Admin: https://mapkoon.com/admin/#camp\nQuébec Tesla
- : https://www.facebook.com/groups/quebectesla/\nTesla Model 3 Québec: htt
- ps://www.facebook.com/groups/Teslamodel3quebec/
+ one map for a Montréal winter\n\nPost on the MapKoon Facebook Page as the
+  Page\, audience Public (a post with the picture\, or a Reel). Copy it in 
+ MK Admin (📣 Campaign → 📋 Copy FR + EN): French then English\, the 
+ link and 5 hashtags included. Then answer every comment the same evening.\
+ n\nMK Admin: https://mapkoon.com/admin/#camp
 URL:https://mapkoon.com/admin/#camp
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:📄 MapKoon Facebook Page Post (FR/EN)
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mapkoon-campaign-w4-sat@mapkoon.com
-DTSTAMP:20261230T191022Z
-LAST-MODIFIED:20261230T191022Z
+DTSTAMP:20261230T192158Z
+LAST-MODIFIED:20261230T192158Z
 DTSTART;TZID=America/Toronto:20270130T120000
 DTEND;TZID=America/Toronto:20270130T121500
 SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
