@@ -145,6 +145,7 @@ html,body{overflow-x:hidden}
 .bt{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font:700 11px Inter;padding:3px 9px;border-radius:99px;background:rgba(34,211,238,.13);color:#a5f3fc;border:1px solid rgba(34,211,238,.3);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .gt{font-size:12px;line-height:1.4;color:var(--sub);border-radius:9px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.18)}.gt summary{cursor:pointer;padding:6px 9px;font-weight:700;color:#fcd34d;list-style:none}.gt summary::-webkit-details-marker{display:none}.gt summary:before{content:"▸ ";}.gt[open] summary:before{content:"▾ ";}.gt p{padding:0 9px 8px;margin:0}.gt p+p{padding-top:0}
 .vbox{display:flex;flex-direction:column;gap:6px;align-items:stretch}.vbox video{display:block;height:340px;max-width:100%;aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:10px;border:1px solid var(--line)}
+.avbar{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:14px;flex-wrap:wrap;margin-top:14px}.avbar img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px #22d3ee,0 0 14px rgba(34,211,238,.35)}.avt{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.avt span{font-size:12px;opacity:.7}.avbar .vdl{padding:0 16px;min-height:44px}
 .vdl{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:9px;background:linear-gradient(180deg,#22d3ee,#0ea5c6);color:#04121a;font:800 13px Inter;text-decoration:none}.vdl:hover{filter:brightness(1.08)}
 @media (max-width:600px){.vbox video{height:min(420px,70vh)}.vdl{min-height:44px}.gt summary{padding:10px 12px}}
 @media (min-width:1101px){.week{grid-template-columns:var(--wk,repeat(7,minmax(0,1fr)))}}
@@ -221,6 +222,7 @@ html,body{overflow-x:hidden}
 
   <!-- 4. campaign hub: a week, Monday to Sunday -->
   <section id="tab-camp" data-pane="camp" hidden>
+    <div class="avbar glass"><img src="/admin/media/rocco-3d-profile.png" alt="3D Rocco" width="56" height="56" loading="lazy"><div class="avt"><b>3D Rocco profile photo</b><span>1024 × 1024 PNG, made to stay whole in the round crop of TikTok, Instagram, X and YouTube</span></div><a class="vdl" id="avDl" href="/admin/media/rocco-3d-profile.png" download="rocco-3d-profile.png">↓ 3D Rocco Profile Avatar</a><button class="btn sm" id="avSh" hidden>📤 Save to Photos</button></div>
     <div class="kpis"><div class="kpi glass"><b id="kC1">–</b><span>This week</span></div><div class="kpi glass"><b id="kC2">–</b><span>Ideas</span></div><div class="kpi glass"><b id="kC3">–</b><span>Ready</span></div><div class="kpi glass"><b id="kC4">–</b><span>Posted</span></div></div>
     <div class="wkbar">
       <button class="btn sm" id="wPrev" aria-label="Previous week">◀</button><h3 id="wTitle">Week 1</h3><button class="btn sm" id="wNext" aria-label="Next week">▶</button>
@@ -958,11 +960,14 @@ var MEDIA={};
 function getMedia(m,b){var n=m.f.split('/').pop(),had=!!MEDIA[m.f],txt=b.textContent;b.disabled=true;b.textContent='⏳ …';
   var done=function(){b.disabled=false;b.textContent=txt;};
   (had?Promise.resolve(MEDIA[m.f]):fetch(m.u||PROMO+m.f).then(function(r){if(!r.ok) throw new Error('not found ('+r.status+'): run make-promo-videos.mjs and push');return r.blob();})).then(function(bl){MEDIA[m.f]=bl;
-    var file=new File([bl],n,{type:/mp4$/.test(n)?'video/mp4':'image/jpeg'});
+    var file=new File([bl],n,{type:/mp4$/.test(n)?'video/mp4':/png$/.test(n)?'image/png':'image/jpeg'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]}))
       return navigator.share({files:[file]}).catch(function(e){if(e.name==='NotAllowedError') toast('Ready: tap once more to share or save it');else if(e.name!=='AbortError') throw e;});
     var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},60000);toast('Downloaded: '+n);
   }).then(done,function(e){done();toast(n+': '+e.message,true);});}
+/* the 3D Rocco profile photo: a download, or on a phone the share sheet (Save Image puts it in Photos) */
+(function(){var b=$('avSh'),u='/admin/media/rocco-3d-profile.png';if(matchMedia('(pointer:coarse)').matches&&navigator.canShare) b.hidden=false;
+  b.addEventListener('click',function(){getMedia({f:'rocco-3d-profile.png',u:u},b);});$('avDl').addEventListener('click',function(){toast('Downloading: rocco-3d-profile.png');});})();
 $('cWeek').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){editItem(null,+a.dataset.add);return;}
   if(e.target.closest('video,.vdl,details')){if(e.target.closest('.vdl')) toast('Downloading: '+e.target.closest('.vdl').getAttribute('download'));return;}   /* (the player, the download and the tip work on their own) */
   var c=e.target.closest('.ci');if(!c) return;var x=D.camp.items.filter(function(y){return y.id===c.dataset.id;})[0];if(!x) return;
