@@ -1117,11 +1117,14 @@ function ghJ(tk,p){return ghApp(tk,p).then(function(r){return r.ok?r.json():null
 function ghPromoteStatus(tk){var R='/repos/'+GH_APP;
   return Promise.all([ghJ(tk,R+'/commits?sha=main&path=v2/build.json&per_page=1').then(function(c){return c&&c.length?ghJ(tk,R+'/contents/v2/build.json?ref=main'):null;}),ghJ(tk,R+'/actions/workflows/'+GH_WF+'/runs?per_page=1')]).then(function(a){
     if(!a[0]&&!a[1]) return {ok:false};
-    var live=null;try{if(a[0]&&a[0].content){var o=JSON.parse(atob(a[0].content.replace(/\s/g,'')));live={build:o.build,at:o.at,from:o.from,by:o.by};}}catch(e){}
+    var dec=function(x){try{return x&&x.content?JSON.parse(decodeURIComponent(escape(atob(x.content.replace(/\s/g,''))))):null;}catch(e){return null;}};
+    /* (Dec 30) v2/build.json is now the beta stamp copied by the promote ({commit,…}); the promote record moved to v2/promote.json */
+    var o0=dec(a[0]);return (o0&&!o0.build&&o0.commit?ghJ(tk,R+'/contents/v2/promote.json?ref=main').then(dec):Promise.resolve(o0)).then(function(o){
+    var live=o&&o.build?{build:o.build,at:o.at,from:o.from,by:o.by}:null;
     return ghJ(tk,R+'/commits?sha=main&path=beta&per_page=40'+(live&&live.at?'&since='+encodeURIComponent(live.at):'')).then(function(cm){
-      var w=(Array.isArray(cm)?cm:[]).map(function(c){return {sha:c.sha,msg:String(c.commit&&c.commit.message||'').split('\n')[0].slice(0,140)};}).filter(function(c){return !/^(promote|data):/.test(c.msg);});
+      var w=(Array.isArray(cm)?cm:[]).map(function(c){return {sha:c.sha,msg:String(c.commit&&c.commit.message||'').split('\n')[0].slice(0,140)};}).filter(function(c){return !/^(promote|data|beta build):/.test(c.msg);});
       var r0=a[1]&&a[1].workflow_runs&&a[1].workflow_runs[0];
-      return {ok:true,direct:true,live:live,ahead:w.length,waiting:w.slice(0,12),run:r0?{id:r0.id,status:r0.status,conclusion:r0.conclusion,at:r0.created_at,url:r0.html_url}:null};});});}
+      return {ok:true,direct:true,live:live,ahead:w.length,waiting:w.slice(0,12),run:r0?{id:r0.id,status:r0.status,conclusion:r0.conclusion,at:r0.created_at,url:r0.html_url}:null};});});});}
 function ghPromote(tk,force,from){var R='/repos/'+GH_APP,no=function(w){var e=new Error(w);e.why=w;throw e;};
   return ghApp(tk,R).then(function(r){if(r.status===401) no('GitHub refused this token (401): it is expired or mistyped. Paste a new one in Settings.');return r.json();})
   .then(function(j){if(!(j.permissions&&(j.permissions.push||j.permissions.admin))) no('This GitHub token cannot push to '+GH_APP+'.');
