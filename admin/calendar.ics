@@ -1,0 +1,282 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MapKoon//MK Admin campaign//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MapKoon Campaign
+X-WR-CALDESC:MapKoon launch campaign reminders from MK Admin
+X-WR-TIMEZONE:America/Toronto
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:America/Toronto
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:mapkoon-campaign-w1-tue@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270105T083000
+DTEND;TZID=America/Toronto:20270105T090000
+SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
+DESCRIPTION:Week 1 of the MapKoon campaign.\nThis week's post: Founder stor
+ y: why I built it\n\nCopy it in MK Admin (📣 Campaign → 📋 Copy Redd
+ it)\, post it\, then answer every comment the same day.\n\nMK Admin: https
+ ://mapkoon.com/admin/#camp\nPost to r/TeslaModel3: https://www.reddit.com/
+ r/TeslaModel3/submit
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Reddit Post (r/TeslaModel3)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w1-thu@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270107T193000
+DTEND;TZID=America/Toronto:20270107T200000
+SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:Week 1 of the MapKoon campaign.\nThis week's post: Planif-Neige
+ : snow removal on your curb\n\nPost from your personal profile\, French fi
+ rst then English. No link in the post: paste app.mapkoon.com/v2 as the fir
+ st comment.\n\nMK Admin: https://mapkoon.com/admin/#camp\nQuébec Tesla: h
+ ttps://www.facebook.com/groups/quebectesla/\nTesla Model 3 Québec: https:
+ //www.facebook.com/groups/Teslamodel3quebec/
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w1-sat@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270109T120000
+DTEND;TZID=America/Toronto:20270109T121500
+SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+DESCRIPTION:Week 1 of the MapKoon campaign.\nToday's video: Montréal in 3D
+ \, in the snow\n\n1-minute check: Buffer published it cleanly on TikTok\, 
+ Instagram and X\, then reply to the early comments.\n\nMK Admin: https://m
+ apkoon.com/admin/#camp
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w2-tue@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270112T083000
+DTEND;TZID=America/Toronto:20270112T090000
+SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
+DESCRIPTION:Week 2 of the MapKoon campaign.\nThis week's post: Night mode a
+ nd the details\n\nCopy it in MK Admin (📣 Campaign → 📋 Copy Reddit)
+ \, post it\, then answer every comment the same day.\n\nMK Admin: https://
+ mapkoon.com/admin/#camp\nPost to r/TeslaModel3: https://www.reddit.com/r/T
+ eslaModel3/submit\nAlso fits r/TeslaModelY: https://www.reddit.com/r/Tesla
+ ModelY/submit
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Reddit Post (r/TeslaModel3)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w2-thu@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270114T193000
+DTEND;TZID=America/Toronto:20270114T200000
+SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:Week 2 of the MapKoon campaign.\nThis week's post: The REM on t
+ he map\n\nPost from your personal profile\, French first then English. No 
+ link in the post: paste app.mapkoon.com/v2 as the first comment.\n\nMK Adm
+ in: https://mapkoon.com/admin/#camp\nQuébec Tesla: https://www.facebook.c
+ om/groups/quebectesla/\nTesla Model 3 Québec: https://www.facebook.com/gr
+ oups/Teslamodel3quebec/
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w2-sat@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270116T120000
+DTEND;TZID=America/Toronto:20270116T121500
+SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+DESCRIPTION:Week 2 of the MapKoon campaign.\nToday's video: Night drive\n\n
+ 1-minute check: Buffer published it cleanly on TikTok\, Instagram and X\, 
+ then reply to the early comments.\n\nMK Admin: https://mapkoon.com/admin/#
+ camp
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w3-tue@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270119T083000
+DTEND;TZID=America/Toronto:20270119T090000
+SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
+DESCRIPTION:Week 3 of the MapKoon campaign.\nThis week's post: Meet Rocco: 
+ a co-pilot with a cart\n\nCopy it in MK Admin (📣 Campaign → 📋 Copy
+  Reddit)\, post it\, then answer every comment the same day.\n\nMK Admin: 
+ https://mapkoon.com/admin/#camp\nPost to r/TeslaModel3: https://www.reddit
+ .com/r/TeslaModel3/submit
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Reddit Post (r/TeslaModel3)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w3-thu@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270121T193000
+DTEND;TZID=America/Toronto:20270121T200000
+SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:Week 3 of the MapKoon campaign.\nThis week's post: One tap to r
+ eport a snow or road problem\n\nPost from your personal profile\, French f
+ irst then English. No link in the post: paste app.mapkoon.com/v2 as the fi
+ rst comment.\n\nMK Admin: https://mapkoon.com/admin/#camp\nQuébec Tesla: 
+ https://www.facebook.com/groups/quebectesla/\nTesla Model 3 Québec: https
+ ://www.facebook.com/groups/Teslamodel3quebec/
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w3-sat@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270123T120000
+DTEND;TZID=America/Toronto:20270123T121500
+SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+DESCRIPTION:Week 3 of the MapKoon campaign.\nToday's video: Rocco at Costco
+ \n\n1-minute check: Buffer published it cleanly on TikTok\, Instagram and 
+ X\, then reply to the early comments.\n\nMK Admin: https://mapkoon.com/adm
+ in/#camp
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w4-tue@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270126T083000
+DTEND;TZID=America/Toronto:20270126T090000
+SUMMARY:📣 MapKoon Reddit Post (r/TeslaModel3)
+DESCRIPTION:Week 4 of the MapKoon campaign.\nThis week's post: What I learn
+ ed\, and an ask\n\nCopy it in MK Admin (📣 Campaign → 📋 Copy Reddit
+ )\, post it\, then answer every comment the same day.\n\nMK Admin: https:/
+ /mapkoon.com/admin/#camp\nPost to r/TeslaModel3: https://www.reddit.com/r/
+ TeslaModel3/submit\nAlso fits r/TeslaModelY: https://www.reddit.com/r/Tesl
+ aModelY/submit
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Reddit Post (r/TeslaModel3)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w4-thu@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270128T193000
+DTEND;TZID=America/Toronto:20270128T200000
+SUMMARY:📣 MapKoon Facebook Groups Post (FR/EN)
+DESCRIPTION:Week 4 of the MapKoon campaign.\nThis week's post: Snow + REM: 
+ one map for a Montréal winter\n\nPost from your personal profile\, French
+  first then English. No link in the post: paste app.mapkoon.com/v2 as the 
+ first comment.\n\nMK Admin: https://mapkoon.com/admin/#camp\nQuébec Tesla
+ : https://www.facebook.com/groups/quebectesla/\nTesla Model 3 Québec: htt
+ ps://www.facebook.com/groups/Teslamodel3quebec/
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📣 MapKoon Facebook Groups Post (FR/EN)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mapkoon-campaign-w4-sat@mapkoon.com
+DTSTAMP:20261230T191022Z
+LAST-MODIFIED:20261230T191022Z
+DTSTART;TZID=America/Toronto:20270130T120000
+DTEND;TZID=America/Toronto:20270130T121500
+SUMMARY:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+DESCRIPTION:Week 4 of the MapKoon campaign.\nToday's video: Feature tour: 3
+  features in 15 s\n\n1-minute check: Buffer published it cleanly on TikTok
+ \, Instagram and X\, then reply to the early comments.\n\nMK Admin: https:
+ //mapkoon.com/admin/#camp
+URL:https://mapkoon.com/admin/#camp
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Verify MapKoon Auto-Posts (TikTok / IG / X)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
