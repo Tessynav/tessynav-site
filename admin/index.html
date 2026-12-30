@@ -186,7 +186,7 @@ html,body{overflow-x:hidden}
   <section class="gate glass" id="gate" hidden>
     <h2>Connect GitHub</h2>
     <p class="note" style="font-size:14px">Reports and sign-ups are issues in the private repository <b style="color:var(--text)">Tessynav/tessynav-feedback</b>. Paste a GitHub token that can read and edit them. It stays in this browser only.</p>
-    <ol><li>GitHub → Settings → Developer settings → <b>Fine-grained token</b> (recommended): repository <i>tessynav-feedback</i>, <b>Issues: Read and write</b>, <b>Contents: Read</b>. Add <i>tessynav-reports</i> (Contents: Read) to open clips, and <i>tessynav.github.io</i> (Actions: Read and write) for 🚀 Promote Beta → Live v2.</li><li>Or a classic token with the <b>repo</b> scope.</li></ol>
+    <ol><li>GitHub → Settings → Developer settings → <b>Fine-grained token</b> (recommended): repository <i>tessynav-feedback</i>, <b>Issues: Read and write</b>, <b>Contents: Read</b>. Add <i>tessynav-reports</i> (Contents: Read) to open clips, and <i>tessynav.github.io</i> (<b>Actions: Read and write</b>, Contents: Read) for 🚀 Promote Beta → Live v2. Resource owner: <i>Tessynav</i>.</li><li>Or a classic token with the <b>repo</b> scope.</li></ol>
     <button class="btn pri" id="gateSet">Paste token</button>
   </section>
 
@@ -1108,12 +1108,35 @@ function roadFromReport(r){if(!D) D=freshData();
 
 /* ---------- (Dec 29) promote beta -> live v2, through the MapKoon server ---------- */
 var P={st:null,poll:0,started:0,tick:0};
+/* (Dec 30) straight to GitHub when the MapKoon server has no promote route (it answered 404 "not found": the server was not updated yet)
+   or cannot be reached: the same calls the server makes, with the GitHub token kept in this browser (Settings) */
+var GH_APP='Tessynav/tessynav.github.io',GH_WF='promote-beta-to-v2.yml',BUSY=/queued|in_progress|waiting|requested|pending/;
+function ghApp(tk,path,method,body){var h={Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};if(tk) h.Authorization='Bearer '+tk;if(body) h['Content-Type']='application/json';
+  return fetch('https://api.github.com'+path,{method:method||'GET',headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});}
+function ghJ(tk,p){return ghApp(tk,p).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+function ghPromoteStatus(tk){var R='/repos/'+GH_APP;
+  return Promise.all([ghJ(tk,R+'/commits?sha=main&path=v2/build.json&per_page=1').then(function(c){return c&&c.length?ghJ(tk,R+'/contents/v2/build.json?ref=main'):null;}),ghJ(tk,R+'/actions/workflows/'+GH_WF+'/runs?per_page=1')]).then(function(a){
+    if(!a[0]&&!a[1]) return {ok:false};
+    var live=null;try{if(a[0]&&a[0].content){var o=JSON.parse(atob(a[0].content.replace(/\s/g,'')));live={build:o.build,at:o.at,from:o.from,by:o.by};}}catch(e){}
+    return ghJ(tk,R+'/commits?sha=main&path=beta&per_page=40'+(live&&live.at?'&since='+encodeURIComponent(live.at):'')).then(function(cm){
+      var w=(Array.isArray(cm)?cm:[]).map(function(c){return {sha:c.sha,msg:String(c.commit&&c.commit.message||'').split('\n')[0].slice(0,140)};}).filter(function(c){return !/^(promote|data):/.test(c.msg);});
+      var r0=a[1]&&a[1].workflow_runs&&a[1].workflow_runs[0];
+      return {ok:true,direct:true,live:live,ahead:w.length,waiting:w.slice(0,12),run:r0?{id:r0.id,status:r0.status,conclusion:r0.conclusion,at:r0.created_at,url:r0.html_url}:null};});});}
+function ghPromote(tk,force,from){var R='/repos/'+GH_APP,no=function(w){var e=new Error(w);e.why=w;throw e;};
+  return ghApp(tk,R).then(function(r){if(r.status===401) no('GitHub refused this token (401): it is expired or mistyped. Paste a new one in Settings.');return r.json();})
+  .then(function(j){if(!(j.permissions&&(j.permissions.push||j.permissions.admin))) no('This GitHub token cannot push to '+GH_APP+'.');
+    return ghJ(tk,R+'/actions/workflows/'+GH_WF+'/runs?per_page=1');})
+  .then(function(rs){var r0=rs&&rs.workflow_runs&&rs.workflow_runs[0];if(r0&&BUSY.test(r0.status||'')) no('A promote is already running.');return ghJ(tk,'/user');})
+  .then(function(u){return ghApp(tk,R+'/actions/workflows/'+GH_WF+'/dispatches','POST',{ref:'main',inputs:{force:force?'true':'false',by:String(u&&u.login||'admin').replace(/[^A-Za-z0-9-]/g,'').slice(0,39)+from}});})
+  .then(function(r){if(r.status===204) return {ok:true,direct:true};
+    return r.text().then(function(t){no(r.status===403||r.status===404?'GitHub would not start the workflow ('+r.status+'): the token needs Actions: Read and write on '+GH_APP+' (fine-grained token: Resource owner Tessynav, Only select repositories → tessynav.github.io).':'GitHub '+r.status+' '+t.slice(0,120));});});}
 function pBadge(s){if(!s||s.ok===false) return ['err','v2 · status unavailable'];var r=s.run||{};
   if(/queued|in_progress|waiting|requested|pending/.test(r.status||'')) return ['busy','⏳ Promoting…'];
   if(r.conclusion&&r.conclusion!=='success'&&(!s.live||!s.live.at||Date.parse(r.at)>Date.parse(s.live.at))) return ['bad','✕ Last promote failed'];
   if(s.ahead>0) return ['ahead','● Beta ahead · '+s.ahead+' change'+(s.ahead>1?'s':'')];
   return ['ok','✓ Live v2 = beta'+(s.live&&s.live.build?' · build '+s.live.build:'')];}
-function pStatus(fresh){return fetch(SERVER+'/admin/promote/status'+(fresh?'?fresh=1':'')).then(function(r){if(!r.ok) throw new Error(r.status);return r.json();})
+function pStatus(fresh){return (P.direct?Promise.reject(0):fetch(SERVER+'/admin/promote/status'+(fresh?'?fresh=1':'')).then(function(r){if(r.status===404) P.direct=true;if(!r.ok) throw new Error(r.status);return r.json();}))
+  .catch(function(){return ghPromoteStatus(S.tok);})
   .then(function(j){P.st=j;pPaint();return j;}).catch(function(){P.st={ok:false};pPaint();return P.st;});}
 function pPaint(){var b=pBadge(P.st),e=$('pBadge');e.className='pbadge '+b[0];e.textContent=b[1];
   var s=P.st||{},live=s.live,run=s.run;$('promSt').innerHTML='<span class="pbadge '+b[0]+'" style="cursor:default">'+esc(b[1])+'</span>';
@@ -1126,12 +1149,14 @@ function openPromote(){$('promMsg').textContent='';$('promMsg').className='pmsg'
   $('prom').classList.add('on');pPaint();pStatus(true);}
 $('promote').onclick=openPromote;$('pBadge').onclick=openPromote;$('promNo').onclick=function(){$('prom').classList.remove('on');};
 $('promGo').onclick=function(){var m=$('promMsg');m.className='pmsg';m.textContent='Starting…';P.sending=true;pPaint();
-  fetch(SERVER+'/admin/promote',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.tok},body:JSON.stringify({from:'admin',force:$('promForce').checked})})
+  var force=$('promForce').checked,viaGh=function(){return ghPromote(S.tok,force,' (MK Admin)').catch(function(e){return {ok:false,why:e.why||'GitHub could not be reached.'};});};
+  (P.direct?viaGh():fetch(SERVER+'/admin/promote',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.tok},body:JSON.stringify({from:'admin',force:force})})
   .then(function(r){return r.json().catch(function(){return {};}).then(function(j){j._s=r.status;return j;});})
+  .then(function(j){if(j._s===404&&!j.why){P.direct=true;return viaGh();}return j;},viaGh))
   .then(function(j){P.sending=false;
     if(j.ok){m.textContent='Started. Following the run…';P.started=Date.now();P.st=Object.assign({},P.st||{},{run:{status:'queued',at:new Date().toISOString()}});pPaint();pFollow();toast('🚀 Promote started');return;}
     m.className='pmsg bad';m.textContent=j.why||j.error||('The server said '+j._s);pPaint();})
-  .catch(function(){P.sending=false;m.className='pmsg bad';m.textContent='The MapKoon server could not be reached.';pPaint();});};
+  .catch(function(){P.sending=false;m.className='pmsg bad';m.textContent='Neither the MapKoon server nor GitHub could be reached.';pPaint();});};
 function pFollow(){clearTimeout(P.poll);if(Date.now()-P.started>480000) return;
   P.poll=setTimeout(function(){P.poll=0;pStatus(true).then(function(s){var r=s&&s.run||{};
     if(/queued|in_progress|waiting|requested|pending/.test(r.status||'')||!(r.at&&Date.parse(r.at)>=P.started-60000)){pFollow();return;}
