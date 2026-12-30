@@ -1,4 +1,4 @@
-# Rebuilds admin/calendar.ics (the MK Admin campaign reminders feed) whenever the campaign plan in admin/index.html changes,
+# Rebuilds mk-cal-8f92a.ics (the MK Admin campaign reminders feed) whenever the campaign plan in admin/index.html changes,
 # so Google Calendar picks up new or moved weeks by itself. Commits only when the feed actually changed.
 name: Campaign calendar feed
 on:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Rebuild admin/calendar.ics and commit it if it changed
+      - name: Rebuild mk-cal-8f92a.ics and commit it if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -27,9 +27,9 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             node scripts/generate-calendar-ics.mjs
-            if git diff --quiet -- admin/calendar.ics; then echo "calendar.ics already up to date"; exit 0; fi
-            git add admin/calendar.ics
-            git commit -q -m "admin: calendar.ics rebuilt from the campaign plan"
+            if git diff --quiet -- mk-cal-8f92a.ics; then echo "mk-cal-8f92a.ics already up to date"; exit 0; fi
+            git add mk-cal-8f92a.ics
+            git commit -q -m "admin: mk-cal-8f92a.ics rebuilt from the campaign plan"
             if git push -q origin HEAD:main; then exit 0; fi
             sleep 5
           done

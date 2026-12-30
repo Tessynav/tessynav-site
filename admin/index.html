@@ -227,7 +227,7 @@ html,body{overflow-x:hidden}
 
   <!-- 4. campaign hub: a week, Monday to Sunday -->
   <section id="tab-camp" data-pane="camp" hidden>
-    <div class="wkbar icsbar glass"><button class="btn sm pri" id="icsSub" title="Google Calendar → Other calendars (+) → From URL">📅 Subscribe in Google Calendar (Auto-Syncs Future Posts)</button><a class="btn sm" id="icsDl" href="/admin/calendar.ics" download="mapkoon-campaign.ics">↓ Download .ics</a><span class="note" style="margin:0">Google Calendar → Other calendars (+) → From URL</span><span class="note warn" id="icsOff" hidden></span></div>
+    <div class="wkbar icsbar glass"><button class="btn sm pri" id="icsSub" title="Google Calendar → Other calendars (+) → From URL">📅 Subscribe in Google Calendar (Auto-Syncs Future Posts)</button><a class="btn sm" id="icsDl" href="/mk-cal-8f92a.ics" download="mapkoon-campaign.ics">↓ Download .ics</a><span class="note" style="margin:0">Google Calendar → Other calendars (+) → From URL</span><span class="note warn" id="icsOff" hidden></span></div>
     <div class="avbar glass"><img src="/admin/media/rocco-3d-profile.png" alt="3D Rocco" width="56" height="56" loading="lazy"><div class="avt"><b>3D Rocco profile photo</b><span>1024 × 1024 PNG, made to stay whole in the round crop of TikTok, Instagram, X and YouTube</span></div><a class="vdl" id="avDl" href="/admin/media/rocco-3d-profile.png" download="rocco-3d-profile.png">↓ 3D Rocco Profile Avatar</a><button class="btn sm" id="avSh" hidden>📤 Save to Photos</button></div>
     <div class="kpis"><div class="kpi glass"><b id="kC1">–</b><span>This week</span></div><div class="kpi glass"><b id="kC2">–</b><span>Ideas</span></div><div class="kpi glass"><b id="kC3">–</b><span>Ready</span></div><div class="kpi glass"><b id="kC4">–</b><span>Posted</span></div></div>
     <div class="wkbar">
@@ -1008,9 +1008,9 @@ function renderCamp(){if(!D) return;var share=matchMedia('(pointer:coarse)').mat
           (md.length?'<div class="cb">'+md.map(function(m){var i=x.media.indexOf(m);return '<button class="dl" data-dl="'+i+'" title="'+esc(m.f)+'">⬇ '+esc(m.l)+'</button>';}).join('')+'</div>':'')+
           '<button class="stp '+x.st+'" data-st="1" title="Tap: Idea → Ready → Posted">'+(x.st==='posted'?'✓ ':'')+ST[x.st]+'</button></div>';}).join('')+
       '<button class="addi" data-add="'+d+'">＋ Add</button></div>';}).join('');}
-/* (Dec 30) the reminders feed: admin/calendar.ics, written from launchPlan() by scripts/generate-calendar-ics.mjs (the workflow calendar-ics.yml runs it
+/* (Dec 30) the reminders feed: /mk-cal-8f92a.ics (site root, outside the Cloudflare Access login on /admin/), written from launchPlan() by scripts/generate-calendar-ics.mjs (the workflow calendar-ics.yml runs it
    after every push that changes this page), Week 1 on ICS_START. Google Calendar subscribes by URL and fetches it again by itself */
-var ICS_START='2027-01-04',ICS_URL='https://mapkoon.com/admin/calendar.ics';
+var ICS_START='2027-01-04',ICS_URL='https://mapkoon.com/mk-cal-8f92a.ics';
 function icsCheck(){var o=$('icsOff'),a=parseYmd(ICS_START),b=parseYmd(D.camp.start),off=b&&ymd(b)!==ICS_START;o.hidden=!off;
   if(off) o.textContent='⚠️ The calendar feed’s Week 1 starts '+a.toLocaleDateString('en-CA',{month:'short',day:'numeric'})+': change ICS_START in this page to move it.';}
 $('icsSub').onclick=function(){copyText(ICS_URL,'Copied '+ICS_URL+': in Google Calendar, Other calendars (+) → From URL, paste it');};

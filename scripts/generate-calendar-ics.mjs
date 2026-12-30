@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Writes admin/calendar.ics, the campaign reminders feed that Google Calendar subscribes to, from the launch plan in admin/index.html
+/* Writes mk-cal-8f92a.ics (served at https://mapkoon.com/mk-cal-8f92a.ics, outside /admin/ so Cloudflare Access lets Google Calendar fetch it), the campaign reminders feed that Google Calendar subscribes to, from the launch plan in admin/index.html
    (launchPlan(): every week written there, so a week added later shows up the next time this runs) and its first Monday (ICS_START).
    One reminder per post of the plan, at the best time of its slot, Montréal time, each with a 15-minute pop-up:
      Tuesday 8:30 AM    📣 MapKoon Reddit Post (r/TeslaModel3)
@@ -8,13 +8,13 @@
    UIDs stay the same from run to run (by week and day), so a calendar updates its events instead of adding copies, and the output
    only changes when the plan does (DTSTAMP stays as it was unless something else changed). The workflow calendar-ics.yml
    runs it after every push that changes admin/index.html.
-   Usage: node scripts/generate-calendar-ics.mjs [--check]   (--check: exit 1 when admin/calendar.ics is not up to date) */
+   Usage: node scripts/generate-calendar-ics.mjs [--check]   (--check: exit 1 when mk-cal-8f92a.ics is not up to date) */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = join(ROOT, 'admin', 'index.html'), OUT = join(ROOT, 'admin', 'calendar.ics');
+const SRC = join(ROOT, 'admin', 'index.html'), OUT = join(ROOT, 'mk-cal-8f92a.ics');
 const html = readFileSync(SRC, 'utf8');
 
 /* the plan: the JSON array in launchPlan() */
@@ -84,8 +84,8 @@ const ics = draft.split(STAMP).join(unchanged ? oldStamp : utc(new Date()));
 
 if (process.argv.includes('--check')) {
   const same = !!unchanged;
-  console.log(same ? 'admin/calendar.ics is up to date' : 'admin/calendar.ics is out of date: run node scripts/generate-calendar-ics.mjs');
+  console.log(same ? 'mk-cal-8f92a.ics is up to date' : 'mk-cal-8f92a.ics is out of date: run node scripts/generate-calendar-ics.mjs');
   process.exit(same ? 0 : 1);
 }
 writeFileSync(OUT, ics);
-console.log(`admin/calendar.ics: ${list.length} reminders from ${sm[0].slice(15, -1)}\n  ` + list.join('\n  '));
+console.log(`mk-cal-8f92a.ics: ${list.length} reminders from ${sm[0].slice(15, -1)}\n  ` + list.join('\n  '));
