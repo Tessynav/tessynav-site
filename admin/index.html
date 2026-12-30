@@ -146,6 +146,9 @@ html,body{overflow-x:hidden}
 .gt{font-size:12px;line-height:1.4;color:var(--sub);border-radius:9px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.18)}.gt summary{cursor:pointer;padding:6px 9px;font-weight:700;color:#fcd34d;list-style:none}.gt summary::-webkit-details-marker{display:none}.gt summary:before{content:"▸ ";}.gt[open] summary:before{content:"▾ ";}.gt p{padding:0 9px 8px;margin:0}.gt p+p{padding-top:0}
 .vbox{display:flex;flex-direction:column;gap:6px;align-items:stretch}.vbox video{display:block;height:340px;max-width:100%;aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:10px;border:1px solid var(--line)}
 .avbar{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:14px;flex-wrap:wrap;margin-top:14px}.avbar img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px #22d3ee,0 0 14px rgba(34,211,238,.35)}.avt{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.avt span{font-size:12px;opacity:.7}.avbar .vdl{padding:0 16px;min-height:44px}
+.grp{display:flex;flex-wrap:wrap;gap:6px}.grp a{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:99px;font:700 12px Inter;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);text-decoration:none}.grp a:hover{background:rgba(139,92,246,.22)}
+.fcn{display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.4;color:#fde68a;padding:7px 9px;border-radius:9px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.3)}.fcn b{color:#fff}.fcn button{align-self:flex-start;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(251,146,60,.45);background:rgba(251,146,60,.15);color:#fed7aa;font:700 12px Inter;cursor:pointer}
+@media (max-width:600px){.grp a,.fcn button{min-height:44px}}
 .vdl{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:9px;background:linear-gradient(180deg,#22d3ee,#0ea5c6);color:#04121a;font:800 13px Inter;text-decoration:none}.vdl:hover{filter:brightness(1.08)}
 @media (max-width:600px){.vbox video{height:min(420px,70vh)}.vdl{min-height:44px}.gt summary{padding:10px 12px}}
 @media (min-width:1101px){.week{grid-template-columns:var(--wk,repeat(7,minmax(0,1fr)))}}
@@ -598,291 +601,334 @@ function parseYmd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new 
    alt the second one (X, or French), media the files in app.mapkoon.com/promo-videos/ */
 var PROMO='https://app.mapkoon.com/promo-videos/';
 function launchPlan(){return [
-  {
-  "w": 1,
-  "d": 1,
-  "type": "post",
-  "pf": [
-  "rm3",
-  "x"
-  ],
-  "title": "Founder story: why I built it",
-  "hook": "I’m a solo dev in Montréal and I built a 3D navigation app that runs in the Tesla browser",
-  "cl": "Reddit",
-  "caption": "I drive a Tesla in Montréal, and I kept wishing the map on that big screen looked like the city around me. So I started building it.\n\nMapKoon runs in the car’s browser. Nothing to install: you open app.mapkoon.com. It draws the roads, ramps, bridges and buildings in 3D around your car, with turn-by-turn directions and live traffic.\n\nIt’s in beta and it’s just me, so there are rough edges. The free version stays free, and there’s an optional paid plan.\n\nWhat I’d like to know: what would make you actually use a browser map in your car? And what breaks on your screen? I read every report.\n\n(Independent project, not affiliated with Tesla.)",
-  "alt": {
-  "l": "X",
-  "t": "I drive a Tesla in Montréal and wanted a map that looks like the city around me. So I built one.\n\nMapKoon: 3D navigation in the car’s browser. Nothing to install.\n\nSolo dev, open beta. Tell me what breaks 👇\napp.mapkoon.com"
-  },
-  "media": [
-  { "f": "stills/montreal-winter.jpg", "l": "Picture"
-  }
-  ],
-  "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
-  "st": "ready"
-  },
-  {
-  "w": 1,
-  "d": 3,
-  "type": "post",
-  "pf": [
-  "facebook"
-  ],
-  "title": "Planif-Neige: snow removal on your curb",
-  "hook": "❄️ Montréal Tesla drivers: see the snow-loading status of your street right on the car’s screen.",
-  "cl": "EN",
-  "caption": "MapKoon reads the City of Montréal’s Planif-Neige data and colours each side of the street on a 3D map: red when snow loading is scheduled or under way, orange when it’s being rescheduled. Tap the curb to see the details.\n\nIt runs in the Tesla browser, nothing to install: app.mapkoon.com\n\nI’m building this alone, here in Montréal, and it’s in beta. Which street should I check first?\n\n(The statuses in the picture are an example. Posted street signs always prevail.)",
-  "alt": {
-  "l": "FR",
-  "t": "❄️ Conducteurs de Tesla à Montréal : voyez l’état du déneigement de votre rue directement à l’écran de l’auto.\n\nMapKoon lit les données Planif-Neige de la Ville de Montréal et colore chaque côté de la rue sur une carte 3D : rouge quand le chargement est prévu ou en cours, orange quand il sera replanifié. Touchez le bord de la rue pour voir les détails.\n\nÇa roule dans le navigateur de la Tesla, rien à installer : app.mapkoon.com\n\nJe développe ça seul, ici à Montréal, et c’est en bêta. Quelle rue devrais-je vérifier en premier?\n\n(Les états montrés dans l’image sont un exemple. La signalisation en place a toujours priorité.)"
-  },
-  "media": [
-  { "f": "stills/snow-curbs.jpg", "l": "Picture"
-  }
-  ],
-  "st": "ready"
-  },
-  {
-  "w": 1,
-  "d": 5,
-  "type": "video",
-  "pf": [
-  "tiktok",
-  "reels",
-  "shorts"
-  ],
-  "title": "Montréal in 3D, in the snow",
-  "hook": "I replaced Tesla’s flat 2D map with a live 3D cockpit 🏙️❄️",
-  "cl": "EN",
-  "caption": "Downtown Montréal in 3D, with live traffic and the REM rolling by. Runs in your Tesla’s browser, nothing to install.\nFree beta → app.mapkoon.com\n#Tesla #Montreal #ModelY #Model3 #REM #TeslaTips",
-  "alt": {
-  "l": "FR",
-  "t": "J’ai remplacé la carte 2D plate de Tesla par un cockpit 3D en direct 🏙️❄️\n\nLe centre-ville de Montréal en 3D, avec la circulation en direct et le REM qui passe. Dans le navigateur de votre Tesla, rien à installer.\nBêta gratuite → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #REM #Québec"
-  },
-  "media": [
-  { "f": "01-montreal-3d-winter.mp4", "l": "Vertical video"
-  },
-  { "f": "01-montreal-3d-winter-wide.mp4", "l": "Wide"
-  }
-  ],
-  "st": "ready"
-  },
-  {
-  "w": 2,
-  "d": 1,
-  "type": "post",
-  "pf": [
-  "rmy",
-  "x"
-  ],
-  "title": "Night mode and the details",
-  "hook": "I spent way too long making the tail lights glow on my Tesla browser map",
-  "cl": "Reddit",
-  "caption": "Night drives were the part of MapKoon I wanted to get right. When you slow down, the 3D car’s brake lights come on. Before a turn, its signal flashes on the correct side. The bar at the top shows the traffic left on your route: green, orange, red.\n\nIt’s a 3D navigation app that runs in the car’s browser (app.mapkoon.com), and I build it alone in Montréal.\n\nModel Y owners: how does it run on your screen? If it stutters, tell me your model year and I’ll look into it.\n\n(Independent project, not affiliated with Tesla.)",
-  "alt": {
-  "l": "X",
-  "t": "Spent way too long making the tail lights glow 🔴\n\nBrake lights when you slow down. Turn signals before each turn. Traffic left on your route, by colour.\n\n3D navigation in your Tesla’s browser, built solo in Montréal.\napp.mapkoon.com"
-  },
-  "media": [
-  { "f": "stills/night-drive.jpg", "l": "Picture"
-  }
-  ],
-  "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
-  "st": "ready"
-  },
-  {
-  "w": 2,
-  "d": 3,
-  "type": "post",
-  "pf": [
-  "facebook"
-  ],
-  "title": "The REM on the map",
-  "hook": "🚆 The REM is on the map, running on its real timetable.",
-  "cl": "EN",
-  "caption": "If you drive past Griffintown, Île-des-Sœurs or Brossard, you’ll see REM trains moving on MapKoon’s 3D map, following the REM’s published schedule. Stations have their names, and the elevated track is drawn above the street.\n\nIt runs in the Tesla browser: app.mapkoon.com\n\nWhich Montréal landmark should I model next?",
-  "alt": {
-  "l": "FR",
-  "t": "🚆 Le REM est sur la carte, à l’heure de son vrai horaire.\n\nEn passant près de Griffintown, de L’Île-des-Sœurs ou de Brossard, vous verrez les trains du REM circuler sur la carte 3D de MapKoon, selon l’horaire publié. Les stations ont leur nom et la voie aérienne passe au-dessus de la rue.\n\nDans le navigateur de la Tesla : app.mapkoon.com\n\nQuel lieu de Montréal devrais-je modéliser ensuite?"
-  },
-  "media": [
-  { "f": "stills/rem-griffintown.jpg", "l": "Picture"
-  },
-  { "f": "01-montreal-3d-winter-wide.mp4", "l": "Wide video"
-  }
-  ],
-  "st": "ready"
-  },
-  {
-  "w": 2,
-  "d": 5,
-  "type": "video",
-  "pf": [
-  "tiktok",
-  "reels",
-  "shorts"
-  ],
-  "title": "Night drive",
-  "hook": "3D Tesla cockpit with live traffic & glowing night lights 🔴",
-  "cl": "EN",
-  "caption": "Brakes, turn signal, traffic bar: the little 3D car does what your car does.\nMapKoon, 3D navigation in your Tesla’s browser → app.mapkoon.com\n#Tesla #NightDrive #Montreal #ModelY #Model3 #CarTok",
-  "alt": {
-  "l": "FR",
-  "t": "Un cockpit 3D dans ma Tesla : circulation en direct et feux qui brillent la nuit 🔴\n\nFreins, clignotant, barre de circulation : la petite auto 3D fait comme la vôtre.\nMapKoon, la navigation 3D dans le navigateur de votre Tesla → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #Québec"
-  },
-  "media": [
-  { "f": "02-night-drive-taillights.mp4", "l": "Vertical video"
-  },
-  { "f": "02-night-drive-taillights-wide.mp4", "l": "Wide"
-  }
-  ],
-  "st": "ready"
-  },
-  {
-  "w": 3,
-  "d": 1,
-  "type": "post",
-  "pf": [
-  "rm3",
-  "x"
-  ],
-  "title": "Meet Rocco: a co-pilot with a cart",
-  "hook": "I gave my Tesla navigation app a raccoon co-pilot. He brings a cart when you get to Costco.",
-  "cl": "Reddit",
-  "caption": "Arriving somewhere in most nav apps is a voice saying “you have arrived”. In MapKoon, Rocco the raccoon shows up dressed for the place: a cart at Costco, a cup at the café, a plug at the Supercharger.\n\nIt’s silly, and it’s my favourite thing in the app. There’s an off switch for people who want a quiet map. (His arrival card is part of the paid plan; every new driver gets it free for 14 days, no card needed.)\n\nIt runs in the car’s browser: app.mapkoon.com. I’m building it alone in Montréal and it’s in beta.\n\nWhat should Rocco bring next?\n\n(Independent project, not affiliated with Tesla or Costco.)",
-  "alt": {
-  "l": "X",
-  "t": "My Tesla nav app has a raccoon co-pilot. When you get to Costco, he has your cart ready 🛒🦝\n\nHis name is Rocco. What should he bring next?\n\napp.mapkoon.com"
-  },
-  "media": [
-  { "f": "stills/rocco-costco.jpg", "l": "Picture"
-  }
-  ],
-  "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
-  "st": "ready"
-  },
-  {
-  "w": 3,
-  "d": 3,
-  "type": "post",
-  "pf": [
-  "facebook"
-  ],
-  "title": "One tap to report a snow or road problem",
-  "hook": "🦝 Found something wrong on the map? One tap, and you get a ticket number.",
-  "cl": "EN",
-  "caption": "Winter changes the streets faster than any map. If something looks off in MapKoon (a closed ramp, a street that isn’t right, a snow status that looks old), tap Report in the app. You get a ticket number and you can follow it until it’s fixed. It comes straight to me.\n\nI’m looking for Montréal and South Shore drivers for the beta: mapkoon.com. The first 100 beta testers get Premium free for 6 months.\n\nPlease report when you’re parked 🙂",
-  "alt": {
-  "l": "FR",
-  "t": "🦝 Une erreur sur la carte? Un toucher et vous recevez un numéro de billet.\n\nL’hiver change les rues plus vite que n’importe quelle carte. Si quelque chose cloche dans MapKoon (une bretelle fermée, une rue mal dessinée, un état de déneigement qui semble dépassé), touchez Signaler dans l’application. Vous recevez un numéro et vous suivez le tout jusqu’à la correction. Ça arrive directement chez moi.\n\nJe cherche des conducteurs de Montréal et de la Rive-Sud pour la bêta : mapkoon.com/fr/. Les 100 premiers testeurs ont Premium gratuit pendant 6 mois.\n\nSignalez une fois stationné 🙂"
-  },
-  "media": [
-  { "f": "stills/snow-curbs.jpg", "l": "Picture"
-  }
-  ],
-  "st": "ready"
-  },
-  {
-  "w": 3,
-  "d": 5,
-  "type": "video",
-  "pf": [
-  "tiktok",
-  "reels",
-  "shorts"
-  ],
-  "title": "Rocco at Costco",
-  "hook": "Watch what pops up on my Tesla screen when I arrive at Costco… 🛒🦝",
-  "cl": "EN",
-  "caption": "Rocco meets you at the door. MapKoon runs in your Tesla’s browser → app.mapkoon.com\nWhere should he meet you next?\n#Tesla #Costco #Montreal #ModelY #Raccoon #TeslaTips",
-  "alt": {
-  "l": "FR",
-  "t": "Regardez ce qui apparaît à l’écran de ma Tesla quand j’arrive chez Costco… 🛒🦝\n\nRocco vous attend à la porte. MapKoon, dans le navigateur de votre Tesla → app.mapkoon.com\nOù devrait-il vous attendre la prochaine fois?\n#Tesla #Costco #Montréal #ModelY #Québec"
-  },
-  "media": [
-  { "f": "03-rocco-costco-arrival.mp4", "l": "Vertical video"
-  },
-  { "f": "03-rocco-costco-arrival-wide.mp4", "l": "Wide"
-  }
-  ],
-  "st": "ready"
-  },
-  {
-  "w": 4,
-  "d": 1,
-  "type": "post",
-  "pf": [
-  "rmy",
-  "x"
-  ],
-  "title": "What I learned, and an ask",
-  "hook": "A few weeks of sharing my solo-built Tesla navigation app: ask me anything",
-  "cl": "Reddit",
-  "caption": "Quick recap for anyone who missed it: MapKoon is a 3D map with turn-by-turn directions that runs in the Tesla browser. I build it alone in Montréal.\n\n[Before posting, add 2 or 3 real things testers told you, and what you changed.]\n\nAsk me anything: how it runs inside a car browser, what it can’t do, what it costs (free, with an optional plan), or what comes next.\n\napp.mapkoon.com\n\n(Independent project, not affiliated with Tesla.)",
-  "alt": {
-  "l": "X",
-  "t": "A few weeks of sharing MapKoon, my solo-built 3D navigation for the Tesla browser.\n\n[Add one real thing a tester told you.]\n\nWhat should I build next?\napp.mapkoon.com"
-  },
-  "media": [
-  { "f": "stills/montreal-winter.jpg", "l": "Picture"
-  }
-  ],
-  "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
-  "st": "idea"
-  },
-  {
-  "w": 4,
-  "d": 3,
-  "type": "post",
-  "pf": [
-  "facebook"
-  ],
-  "title": "Snow + REM: one map for a Montréal winter",
-  "hook": "🏙️ Snow loading, the REM, live traffic: one 3D map for a Montréal winter.",
-  "cl": "EN",
-  "caption": "Before you park tonight, check your side of the street in MapKoon: the City’s Planif-Neige status is on the curb. While you’re there, look for the REM going by.\n\nIt’s free in your Tesla’s browser: app.mapkoon.com\n\nIf you’ve tried it already: what’s the one thing I should fix first?\n\n(Posted street signs always prevail.)",
-  "alt": {
-  "l": "FR",
-  "t": "🏙️ Déneigement, REM, circulation en direct : une seule carte 3D pour l’hiver montréalais.\n\nAvant de vous stationner ce soir, vérifiez votre côté de rue dans MapKoon : l’état Planif-Neige de la Ville s’affiche au bord du trottoir. Et regardez passer le REM.\n\nC’est gratuit dans le navigateur de votre Tesla : app.mapkoon.com\n\nVous l’avez déjà essayé? Quelle est LA chose à corriger en premier?\n\n(La signalisation en place a toujours priorité.)"
-  },
-  "media": [
-  { "f": "stills/snow-curbs.jpg", "l": "Snow picture"
-  },
-  { "f": "stills/rem-griffintown.jpg", "l": "REM picture"
-  }
-  ],
-  "st": "ready"
-  },
-  {
-  "w": 4,
-  "d": 5,
-  "type": "video",
-  "pf": [
-  "tiktok",
-  "reels",
-  "shorts"
-  ],
-  "title": "Feature tour: 3 features in 15 s",
-  "hook": "3 features I built into my Tesla browser nav app 👇",
-  "cl": "EN",
-  "caption": "Live 3D Montréal with the REM and snow alerts, a night drive with live traffic, and Rocco waiting at Costco. Built by one person, right in the car’s browser.\nTry beta free → mapkoon.com\nWhich one would you use? Be honest 👇\n#Tesla #Montreal #BuildInPublic #ModelY #Model3",
-  "alt": {
-  "l": "FR",
-  "t": "3 fonctions que j’ai créées pour ma Tesla, dans le navigateur 👇\n\nMontréal en 3D avec le REM et le déneigement, une conduite de nuit avec la circulation en direct, et Rocco qui vous attend chez Costco. Fait par une seule personne, directement dans le navigateur de l’auto.\nEssayez la bêta gratuite → mapkoon.com\nLaquelle utiliseriez-vous? Soyez honnêtes\n#Tesla #Montréal #ModelY #Model3 #Québec"
-  },
-  "media": [],
-  "st": "ready"
-  }
+   {
+    "w": 1,
+    "d": 1,
+    "type": "post",
+    "pf": [
+     "rm3",
+     "x"
+    ],
+    "title": "Founder story: why I built it",
+    "hook": "I’m a solo dev in Montréal and I built a 3D navigation app that runs in the Tesla browser",
+    "cl": "Reddit",
+    "caption": "I drive a Tesla in Montréal, and I kept wishing the map on that big screen looked like the city around me. So I started building it.\n\nMapKoon runs in the car’s browser. Nothing to install: you open app.mapkoon.com. It draws the roads, ramps, bridges and buildings in 3D around your car, with turn-by-turn directions and live traffic.\n\nIt’s in beta and it’s just me, so there are rough edges. The free version stays free, and there’s an optional paid plan.\n\nWhat I’d like to know: what would make you actually use a browser map in your car? And what breaks on your screen? I read every report.\n\n(Independent project, not affiliated with Tesla.)",
+    "alt": {
+     "l": "X",
+     "t": "I drive a Tesla in Montréal and wanted a map that looks like the city around me. So I built one.\n\nMapKoon: 3D navigation in the car’s browser. Nothing to install.\n\nSolo dev, open beta. Tell me what breaks 👇\napp.mapkoon.com"
+    },
+    "media": [
+     {
+      "f": "stills/montreal-winter.jpg",
+      "l": "Picture"
+     }
+    ],
+    "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
+    "st": "ready"
+   },
+   {
+    "w": 1,
+    "d": 3,
+    "type": "post",
+    "pf": [
+     "facebook"
+    ],
+    "title": "Planif-Neige: snow removal on your curb",
+    "hook": "❄️ Question pour les propriétaires de Tesla à Montréal : ça vous aiderait de voir le déneigement de votre rue sur l’écran de l’auto?",
+    "cl": "FR",
+    "caption": "Je conduis une Tesla ici à Montréal et, à côté de mon travail, je bricole une carte 3D qui roule dans le navigateur de l’auto. Mon dernier ajout : elle lit les données Planif-Neige de la Ville et colore chaque côté de la rue (rouge quand le chargement est prévu ou en cours, orange quand il est replanifié). On touche le bord de la rue pour voir les détails.\n\nC’est une bêta et j’ai besoin de l’avis de vrais conducteurs. Si vous voulez l’essayer, je mets le lien en premier commentaire pour ne pas encombrer la publication.\n\nCe qui m’aiderait le plus : est-ce que ça s’affiche bien sur votre écran, et quelle rue devrais-je vérifier en premier?\n\n(Les états dans l’image sont un exemple; la signalisation en place a toujours priorité. Projet personnel, aucun lien avec Tesla.)",
+    "alt": {
+     "l": "EN",
+     "t": "❄️ Question for Montréal Tesla owners: would it help to see your street’s snow removal status right on the car’s screen?\n\nI drive a Tesla here in Montréal and, on the side, I’ve been tinkering with a 3D map that runs in the car’s browser. My latest addition: it reads the City’s Planif-Neige data and colours each side of the street (red when snow loading is scheduled or under way, orange when it’s being rescheduled). Tap the curb for the details.\n\nIt’s a beta and I need feedback from real drivers. If you’d like to try it, I’ll put the link in the first comment so the post stays clean.\n\nWhat would help me most: does it show up properly on your screen, and which street should I check first?\n\n(The statuses in the picture are an example; posted street signs always prevail. Personal project, not affiliated with Tesla.)"
+    },
+    "media": [
+     {
+      "f": "stills/snow-curbs.jpg",
+      "l": "Picture"
+     }
+    ],
+    "st": "ready",
+    "tip": "Group rule: no links or sales talk in the post. Paste app.mapkoon.com/v2 as the first comment right after posting, and answer every comment."
+   },
+   {
+    "w": 1,
+    "d": 5,
+    "type": "video",
+    "pf": [
+     "tiktok",
+     "reels",
+     "shorts"
+    ],
+    "title": "Montréal in 3D, in the snow",
+    "hook": "I replaced Tesla’s flat 2D map with a live 3D cockpit 🏙️❄️",
+    "cl": "EN",
+    "caption": "Downtown Montréal in 3D, with live traffic and the REM rolling by. Runs in your Tesla’s browser, nothing to install.\nFree beta → app.mapkoon.com\n#Tesla #Montreal #ModelY #Model3 #REM #TeslaTips",
+    "alt": {
+     "l": "FR",
+     "t": "J’ai remplacé la carte 2D plate de Tesla par un cockpit 3D en direct 🏙️❄️\n\nLe centre-ville de Montréal en 3D, avec la circulation en direct et le REM qui passe. Dans le navigateur de votre Tesla, rien à installer.\nBêta gratuite → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #REM #Québec"
+    },
+    "media": [
+     {
+      "f": "01-montreal-3d-winter.mp4",
+      "l": "Vertical video"
+     },
+     {
+      "f": "01-montreal-3d-winter-wide.mp4",
+      "l": "Wide"
+     }
+    ],
+    "st": "ready"
+   },
+   {
+    "w": 2,
+    "d": 1,
+    "type": "post",
+    "pf": [
+     "rmy",
+     "x"
+    ],
+    "title": "Night mode and the details",
+    "hook": "I spent way too long making the tail lights glow on my Tesla browser map",
+    "cl": "Reddit",
+    "caption": "Night drives were the part of MapKoon I wanted to get right. When you slow down, the 3D car’s brake lights come on. Before a turn, its signal flashes on the correct side. The bar at the top shows the traffic left on your route: green, orange, red.\n\nIt’s a 3D navigation app that runs in the car’s browser (app.mapkoon.com), and I build it alone in Montréal.\n\nModel Y owners: how does it run on your screen? If it stutters, tell me your model year and I’ll look into it.\n\n(Independent project, not affiliated with Tesla.)",
+    "alt": {
+     "l": "X",
+     "t": "Spent way too long making the tail lights glow 🔴\n\nBrake lights when you slow down. Turn signals before each turn. Traffic left on your route, by colour.\n\n3D navigation in your Tesla’s browser, built solo in Montréal.\napp.mapkoon.com"
+    },
+    "media": [
+     {
+      "f": "stills/night-drive.jpg",
+      "l": "Picture"
+     }
+    ],
+    "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
+    "st": "ready"
+   },
+   {
+    "w": 2,
+    "d": 3,
+    "type": "post",
+    "pf": [
+     "facebook"
+    ],
+    "title": "The REM on the map",
+    "hook": "🚆 Projet perso : j’ai ajouté le REM à ma carte 3D pour la Tesla, et j’aimerais votre avis.",
+    "cl": "FR",
+    "caption": "En passant près de Griffintown, de L’Île-des-Sœurs ou de Brossard, on voit maintenant les trains du REM circuler sur la carte, selon l’horaire publié. Les stations ont leur nom et la voie aérienne passe au-dessus de la rue.\n\nÇa roule dans le navigateur de la Tesla, rien à installer. C’est une bêta que je développe seul ici à Montréal; le lien est en premier commentaire si vous voulez jeter un œil.\n\nDeux questions pour vous : les trains s’affichent-ils correctement chez vous, et quel lieu de Montréal devrais-je modéliser ensuite?\n\n(Projet personnel, aucun lien avec Tesla.)",
+    "alt": {
+     "l": "EN",
+     "t": "🚆 Side project: I added the REM to my 3D map for the Tesla, and I’d love your feedback.\n\nIf you drive past Griffintown, Île-des-Sœurs or Brossard, you can now see REM trains moving on the map, following the published schedule. Stations have their names, and the elevated track is drawn above the street.\n\nIt runs in the Tesla browser, nothing to install. It’s a beta I’m building on my own here in Montréal; the link is in the first comment if you want to take a look.\n\nTwo questions for you: do the trains show up correctly on your screen, and which Montréal landmark should I model next?\n\n(Personal project, not affiliated with Tesla.)"
+    },
+    "media": [
+     {
+      "f": "stills/rem-griffintown.jpg",
+      "l": "Picture"
+     },
+     {
+      "f": "01-montreal-3d-winter-wide.mp4",
+      "l": "Wide video"
+     }
+    ],
+    "st": "ready",
+    "tip": "Group rule: no links or sales talk in the post. Paste app.mapkoon.com/v2 as the first comment right after posting, and answer every comment."
+   },
+   {
+    "w": 2,
+    "d": 5,
+    "type": "video",
+    "pf": [
+     "tiktok",
+     "reels",
+     "shorts"
+    ],
+    "title": "Night drive",
+    "hook": "3D Tesla cockpit with live traffic & glowing night lights 🔴",
+    "cl": "EN",
+    "caption": "Brakes, turn signal, traffic bar: the little 3D car does what your car does.\nMapKoon, 3D navigation in your Tesla’s browser → app.mapkoon.com\n#Tesla #NightDrive #Montreal #ModelY #Model3 #CarTok",
+    "alt": {
+     "l": "FR",
+     "t": "Un cockpit 3D dans ma Tesla : circulation en direct et feux qui brillent la nuit 🔴\n\nFreins, clignotant, barre de circulation : la petite auto 3D fait comme la vôtre.\nMapKoon, la navigation 3D dans le navigateur de votre Tesla → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #Québec"
+    },
+    "media": [
+     {
+      "f": "02-night-drive-taillights.mp4",
+      "l": "Vertical video"
+     },
+     {
+      "f": "02-night-drive-taillights-wide.mp4",
+      "l": "Wide"
+     }
+    ],
+    "st": "ready"
+   },
+   {
+    "w": 3,
+    "d": 1,
+    "type": "post",
+    "pf": [
+     "rm3",
+     "x"
+    ],
+    "title": "Meet Rocco: a co-pilot with a cart",
+    "hook": "I gave my Tesla navigation app a raccoon co-pilot. He brings a cart when you get to Costco.",
+    "cl": "Reddit",
+    "caption": "Arriving somewhere in most nav apps is a voice saying “you have arrived”. In MapKoon, Rocco the raccoon shows up dressed for the place: a cart at Costco, a cup at the café, a plug at the Supercharger.\n\nIt’s silly, and it’s my favourite thing in the app. There’s an off switch for people who want a quiet map. (His arrival card is part of the paid plan; every new driver gets it free for 14 days, no card needed.)\n\nIt runs in the car’s browser: app.mapkoon.com. I’m building it alone in Montréal and it’s in beta.\n\nWhat should Rocco bring next?\n\n(Independent project, not affiliated with Tesla or Costco.)",
+    "alt": {
+     "l": "X",
+     "t": "My Tesla nav app has a raccoon co-pilot. When you get to Costco, he has your cart ready 🛒🦝\n\nHis name is Rocco. What should he bring next?\n\napp.mapkoon.com"
+    },
+    "media": [
+     {
+      "f": "stills/rocco-costco.jpg",
+      "l": "Picture"
+     }
+    ],
+    "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
+    "st": "ready"
+   },
+   {
+    "w": 3,
+    "d": 3,
+    "type": "post",
+    "pf": [
+     "facebook"
+    ],
+    "title": "One tap to report a snow or road problem",
+    "hook": "🦝 Aux conducteurs de Montréal et de la Rive-Sud : j’aurais besoin de votre aide pour corriger ma carte cet hiver.",
+    "cl": "FR",
+    "caption": "L’hiver change les rues plus vite que n’importe quelle carte. Dans la bêta de ma carte 3D pour la Tesla, il y a un bouton Signaler : une bretelle fermée, une rue mal dessinée, un état de déneigement dépassé? Vous touchez Signaler et vous recevez un numéro pour suivre la correction. Ça arrive directement chez moi et je lis tout.\n\nJe cherche surtout des gens d’ici pour me dire ce qui cloche. Le lien est en premier commentaire si vous voulez m’aider.\n\nMerci d’avance, et signalez une fois stationné 🙂\n\n(Projet personnel, aucun lien avec Tesla.)",
+    "alt": {
+     "l": "EN",
+     "t": "🦝 Montréal and South Shore drivers: I could use your help fixing my map this winter.\n\nWinter changes the streets faster than any map. The beta of my 3D map for the Tesla has a Report button: a closed ramp, a street drawn wrong, a snow status that looks old? Tap Report and you get a number to follow the fix. It comes straight to me and I read every one.\n\nI’m mostly looking for locals to tell me what’s off. The link is in the first comment if you’d like to help.\n\nThanks in advance, and please report once you’re parked 🙂\n\n(Personal project, not affiliated with Tesla.)"
+    },
+    "media": [
+     {
+      "f": "stills/snow-curbs.jpg",
+      "l": "Picture"
+     }
+    ],
+    "st": "ready",
+    "tip": "Group rule: no links or sales talk in the post. Paste app.mapkoon.com/v2 as the first comment right after posting, and answer every comment."
+   },
+   {
+    "w": 3,
+    "d": 5,
+    "type": "video",
+    "pf": [
+     "tiktok",
+     "reels",
+     "shorts"
+    ],
+    "title": "Rocco at Costco",
+    "hook": "Watch what pops up on my Tesla screen when I arrive at Costco… 🛒🦝",
+    "cl": "EN",
+    "caption": "Rocco meets you at the door. MapKoon runs in your Tesla’s browser → app.mapkoon.com\nWhere should he meet you next?\n#Tesla #Costco #Montreal #ModelY #Raccoon #TeslaTips",
+    "alt": {
+     "l": "FR",
+     "t": "Regardez ce qui apparaît à l’écran de ma Tesla quand j’arrive chez Costco… 🛒🦝\n\nRocco vous attend à la porte. MapKoon, dans le navigateur de votre Tesla → app.mapkoon.com\nOù devrait-il vous attendre la prochaine fois?\n#Tesla #Costco #Montréal #ModelY #Québec"
+    },
+    "media": [
+     {
+      "f": "03-rocco-costco-arrival.mp4",
+      "l": "Vertical video"
+     },
+     {
+      "f": "03-rocco-costco-arrival-wide.mp4",
+      "l": "Wide"
+     }
+    ],
+    "st": "ready"
+   },
+   {
+    "w": 4,
+    "d": 1,
+    "type": "post",
+    "pf": [
+     "rmy",
+     "x"
+    ],
+    "title": "What I learned, and an ask",
+    "hook": "A few weeks of sharing my solo-built Tesla navigation app: ask me anything",
+    "cl": "Reddit",
+    "caption": "Quick recap for anyone who missed it: MapKoon is a 3D map with turn-by-turn directions that runs in the Tesla browser. I build it alone in Montréal.\n\n[Before posting, add 2 or 3 real things testers told you, and what you changed.]\n\nAsk me anything: how it runs inside a car browser, what it can’t do, what it costs (free, with an optional plan), or what comes next.\n\napp.mapkoon.com\n\n(Independent project, not affiliated with Tesla.)",
+    "alt": {
+     "l": "X",
+     "t": "A few weeks of sharing MapKoon, my solo-built 3D navigation for the Tesla browser.\n\n[Add one real thing a tester told you.]\n\nWhat should I build next?\napp.mapkoon.com"
+    },
+    "media": [
+     {
+      "f": "stills/montreal-winter.jpg",
+      "l": "Picture"
+     }
+    ],
+    "tip": "Read the subreddit’s self-promotion rules first, then answer every comment the same day.",
+    "st": "idea"
+   },
+   {
+    "w": 4,
+    "d": 3,
+    "type": "post",
+    "pf": [
+     "facebook"
+    ],
+    "title": "Snow + REM: one map for a Montréal winter",
+    "hook": "🏙️ Un mois à partager ma carte 3D avec le groupe : merci, et une dernière question.",
+    "cl": "FR",
+    "caption": "Merci à ceux qui ont essayé la bêta et pris le temps de m’écrire. [Avant de publier, ajoutez 1 ou 2 choses que des membres vous ont dites et ce que vous avez changé.]\n\nPour ceux qui l’ont manquée : c’est une carte 3D qui roule dans le navigateur de la Tesla, avec l’état Planif-Neige au bord du trottoir et le REM qui passe. Le lien est en premier commentaire.\n\nSi vous l’avez essayée : quelle est LA chose que je devrais corriger en premier?\n\n(La signalisation en place a toujours priorité. Projet personnel, aucun lien avec Tesla.)",
+    "alt": {
+     "l": "EN",
+     "t": "🏙️ A month of sharing my 3D map with the group: thank you, and one last question.\n\nThanks to everyone who tried the beta and took the time to write to me. [Before posting, add 1 or 2 things members told you and what you changed.]\n\nFor anyone who missed it: it’s a 3D map that runs in the Tesla browser, with the Planif-Neige status on the curb and the REM going by. The link is in the first comment.\n\nIf you’ve tried it: what’s the ONE thing I should fix first?\n\n(Posted street signs always prevail. Personal project, not affiliated with Tesla.)"
+    },
+    "media": [
+     {
+      "f": "stills/snow-curbs.jpg",
+      "l": "Snow picture"
+     },
+     {
+      "f": "stills/rem-griffintown.jpg",
+      "l": "REM picture"
+     }
+    ],
+    "st": "ready",
+    "tip": "Group rule: no links or sales talk in the post. Paste app.mapkoon.com/v2 as the first comment right after posting, and answer every comment."
+   },
+   {
+    "w": 4,
+    "d": 5,
+    "type": "video",
+    "pf": [
+     "tiktok",
+     "reels",
+     "shorts"
+    ],
+    "title": "Feature tour: 3 features in 15 s",
+    "hook": "3 features I built into my Tesla browser nav app 👇",
+    "cl": "EN",
+    "caption": "Live 3D Montréal with the REM and snow alerts, a night drive with live traffic, and Rocco waiting at Costco. Built by one person, right in the car’s browser.\nTry beta free → mapkoon.com\nWhich one would you use? Be honest 👇\n#Tesla #Montreal #BuildInPublic #ModelY #Model3",
+    "alt": {
+     "l": "FR",
+     "t": "3 fonctions que j’ai créées pour ma Tesla, dans le navigateur 👇\n\nMontréal en 3D avec le REM et le déneigement, une conduite de nuit avec la circulation en direct, et Rocco qui vous attend chez Costco. Fait par une seule personne, directement dans le navigateur de l’auto.\nEssayez la bêta gratuite → mapkoon.com\nLaquelle utiliseriez-vous? Soyez honnêtes\n#Tesla #Montréal #ModelY #Model3 #Québec"
+    },
+    "media": [],
+    "st": "ready"
+   }
 ].map(function(x){x.id=uid();x.url='';x.k='w'+x.w+'d'+x.d;return x;});}   /* (k: which post of the plan it is, whatever is edited later) */
 /* the 14 templates this plan replaces, by a hash of their text: one that was edited, posted or moved on is kept */
 var OLD_T=["1llpjox","1qeozbe","1nhuxc6","dduch5","pw0bzz","qkfmb9","136wbk8","fcrg4v","1pc1ups","8jhhfc","tvi5mp","1uv7m07","mavspk","2d6hc7"];
 function hash(t){var x=5381;Array.from(t).forEach(function(c){x=((x*33)^c.codePointAt(0))>>>0;});return x.toString(36);}
+/* (Dec 30) plan 3: the Thursday Facebook posts rewritten for groups that allow no self-promotion. A saved copy still holding the old text
+   (not edited, not posted) takes the new one; anything edited or posted stays as it is */
+var OLD_THU={w1d3:'f6mx1t',w2d3:'n6434s',w3d3:'1jxjr5',w4d3:'1redae2'};
+function upPlan3(d){if(!d||!d.camp||(d.camp.plan||0)>=3) return false;var P=launchPlan(),n=0;
+  (d.camp.items||[]).forEach(function(x){var p=P.filter(function(q){return q.k===x.k;})[0];
+    if(p&&OLD_THU[x.k]&&x.st!=='posted'&&!x.url&&hash(x.caption||'')===OLD_THU[x.k]){['title','hook','caption','cl','alt','tip'].forEach(function(f){x[f]=p[f];});n++;}});
+  d.camp.plan=3;return true;}
 function nextMonday(){var m=mondayOf(new Date());if(new Date().getDay()!==1) m.setDate(m.getDate()+7);return m;}
-function addPlan(d){if(!d||!d.camp||d.camp.plan>=2) return false;
+function addPlan(d){if(!d||!d.camp||d.camp.plan>=2) return upPlan3(d);
   d.camp.items=(d.camp.items||[]).filter(function(x){return x.url||OLD_T.indexOf(hash([x.title,x.hook,x.caption,x.st].join('|')))<0;});
   var mon=nextMonday(),w0=1,s0=parseYmd(d.camp.start);
   if(d.camp.items.length&&s0) w0=Math.max(1,Math.round((mon-s0)/6048e5)+1);else d.camp.start=ymd(mon);
-  d.camp.items=d.camp.items.concat(launchPlan().map(function(x){x.w+=w0-1;return x;}));d.camp.plan=2;S.week=w0;return true;}
+  d.camp.items=d.camp.items.concat(launchPlan().map(function(x){x.w+=w0-1;return x;}));d.camp.plan=3;S.week=w0;return true;}
 /* the button "Load Updated 4-Week Bilingual Campaign": every post of the plan as it is written in this page, in place of its copy here (also an edited
    or moved one). A post already posted stays as it was posted, so does everything added by hand; the start date stays while the plan is in use. Nothing
    outside D.camp is touched. Returns how many posts were loaded and kept */
@@ -896,9 +942,9 @@ function reloadPlan(d){var P=launchPlan(),c=d.camp,off=null,own=[],done={};
   var w0=0;if(off){var n={};off.forEach(function(o){n[o]=(n[o]||0)+1;});w0=+Object.keys(n).sort(function(a,b){return n[b]-n[a];})[0];}
   else{var mon=nextMonday(),s0=parseYmd(c.start);if(own.length&&s0) w0=Math.max(0,Math.round((mon-s0)/6048e5));else c.start=ymd(mon);}
   var add=P.filter(function(p){return !done[p.k];});add.forEach(function(p){p.w=Math.max(1,p.w+w0);});
-  c.items=own.concat(add);c.plan=2;return {n:add.length,kept:own.length,w:Math.max(1,w0+1)};}
+  c.items=own.concat(add);c.plan=3;return {n:add.length,kept:own.length,w:Math.max(1,w0+1)};}
 function freshData(){
-  return {v:1,t:0,camp:{start:ymd(nextMonday()),items:launchPlan(),plan:2},road:[
+  return {v:1,t:0,camp:{start:ymd(nextMonday()),items:launchPlan(),plan:3},road:[
     {id:uid(),title:'Lane guidance on highway ramps',note:'Arrows for the lane to be in, 500 m before each exit (Turcot, Décarie, 40).',col:'next',pri:1,t:Date.now()},
     {id:uid(),title:'Tickets: notify by Telegram directly',note:'Today an @handle sends the owner a reminder; a bot the driver starts first could tell them itself.',col:'backlog',pri:2,t:Date.now()},
     {id:uid(),title:'Beta channel and 1-tap promote',note:'app.mapkoon.com/beta/ for testing, Promote Beta → Live v2 from MK Admin.',col:'shipped',pri:1,t:Date.now(),shipped:Date.now()}]};}
@@ -938,7 +984,7 @@ function renderCamp(){if(!D) return;var share=matchMedia('(pointer:coarse)').mat
       list.map(function(x){var ty=TYPE[x.type]||TYPE.post,sl=slotOf(x),vf=vidOf(x),md=(x.media||[]).filter(function(m){return m.f!==vf;});
         return '<div class="ci '+x.st+'" role="button" tabindex="0" data-id="'+x.id+'"><div class="tp">'+ty[0]+' '+(x.pf||[]).map(function(p){return '<span class="pf">'+esc(PF[p]||p)+'</span>';}).join('')+'</div>'+
           '<div class="t">'+esc(x.title||'(untitled)')+'</div>'+(x.hook?'<div class="h">'+esc(x.hook)+'</div>':'')+(sl?'<span class="bt" title="Best time to post, Montréal time">🕒 Best time: '+sl.t+'</span>':'')+
-          (sl||x.tip?'<details class="gt"><summary>💡 Growth tip</summary>'+(sl?'<p>'+esc(sl.tip)+'</p>':'')+(x.tip?'<p>'+esc(x.tip)+'</p>':'')+'</details>':'')+
+          (sl||x.tip?'<details class="gt"><summary>💡 Growth tip</summary>'+(sl?'<p>'+esc(sl.tip)+'</p>':'')+(x.tip?'<p>'+esc(x.tip)+'</p>':'')+'</details>':'')+groupsHtml(x)+
           (vf?'<div class="vbox"><video controls playsinline preload="metadata" src="'+MEDIA_DIR+encodeURI(vf)+'#t=0.7"></video><a class="vdl" href="'+MEDIA_DIR+encodeURI(vf)+'" download="'+esc(vf)+'" title="'+esc(vf)+'">↓ Video</a>'+(share?'<div class="cb"><button data-sh="1">📤 Share / Save to Photos</button></div>':'')+'</div>':'')+
           (x.caption||x.hook?'<div class="cb"><button data-cp="1">📋 '+(x.alt?'Copy '+esc(x.cl||'post'):'Copy Post')+'</button>'+(x.alt?'<button data-cp="2">📋 Copy '+esc(x.alt.l)+'</button>':'')+'</div>':'')+
           (md.length?'<div class="cb">'+md.map(function(m){var i=x.media.indexOf(m);return '<button class="dl" data-dl="'+i+'" title="'+esc(m.f)+'">⬇ '+esc(m.l)+'</button>';}).join('')+'</div>':'')+
@@ -955,6 +1001,14 @@ function slotOf(x){var p=x.pf||[],has=function(r){return p.some(function(q){retu
   return {1:SLOT.tue,3:SLOT.thu,5:SLOT.sat}[x.d]||null;}
 var MEDIA_DIR='/admin/media/',VIDS={w1d5:'01-montreal-3d-winter.mp4',w2d5:'02-night-drive-taillights.mp4',w3d5:'03-rocco-costco-arrival.mp4',w4d5:'04-feature-tour-60fps.mp4'};
 function vidOf(x){return x.vid||(x.type==='video'&&VIDS[x.k])||'';}
+/* (Dec 30) where each post goes: Tuesday's subreddits, Thursday's Quebec Tesla Facebook group. The groups allow no self-promotion, so the
+   Thursday posts carry no link: it goes in the first comment, posted right after */
+var FIRST_COMMENT='app.mapkoon.com/v2',GROUPS={tue:[['r/TeslaModel3','https://www.reddit.com/r/TeslaModel3/'],['r/TeslaLounge','https://www.reddit.com/r/TeslaLounge/']],
+  rmy:['r/TeslaModelY','https://www.reddit.com/r/TeslaModelY/'],thu:[['Québec Tesla (Facebook)','https://www.facebook.com/groups/quebectesla']]};
+function groupsHtml(x){var sl=slotOf(x),g=sl===SLOT.tue?GROUPS.tue.slice():sl===SLOT.thu?GROUPS.thu:null;if(!g) return '';
+  if(sl===SLOT.tue&&(x.pf||[]).indexOf('rmy')>=0) g.push(GROUPS.rmy);
+  return '<div class="grp">'+g.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join('')+'</div>'+
+    (sl===SLOT.thu?'<div class="fcn"><span>⚠️ No link in the post. Paste <b>'+FIRST_COMMENT+'</b> as the <b>first comment</b>, so the group admins approve it.</span><button data-fc="1">📋 Copy 1st comment</button></div>':'');}
 /* a picture or video of the plan: the phone's share sheet (straight into TikTok, Instagram, YouTube…), a download on a computer */
 var MEDIA={};
 function getMedia(m,b){var n=m.f.split('/').pop(),had=!!MEDIA[m.f],txt=b.textContent;b.disabled=true;b.textContent='⏳ …';
@@ -969,7 +1023,8 @@ function getMedia(m,b){var n=m.f.split('/').pop(),had=!!MEDIA[m.f],txt=b.textCon
 (function(){var b=$('avSh'),u='/admin/media/rocco-3d-profile.png';if(matchMedia('(pointer:coarse)').matches&&navigator.canShare) b.hidden=false;
   b.addEventListener('click',function(){getMedia({f:'rocco-3d-profile.png',u:u},b);});$('avDl').addEventListener('click',function(){toast('Downloading: rocco-3d-profile.png');});})();
 $('cWeek').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){editItem(null,+a.dataset.add);return;}
-  if(e.target.closest('video,.vdl,details')){if(e.target.closest('.vdl')) toast('Downloading: '+e.target.closest('.vdl').getAttribute('download'));return;}   /* (the player, the download and the tip work on their own) */
+  if(e.target.closest('[data-fc]')){copyText(FIRST_COMMENT,'First comment copied: '+FIRST_COMMENT);return;}
+  if(e.target.closest('video,.vdl,details,.grp a')){if(e.target.closest('.vdl')) toast('Downloading: '+e.target.closest('.vdl').getAttribute('download'));return;}   /* (the player, the download and the tip work on their own) */
   var c=e.target.closest('.ci');if(!c) return;var x=D.camp.items.filter(function(y){return y.id===c.dataset.id;})[0];if(!x) return;
   var cp=e.target.closest('[data-cp]'),dl=e.target.closest('[data-dl]'),sh=e.target.closest('[data-sh]');
   if(sh){var vf=vidOf(x);getMedia({f:vf,u:MEDIA_DIR+encodeURI(vf)},sh);return;}
