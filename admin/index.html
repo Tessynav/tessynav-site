@@ -148,6 +148,8 @@ html,body{overflow-x:hidden}
 .avbar{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:14px;flex-wrap:wrap;margin-top:14px}.avbar img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px #22d3ee,0 0 14px rgba(34,211,238,.35)}.avt{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.avt span{font-size:12px;opacity:.7}.avbar .vdl{padding:0 16px;min-height:44px}
 .grp{display:flex;flex-wrap:wrap;gap:6px}.grp a{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:99px;font:700 12px Inter;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);text-decoration:none}.grp a:hover{background:rgba(139,92,246,.22)}
 .fcn{display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.4;color:#fde68a;padding:7px 9px;border-radius:9px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.3)}.fcn b{color:#fff}.fcn button{align-self:flex-start;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(251,146,60,.45);background:rgba(251,146,60,.15);color:#fed7aa;font:700 12px Inter;cursor:pointer}
+.fbid{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:3px 10px;border-radius:7px;font:800 12px/1.3 Inter;color:#fff;letter-spacing:.01em}
+.fbid.me{background:rgba(24,119,242,.22);border:1.5px solid #1877f2}.fbid.pg{background:rgba(16,185,129,.18);border:1.5px solid #10b981}
 @media (max-width:600px){.grp a,.fcn button{min-height:44px}}
 .vdl{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:9px;background:linear-gradient(180deg,#22d3ee,#0ea5c6);color:#04121a;font:800 13px Inter;text-decoration:none}.vdl:hover{filter:brightness(1.08)}
 @media (max-width:600px){.vbox video{height:min(420px,70vh)}.vdl{min-height:44px}.gt summary{padding:10px 12px}}
@@ -983,7 +985,7 @@ function renderCamp(){if(!D) return;var share=matchMedia('(pointer:coarse)').mat
     return '<div class="day glass'+(ymd(day)===today?' today':'')+(list.length?'':' none')+'" data-d="'+d+'"><div class="dh"><b>'+dn+'</b><span>'+day.toLocaleDateString('en-CA',f)+'</span></div>'+
       list.map(function(x){var ty=TYPE[x.type]||TYPE.post,sl=slotOf(x),vf=vidOf(x),md=(x.media||[]).filter(function(m){return m.f!==vf;});
         return '<div class="ci '+x.st+'" role="button" tabindex="0" data-id="'+x.id+'"><div class="tp">'+ty[0]+' '+(x.pf||[]).map(function(p){return '<span class="pf">'+esc(PF[p]||p)+'</span>';}).join('')+'</div>'+
-          '<div class="t">'+esc(x.title||'(untitled)')+'</div>'+(x.hook?'<div class="h">'+esc(x.hook)+'</div>':'')+(sl?'<span class="bt" title="Best time to post, Montréal time">🕒 Best time: '+sl.t+'</span>':'')+
+          '<div class="t">'+esc(x.title||'(untitled)')+'</div>'+fbBadge(x)+(x.hook?'<div class="h">'+esc(x.hook)+'</div>':'')+(sl?'<span class="bt" title="Best time to post, Montréal time">🕒 Best time: '+sl.t+'</span>':'')+
           (sl||x.tip?'<details class="gt"><summary>💡 Growth tip</summary>'+(sl?'<p>'+esc(sl.tip)+'</p>':'')+(x.tip?'<p>'+esc(x.tip)+'</p>':'')+'</details>':'')+groupsHtml(x)+
           (vf?'<div class="vbox"><video controls playsinline preload="metadata" src="'+MEDIA_DIR+encodeURI(vf)+'#t=0.7"></video><a class="vdl" href="'+MEDIA_DIR+encodeURI(vf)+'" download="'+esc(vf)+'" title="'+esc(vf)+'">↓ Video</a>'+(share?'<div class="cb"><button data-sh="1">📤 Share / Save to Photos</button></div>':'')+'</div>':'')+
           (x.caption||x.hook?'<div class="cb"><button data-cp="1">📋 '+(x.alt?'Copy '+esc(x.cl||'post'):'Copy Post')+'</button>'+(x.alt?'<button data-cp="2">📋 Copy '+esc(x.alt.l)+'</button>':'')+'</div>':'')+
@@ -1009,6 +1011,12 @@ function groupsHtml(x){var sl=slotOf(x),g=sl===SLOT.tue?GROUPS.tue.slice():sl===
   if(sl===SLOT.tue&&(x.pf||[]).indexOf('rmy')>=0) g.push(GROUPS.rmy);
   return '<div class="grp">'+g.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join('')+'</div>'+
     (sl===SLOT.thu?'<div class="fcn"><span>⚠️ No link in the post. Paste <b>'+FIRST_COMMENT+'</b> as the <b>first comment</b>, so the group admins approve it.</span><button data-fc="1">📋 Copy 1st comment</button></div>':'');}
+/* (Dec 30) which Facebook identity posts it: the Thursday group posts from the personal profile (groups take members, not Pages),
+   the Saturday video as a Reel from the MapKoon Page */
+function fbBadge(x){var sl=slotOf(x),p=x.pf||[];
+  if(sl===SLOT.thu) return '<div class="fbid me" title="Facebook groups: post as yourself, not as the Page">👤 Post from Personal Profile (in Groups)</div>';
+  if(sl===SLOT.sat&&(p.indexOf('reels')>=0||p.indexOf('facebook')>=0)) return '<div class="fbid pg" title="Switch to the MapKoon Page before posting the Reel">📄 Post as MapKoon Page (Reel)</div>';
+  return '';}
 /* a picture or video of the plan: the phone's share sheet (straight into TikTok, Instagram, YouTube…), a download on a computer */
 var MEDIA={};
 function getMedia(m,b){var n=m.f.split('/').pop(),had=!!MEDIA[m.f],txt=b.textContent;b.disabled=true;b.textContent='⏳ …';
