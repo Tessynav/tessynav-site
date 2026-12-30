@@ -987,7 +987,7 @@ function renderCamp(){if(!D) return;var share=matchMedia('(pointer:coarse)').mat
         return '<div class="ci '+x.st+'" role="button" tabindex="0" data-id="'+x.id+'"><div class="tp">'+ty[0]+' '+(x.pf||[]).map(function(p){return '<span class="pf">'+esc(PF[p]||p)+'</span>';}).join('')+'</div>'+
           '<div class="t">'+esc(x.title||'(untitled)')+'</div>'+fbBadge(x)+(x.hook?'<div class="h">'+esc(x.hook)+'</div>':'')+(sl?'<span class="bt" title="Best time to post, Montréal time">🕒 Best time: '+sl.t+'</span>':'')+
           (sl||x.tip?'<details class="gt"><summary>💡 Growth tip</summary>'+(sl?'<p>'+esc(sl.tip)+'</p>':'')+(x.tip?'<p>'+esc(x.tip)+'</p>':'')+'</details>':'')+groupsHtml(x)+
-          (vf?'<div class="vbox"><video controls playsinline preload="metadata" src="'+MEDIA_DIR+encodeURI(vf)+'#t=0.7"></video><a class="vdl" href="'+MEDIA_DIR+encodeURI(vf)+'" download="'+esc(vf)+'" title="'+esc(vf)+'">↓ Video</a>'+(share?'<div class="cb"><button data-sh="1">📤 Share / Save to Photos</button></div>':'')+'</div>':'')+
+          (vf?'<div class="vbox"><video controls playsinline preload="metadata" src="'+vidUrl(vf)+'#t=0.7"></video><a class="vdl" href="'+vidUrl(vf)+'" download="'+esc(vf)+'" title="'+esc(vf)+'">↓ Video</a>'+(share?'<div class="cb"><button data-sh="1">📤 Share / Save to Photos</button></div>':'')+'</div>':'')+
           (x.caption||x.hook?'<div class="cb"><button data-cp="1">📋 '+(x.alt?'Copy '+esc(x.cl||'post'):'Copy Post')+'</button>'+(x.alt?'<button data-cp="2">📋 Copy '+esc(x.alt.l)+'</button>':'')+'</div>':'')+
           (md.length?'<div class="cb">'+md.map(function(m){var i=x.media.indexOf(m);return '<button class="dl" data-dl="'+i+'" title="'+esc(m.f)+'">⬇ '+esc(m.l)+'</button>';}).join('')+'</div>':'')+
           '<button class="stp '+x.st+'" data-st="1" title="Tap: Idea → Ready → Posted">'+(x.st==='posted'?'✓ ':'')+ST[x.st]+'</button></div>';}).join('')+
@@ -1001,8 +1001,11 @@ var SLOT={tue:{t:'8:30 AM EST',tip:'Reply to every comment within the first 60 m
 function slotOf(x){var p=x.pf||[],has=function(r){return p.some(function(q){return r.test(q);});};
   if(x.type==='video'||has(/^(tiktok|reels|shorts)$/)) return SLOT.sat;if(has(/^facebook$/)) return SLOT.thu;if(has(/^(reddit|rm3|rmy|x)$/)) return SLOT.tue;
   return {1:SLOT.tue,3:SLOT.thu,5:SLOT.sat}[x.d]||null;}
-var MEDIA_DIR='/admin/media/',VIDS={w1d5:'01-montreal-3d-winter.mp4',w2d5:'02-night-drive-taillights.mp4',w3d5:'03-rocco-costco-arrival.mp4',w4d5:'04-feature-tour-60fps.mp4'};
+/* (Jan 9) ?v=3: the 4 videos now carry the music track; bump it when they change again */
+var MEDIA_DIR='/admin/media/',MEDIA_V='?v=3',VIDS={w1d5:'01-montreal-3d-winter.mp4',w2d5:'02-night-drive-taillights.mp4',w3d5:'03-rocco-costco-arrival.mp4',w4d5:'04-feature-tour-60fps.mp4'};
 function vidOf(x){return x.vid||(x.type==='video'&&VIDS[x.k])||'';}
+function vidUrl(vf){return MEDIA_DIR+encodeURI(vf)+(VIDS_SET[vf]?MEDIA_V:'');}
+var VIDS_SET={};Object.keys(VIDS).forEach(function(k){VIDS_SET[VIDS[k]]=1;});
 /* (Dec 30) where each post goes: Tuesday's subreddits, Thursday's Quebec Tesla Facebook group. The groups allow no self-promotion, so the
    Thursday posts carry no link: it goes in the first comment, posted right after */
 var FIRST_COMMENT='app.mapkoon.com/v2',GROUPS={tue:[['r/TeslaModel3','https://www.reddit.com/r/TeslaModel3/'],['r/TeslaLounge','https://www.reddit.com/r/TeslaLounge/']],
@@ -1035,7 +1038,7 @@ $('cWeek').addEventListener('click',function(e){var a=e.target.closest('[data-ad
   if(e.target.closest('video,.vdl,details,.grp a')){if(e.target.closest('.vdl')) toast('Downloading: '+e.target.closest('.vdl').getAttribute('download'));return;}   /* (the player, the download and the tip work on their own) */
   var c=e.target.closest('.ci');if(!c) return;var x=D.camp.items.filter(function(y){return y.id===c.dataset.id;})[0];if(!x) return;
   var cp=e.target.closest('[data-cp]'),dl=e.target.closest('[data-dl]'),sh=e.target.closest('[data-sh]');
-  if(sh){var vf=vidOf(x);getMedia({f:vf,u:MEDIA_DIR+encodeURI(vf)},sh);return;}
+  if(sh){var vf=vidOf(x);getMedia({f:vf,u:vidUrl(vf)},sh);return;}
   if(cp){copyText(postText(x,cp.dataset.cp==='2'),(cp.dataset.cp==='2'?x.alt.l:x.cl||'Post')+' copied: paste it');return;}
   if(dl){getMedia(x.media[+dl.dataset.dl],dl);return;}
   if(e.target.closest('[data-st]')){x.st=NEXT[x.st]||'idea';saveData();toast(x.title+' → '+ST[x.st]);return;}
