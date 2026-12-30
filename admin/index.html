@@ -141,6 +141,12 @@ html,body{overflow-x:hidden}
 .mini{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);border-radius:7px;min-width:30px;height:28px;cursor:pointer;font-size:12px}.mini:hover{color:var(--text);border-color:var(--line2)}.mini[disabled]{opacity:.3;cursor:default}
 .cb{display:flex;gap:6px;flex-wrap:wrap}.cb button{flex:1 1 auto;border:1px solid var(--line);background:rgba(34,211,238,.1);color:var(--text);border-radius:9px;padding:7px 8px;font:600 12px Inter;cursor:pointer;white-space:nowrap}.cb button:hover{border-color:var(--line2);background:rgba(34,211,238,.2)}.cb button.dl{background:rgba(168,85,247,.12)}.cb button.dl:hover{background:rgba(168,85,247,.24)}.cb button[disabled]{opacity:.5}
 .ci .tip{font-size:11px;color:#fcd34d;line-height:1.35}
+/* (Dec 30) best time to post, the growth tip, and the edited video on the Saturday cards */
+.bt{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font:700 11px Inter;padding:3px 9px;border-radius:99px;background:rgba(34,211,238,.13);color:#a5f3fc;border:1px solid rgba(34,211,238,.3);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gt{font-size:12px;line-height:1.4;color:var(--sub);border-radius:9px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.18)}.gt summary{cursor:pointer;padding:6px 9px;font-weight:700;color:#fcd34d;list-style:none}.gt summary::-webkit-details-marker{display:none}.gt summary:before{content:"▸ ";}.gt[open] summary:before{content:"▾ ";}.gt p{padding:0 9px 8px;margin:0}.gt p+p{padding-top:0}
+.vbox{display:flex;flex-direction:column;gap:6px;align-items:stretch}.vbox video{display:block;height:340px;max-width:100%;aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:10px;border:1px solid var(--line)}
+.vdl{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:9px;background:linear-gradient(180deg,#22d3ee,#0ea5c6);color:#04121a;font:800 13px Inter;text-decoration:none}.vdl:hover{filter:brightness(1.08)}
+@media (max-width:600px){.vbox video{height:min(420px,70vh)}.vdl{min-height:44px}.gt summary{padding:10px 12px}}
 @media (min-width:1101px){.week{grid-template-columns:var(--wk,repeat(7,minmax(0,1fr)))}}
 @media (max-width:1100px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
 @media (max-width:860px){.cols{grid-template-columns:1fr}.col{min-height:0}.top .pbadge{display:none}}
@@ -225,7 +231,7 @@ html,body{overflow-x:hidden}
     </div>
     <div class="wkbar"><button class="btn sm" id="cReload">🔄 Load Updated 4-Week Bilingual Campaign</button><button class="btn sm" id="cUndo" hidden>↩ Undo</button><span class="note" style="margin:0">Brings back the 12 posts as written. Posted ones, your own posts, the roadmap and your keys stay.</span></div>
     <div class="week" id="cWeek"></div>
-    <p class="note">The launch plan is 4 weeks, 3 posts a week: <b>Tuesday</b> Reddit + X, <b>Thursday</b> Quebec Tesla groups on Facebook in English and French, <b>Saturday</b> TikTok, Reels and Shorts. Copy the text, take the picture or video, post, then tap the status until it says Posted. Tap a card to edit it. The videos and pictures come from <i>scripts/make-promo-videos.mjs</i> in the app's repository; run it again to refresh them. Saved in this browser and in the private repository (one issue labelled <i>admin-data</i>), so the phone sees the same plan.</p>
+    <p class="note">The launch plan is 4 weeks, 3 posts a week: <b>Tuesday</b> Reddit + X, <b>Thursday</b> Quebec Tesla groups on Facebook in English and French, <b>Saturday</b> TikTok, Reels and Shorts. Every card shows the <b>best time to post</b> (Montréal time) and a <b>growth tip</b>; each Saturday card has its finished vertical video (hook and ending card burned in, under 15 MB) to watch and download with <b>↓ Video</b>. Copy the text, take the picture or video, post, then tap the status until it says Posted. Tap a card to edit it. The videos and pictures come from <i>scripts/make-promo-videos.mjs</i> in the app's repository; run it again to refresh them. Saved in this browser and in the private repository (one issue labelled <i>admin-data</i>), so the phone sees the same plan.</p>
   </section>
 
   <!-- 5. feature roadmap -->
@@ -644,12 +650,12 @@ function launchPlan(){return [
   "shorts"
   ],
   "title": "Montréal in 3D, in the snow",
-  "hook": "Your Tesla’s screen can look like this 🏙️❄️",
+  "hook": "I replaced Tesla’s flat 2D map with a live 3D cockpit 🏙️❄️",
   "cl": "EN",
   "caption": "Downtown Montréal in 3D, with live traffic and the REM rolling by. Runs in your Tesla’s browser, nothing to install.\nFree beta → app.mapkoon.com\n#Tesla #Montreal #ModelY #Model3 #REM #TeslaTips",
   "alt": {
   "l": "FR",
-  "t": "L’écran de votre Tesla peut ressembler à ça 🏙️❄️\n\nLe centre-ville de Montréal en 3D, avec la circulation en direct et le REM qui passe. Dans le navigateur de votre Tesla, rien à installer.\nBêta gratuite → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #REM #Québec"
+  "t": "J’ai remplacé la carte 2D plate de Tesla par un cockpit 3D en direct 🏙️❄️\n\nLe centre-ville de Montréal en 3D, avec la circulation en direct et le REM qui passe. Dans le navigateur de votre Tesla, rien à installer.\nBêta gratuite → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #REM #Québec"
   },
   "media": [
   { "f": "01-montreal-3d-winter.mp4", "l": "Vertical video"
@@ -715,12 +721,12 @@ function launchPlan(){return [
   "shorts"
   ],
   "title": "Night drive",
-  "hook": "Watch the tail lights 🔴",
+  "hook": "3D Tesla cockpit with live traffic & glowing night lights 🔴",
   "cl": "EN",
   "caption": "Brakes, turn signal, traffic bar: the little 3D car does what your car does.\nMapKoon, 3D navigation in your Tesla’s browser → app.mapkoon.com\n#Tesla #NightDrive #Montreal #ModelY #Model3 #CarTok",
   "alt": {
   "l": "FR",
-  "t": "Regardez les feux arrière 🔴\n\nFreins, clignotant, barre de circulation : la petite auto 3D fait comme la vôtre.\nMapKoon, la navigation 3D dans le navigateur de votre Tesla → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #Québec"
+  "t": "Un cockpit 3D dans ma Tesla : circulation en direct et feux qui brillent la nuit 🔴\n\nFreins, clignotant, barre de circulation : la petite auto 3D fait comme la vôtre.\nMapKoon, la navigation 3D dans le navigateur de votre Tesla → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #Québec"
   },
   "media": [
   { "f": "02-night-drive-taillights.mp4", "l": "Vertical video"
@@ -784,12 +790,12 @@ function launchPlan(){return [
   "shorts"
   ],
   "title": "Rocco at Costco",
-  "hook": "POV: your co-pilot already has the cart 🛒🦝",
+  "hook": "Watch what pops up on my Tesla screen when I arrive at Costco… 🛒🦝",
   "cl": "EN",
   "caption": "Rocco meets you at the door. MapKoon runs in your Tesla’s browser → app.mapkoon.com\nWhere should he meet you next?\n#Tesla #Costco #Montreal #ModelY #Raccoon #TeslaTips",
   "alt": {
   "l": "FR",
-  "t": "Votre copilote a déjà le panier 🛒🦝\n\nRocco vous attend à la porte. MapKoon, dans le navigateur de votre Tesla → app.mapkoon.com\nOù devrait-il vous attendre la prochaine fois?\n#Tesla #Costco #Montréal #ModelY #Québec"
+  "t": "Regardez ce qui apparaît à l’écran de ma Tesla quand j’arrive chez Costco… 🛒🦝\n\nRocco vous attend à la porte. MapKoon, dans le navigateur de votre Tesla → app.mapkoon.com\nOù devrait-il vous attendre la prochaine fois?\n#Tesla #Costco #Montréal #ModelY #Québec"
   },
   "media": [
   { "f": "03-rocco-costco-arrival.mp4", "l": "Vertical video"
@@ -854,24 +860,16 @@ function launchPlan(){return [
   "reels",
   "shorts"
   ],
-  "title": "Your best video again, with a new hook",
-  "hook": "Would you use this in your Tesla? Be honest 👇",
+  "title": "Feature tour: 3 features in 15 s",
+  "hook": "3 features I built into my Tesla browser nav app 👇",
   "cl": "EN",
-  "caption": "Montréal in 3D, right in the car’s browser. Built by one person.\nTry it → app.mapkoon.com\n#Tesla #Montreal #BuildInPublic #ModelY #Model3",
+  "caption": "Live 3D Montréal with the REM and snow alerts, a night drive with live traffic, and Rocco waiting at Costco. Built by one person, right in the car’s browser.\nTry beta free → mapkoon.com\nWhich one would you use? Be honest 👇\n#Tesla #Montreal #BuildInPublic #ModelY #Model3",
   "alt": {
   "l": "FR",
-  "t": "L’utiliseriez-vous dans votre Tesla? Soyez honnêtes 👇\n\nMontréal en 3D, directement dans le navigateur de l’auto. Fait par une seule personne.\nEssayez → app.mapkoon.com\n#Tesla #Montréal #ModelY #Model3 #Québec"
+  "t": "3 fonctions que j’ai créées pour ma Tesla, dans le navigateur 👇\n\nMontréal en 3D avec le REM et le déneigement, une conduite de nuit avec la circulation en direct, et Rocco qui vous attend chez Costco. Fait par une seule personne, directement dans le navigateur de l’auto.\nEssayez la bêta gratuite → mapkoon.com\nLaquelle utiliseriez-vous? Soyez honnêtes\n#Tesla #Montréal #ModelY #Model3 #Québec"
   },
-  "media": [
-  { "f": "01-montreal-3d-winter.mp4", "l": "Winter"
-  },
-  { "f": "02-night-drive-taillights.mp4", "l": "Night"
-  },
-  { "f": "03-rocco-costco-arrival.mp4", "l": "Costco"
-  }
-  ],
-  "st": "ready",
-  "tip": "Use whichever of the 3 videos got the most views."
+  "media": [],
+  "st": "ready"
   }
 ].map(function(x){x.id=uid();x.url='';x.k='w'+x.w+'d'+x.d;return x;});}   /* (k: which post of the plan it is, whatever is edited later) */
 /* the 14 templates this plan replaces, by a hash of their text: one that was edited, posted or moved on is kept */
@@ -925,7 +923,7 @@ var TYPE={video:['🎬','Short video',['tiktok','reels','shorts']],post:['💬',
 var ST={idea:'Idea',ready:'Ready',posted:'Posted'},NEXT={idea:'ready',ready:'posted',posted:'idea'},DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 S.week=1;S.cType='';
 function weekStart(w){var s=parseYmd(D&&D.camp.start)||mondayOf(new Date());s.setDate(s.getDate()+(w-1)*7);return s;}
-function renderCamp(){if(!D) return;var it=D.camp.items,w=S.week,s=weekStart(w),e=new Date(s);e.setDate(e.getDate()+6);
+function renderCamp(){if(!D) return;var share=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare;var it=D.camp.items,w=S.week,s=weekStart(w),e=new Date(s);e.setDate(e.getDate()+6);
   var wk=it.filter(function(x){return x.w===w;});
   $('nCamp').textContent=it.filter(function(x){return x.st==='ready';}).length;
   $('kC1').textContent=wk.length;$('kC2').textContent=it.filter(function(x){return x.st==='idea';}).length;$('kC3').textContent=it.filter(function(x){return x.st==='ready';}).length;$('kC4').textContent=it.filter(function(x){return x.st==='posted';}).length;
@@ -935,32 +933,48 @@ function renderCamp(){if(!D) return;var it=D.camp.items,w=S.week,s=weekStart(w),
   $('cWeek').innerHTML=DAYS.map(function(dn,d){var day=new Date(s);day.setDate(day.getDate()+d);
     var list=wk.filter(function(x){return x.d===d&&(!S.cType||x.type===S.cType);});
     return '<div class="day glass'+(ymd(day)===today?' today':'')+(list.length?'':' none')+'" data-d="'+d+'"><div class="dh"><b>'+dn+'</b><span>'+day.toLocaleDateString('en-CA',f)+'</span></div>'+
-      list.map(function(x){var ty=TYPE[x.type]||TYPE.post;
+      list.map(function(x){var ty=TYPE[x.type]||TYPE.post,sl=slotOf(x),vf=vidOf(x),md=(x.media||[]).filter(function(m){return m.f!==vf;});
         return '<div class="ci '+x.st+'" role="button" tabindex="0" data-id="'+x.id+'"><div class="tp">'+ty[0]+' '+(x.pf||[]).map(function(p){return '<span class="pf">'+esc(PF[p]||p)+'</span>';}).join('')+'</div>'+
-          '<div class="t">'+esc(x.title||'(untitled)')+'</div>'+(x.hook?'<div class="h">'+esc(x.hook)+'</div>':'')+(x.tip?'<div class="tip">'+esc(x.tip)+'</div>':'')+
+          '<div class="t">'+esc(x.title||'(untitled)')+'</div>'+(x.hook?'<div class="h">'+esc(x.hook)+'</div>':'')+(sl?'<span class="bt" title="Best time to post, Montréal time">🕒 Best time: '+sl.t+'</span>':'')+
+          (sl||x.tip?'<details class="gt"><summary>💡 Growth tip</summary>'+(sl?'<p>'+esc(sl.tip)+'</p>':'')+(x.tip?'<p>'+esc(x.tip)+'</p>':'')+'</details>':'')+
+          (vf?'<div class="vbox"><video controls playsinline preload="metadata" src="'+MEDIA_DIR+encodeURI(vf)+'#t=0.7"></video><a class="vdl" href="'+MEDIA_DIR+encodeURI(vf)+'" download="'+esc(vf)+'" title="'+esc(vf)+'">↓ Video</a>'+(share?'<div class="cb"><button data-sh="1">📤 Share / Save to Photos</button></div>':'')+'</div>':'')+
           (x.caption||x.hook?'<div class="cb"><button data-cp="1">📋 '+(x.alt?'Copy '+esc(x.cl||'post'):'Copy Post')+'</button>'+(x.alt?'<button data-cp="2">📋 Copy '+esc(x.alt.l)+'</button>':'')+'</div>':'')+
-          ((x.media||[]).length?'<div class="cb">'+x.media.map(function(m,i){return '<button class="dl" data-dl="'+i+'" title="'+esc(m.f)+'">⬇ '+esc(m.l)+'</button>';}).join('')+'</div>':'')+
+          (md.length?'<div class="cb">'+md.map(function(m){var i=x.media.indexOf(m);return '<button class="dl" data-dl="'+i+'" title="'+esc(m.f)+'">⬇ '+esc(m.l)+'</button>';}).join('')+'</div>':'')+
           '<button class="stp '+x.st+'" data-st="1" title="Tap: Idea → Ready → Posted">'+(x.st==='posted'?'✓ ':'')+ST[x.st]+'</button></div>';}).join('')+
       '<button class="addi" data-add="'+d+'">＋ Add</button></div>';}).join('');}
 function postText(x,second){return second?x.alt.t:[x.hook,x.caption].filter(Boolean).join('\n\n');}
+/* (Dec 30) the best time to post (Montréal time, EST in winter) and a growth tip, by platform; the edited vertical video of each Saturday post
+   (ffmpeg, from make-promo-videos.mjs), kept with MK Admin in media/ to watch here and download in one tap */
+var SLOT={tue:{t:'8:30 AM EST',tip:'Reply to every comment within the first 60 minutes; post 10 s reply clips under the top Tesla / FSD creators on X.'},
+  thu:{t:'7:30 PM EST',tip:'Lead with French first for Club Tesla Québec; highlight the local Planif-Neige snow curb alerts and the REM stations.'},
+  sat:{t:'12:00 PM or 8:00 PM EST',tip:'Upload the same vertical .mp4 to TikTok, Reels and Shorts; put mapkoon.com in your bio and in a pinned comment.'}};
+function slotOf(x){var p=x.pf||[],has=function(r){return p.some(function(q){return r.test(q);});};
+  if(x.type==='video'||has(/^(tiktok|reels|shorts)$/)) return SLOT.sat;if(has(/^facebook$/)) return SLOT.thu;if(has(/^(reddit|rm3|rmy|x)$/)) return SLOT.tue;
+  return {1:SLOT.tue,3:SLOT.thu,5:SLOT.sat}[x.d]||null;}
+var MEDIA_DIR='/admin/media/',VIDS={w1d5:'01-montreal-3d-winter.mp4',w2d5:'02-night-drive-taillights.mp4',w3d5:'03-rocco-costco-arrival.mp4',w4d5:'04-feature-tour-60fps.mp4'};
+function vidOf(x){return x.vid||(x.type==='video'&&VIDS[x.k])||'';}
 /* a picture or video of the plan: the phone's share sheet (straight into TikTok, Instagram, YouTube…), a download on a computer */
 var MEDIA={};
 function getMedia(m,b){var n=m.f.split('/').pop(),had=!!MEDIA[m.f],txt=b.textContent;b.disabled=true;b.textContent='⏳ …';
   var done=function(){b.disabled=false;b.textContent=txt;};
-  (had?Promise.resolve(MEDIA[m.f]):fetch(PROMO+m.f).then(function(r){if(!r.ok) throw new Error('not found ('+r.status+'): run make-promo-videos.mjs and push');return r.blob();})).then(function(bl){MEDIA[m.f]=bl;
+  (had?Promise.resolve(MEDIA[m.f]):fetch(m.u||PROMO+m.f).then(function(r){if(!r.ok) throw new Error('not found ('+r.status+'): run make-promo-videos.mjs and push');return r.blob();})).then(function(bl){MEDIA[m.f]=bl;
     var file=new File([bl],n,{type:/mp4$/.test(n)?'video/mp4':'image/jpeg'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]}))
       return navigator.share({files:[file]}).catch(function(e){if(e.name==='NotAllowedError') toast('Ready: tap once more to share or save it');else if(e.name!=='AbortError') throw e;});
     var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},60000);toast('Downloaded: '+n);
   }).then(done,function(e){done();toast(n+': '+e.message,true);});}
 $('cWeek').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){editItem(null,+a.dataset.add);return;}
+  if(e.target.closest('video,.vdl,details')){if(e.target.closest('.vdl')) toast('Downloading: '+e.target.closest('.vdl').getAttribute('download'));return;}   /* (the player, the download and the tip work on their own) */
   var c=e.target.closest('.ci');if(!c) return;var x=D.camp.items.filter(function(y){return y.id===c.dataset.id;})[0];if(!x) return;
-  var cp=e.target.closest('[data-cp]'),dl=e.target.closest('[data-dl]');
+  var cp=e.target.closest('[data-cp]'),dl=e.target.closest('[data-dl]'),sh=e.target.closest('[data-sh]');
+  if(sh){var vf=vidOf(x);getMedia({f:vf,u:MEDIA_DIR+encodeURI(vf)},sh);return;}
   if(cp){copyText(postText(x,cp.dataset.cp==='2'),(cp.dataset.cp==='2'?x.alt.l:x.cl||'Post')+' copied: paste it');return;}
   if(dl){getMedia(x.media[+dl.dataset.dl],dl);return;}
   if(e.target.closest('[data-st]')){x.st=NEXT[x.st]||'idea';saveData();toast(x.title+' → '+ST[x.st]);return;}
   editItem(x);});
 $('cWeek').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('ci')) e.target.click();});
+/* one video plays at a time */
+$('cWeek').addEventListener('play',function(e){[].forEach.call($('cWeek').querySelectorAll('video'),function(v){if(v!==e.target) v.pause();});},true);
 $('wPrev').onclick=function(){if(S.week>1){S.week--;renderCamp();}};$('wNext').onclick=function(){S.week++;renderCamp();};
 $('cStart').onchange=function(){var d=parseYmd($('cStart').value);if(!d) return;D.camp.start=ymd(mondayOf(d));saveData();};
 /* one click, and one to take it back (until the next change) */
