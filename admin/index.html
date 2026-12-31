@@ -50,6 +50,7 @@ main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .seg{display:flex;padding:3px;border-radius:10px;border:1px solid var(--line);background:rgba(4,6,10,.5)}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--sub);font-weight:600;font-size:13px}.seg button.on{background:rgba(34,211,238,.16);color:var(--text)}
+.seg button em{font-style:normal;font-size:11px;margin-left:4px;opacity:.75}.seg button em:empty{display:none}
 input[type=search],input[type=text],input[type=password],input[type=date],select{font:inherit;color:var(--text);background:rgba(4,6,10,.65);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:36px}
 input:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
 input[type=search]{flex:1;min-width:200px}
@@ -194,6 +195,7 @@ html,body{overflow-x:hidden}
   <section id="tab-reports" data-pane="reports">
     <div class="kpis"><div class="kpi glass"><b id="kR1">–</b><span>Reports</span></div><div class="kpi glass"><b id="kR2">–</b><span>Open</span></div><div class="kpi glass"><b id="kR3">–</b><span>Fixed</span></div><div class="kpi glass"><b id="kR4">–</b><span>With GPS</span></div></div>
     <div class="bar">
+      <div class="seg" id="rType" title="Bug reports, or the feature suggestions sent from Settings → Suggest a feature"><button data-v="bugs" class="on">🐞 Bug reports <em id="nBug"></em></button><button data-v="ideas">💡 Suggestions <em id="nIdea"></em></button><button data-v="every">All</button></div>
       <div class="seg" id="rState"><button data-v="all">All</button><button data-v="open" class="on">Open</button><button data-v="closed">Fixed</button></div>
       <select id="rKind" aria-label="Report type"><option value="">Every type</option></select>
       <input type="search" id="rQ" placeholder="Search message, device, build, tester, #number…" aria-label="Search reports">
@@ -318,7 +320,7 @@ var KIND_NAME={bug:'Something went wrong',route:'Routing / ETA',map:'Map error',
 var ST_NAME={open:'Open',investigating:'Investigating',fixed:'Fixed'};
 function stOf(r){return r.labels.indexOf('status:fixed')>=0||r.state==='closed'?'fixed':r.labels.indexOf('status:investigating')>=0?'investigating':'open';}
 var $=function(id){return document.getElementById(id);};
-var S={tok:ls('mk_admin_gh'),key:ls('mk_admin_rkey')||ss('mk_admin_rkey'),pin:ls('mk_admin_pin'),issues:[],haz:[],spots:null,tab:'reports',rState:'open',bState:'all',hState:'active',hKind:'',blobs:{},replies:{}};
+var S={tok:ls('mk_admin_gh'),key:ls('mk_admin_rkey')||ss('mk_admin_rkey'),pin:ls('mk_admin_pin'),issues:[],haz:[],spots:null,tab:'reports',rType:'bugs',rState:'open',bState:'all',hState:'active',hKind:'',blobs:{},replies:{}};
 function ls(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
 function ss(k){try{return sessionStorage.getItem(k)||'';}catch(e){return '';}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -378,14 +380,19 @@ function claudePrompt(r){var m=r.meta,st=stOf(r),rep=S.replies[r.n];
   return L.join('\n');}
 function copyText(t,okMsg){function done(){toast(okMsg);}function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);ok?done():toast('Copy did not work in this browser.',true);}
   if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,old);else old();}
-function renderReports(){var R=reports(),q=$('rQ').value.trim().toLowerCase(),k=$('rKind').value;
-  $('nRep').textContent=R.filter(function(r){return r.state==='open';}).length;
+/* (Dec 31) a feature suggestion (the app's Suggest a feature, type feature_suggestion, sent as kind idea) is listed under 💡 Suggestions, apart from the bug reports */
+function isIdea(r){return r.kind==='idea'||r.labels.indexOf('feature_suggestion')>=0;}
+function renderReports(){var R0=reports(),q=$('rQ').value.trim().toLowerCase(),k=$('rKind').value;
+  var openN=function(a){return a.filter(function(r){return r.state==='open';}).length;},ID=R0.filter(isIdea),BG=R0.filter(function(r){return !isIdea(r);});
+  $('nBug').textContent=openN(BG)||'';$('nIdea').textContent=openN(ID)||'';
+  var R=S.rType==='ideas'?ID:S.rType==='bugs'?BG:R0;
+  $('nRep').textContent=openN(R0);
   $('kR1').textContent=R.length;$('kR2').textContent=R.filter(function(r){return r.state==='open';}).length;$('kR3').textContent=R.filter(function(r){return r.state==='closed';}).length;$('kR4').textContent=R.filter(function(r){return r.pos;}).length;
   var kinds={};R.forEach(function(r){kinds[r.kind]=1;});var sel=$('rKind'),cur=sel.value;
   sel.innerHTML='<option value="">Every type</option>'+Object.keys(kinds).sort().map(function(x){return '<option value="'+esc(x)+'">'+esc(KIND_NAME[x]||x)+'</option>';}).join('');sel.value=cur;
   var list=R.filter(function(r){return (S.rState==='all'||r.state===S.rState)&&(!k||r.kind===k)&&(!q||r.hay.indexOf(q.replace(/^#/,'#'))>=0);});
   var el=$('rList');
-  if(!list.length){el.innerHTML='<div class="empty glass"><b>'+(R.length?'Nothing matches':'No reports yet')+'</b>'+(R.length?'Try another filter or search.':'Reports sent from the app appear here.')+'</div>';return;}
+  if(!list.length){el.innerHTML='<div class="empty glass"><b>'+(R.length?'Nothing matches':S.rType==='ideas'?'No suggestions yet':'No reports yet')+'</b>'+(R.length?'Try another filter or search.':S.rType==='ideas'?'Ideas sent from the app (Settings → Suggest a feature) appear here.':'Reports sent from the app appear here.')+'</div>';return;}
   el.innerHTML=list.map(function(r){var m=r.meta,dev=String(m.Device||'').replace(/Mozilla\/5\.0 \(([^)]*)\).*/,'$1').slice(0,70);
     var tags=r.labels.filter(function(l){return l!==r.kind&&!/^status:/.test(l);}),st=stOf(r),rep=S.replies[r.n];if(rep===undefined&&r.comments) loadReply(r);
     return '<article class="item glass'+(r.state==='closed'?' closed':'')+'" data-n="'+r.n+'">'+
@@ -1201,7 +1208,7 @@ setInterval(function(){if(!document.hidden&&!P.poll) pStatus();},60000);
 
 /* ---------- tabs, filters, settings ---------- */
 function seg(id,key,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;S[key]=b.dataset.v;[].forEach.call($(id).children,function(x){x.classList.toggle('on',x===b);});fn();});}
-seg('rState','rState',renderReports);seg('bState','bState',renderBeta);seg('hState','hState',renderHaz);
+seg('rType','rType',function(){$('rKind').value='';renderReports();});seg('rState','rState',renderReports);seg('bState','bState',renderBeta);seg('hState','hState',renderHaz);
 $('rQ').oninput=renderReports;$('rKind').onchange=renderReports;$('bQ').oninput=renderBeta;
 function show(tab){S.tab=tab;[].forEach.call(document.querySelectorAll('.tab'),function(t){var on=t.dataset.tab===tab;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);});
   var local=tab==='haz'||tab==='camp'||tab==='road';   /* (the campaign and the roadmap also work without GitHub, in this browser) */
