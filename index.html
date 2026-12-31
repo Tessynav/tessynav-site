@@ -138,14 +138,11 @@ h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.022em;max-width:760px}
 .plan ul{padding-left:18px;color:#d0dce8;margin:18px 0 24px}.plan li{margin:6px 0}.plan li::marker{color:var(--accent)}
 .tag{display:inline-block;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(34,211,238,.12);color:var(--accent2);margin-left:8px;vertical-align:middle;letter-spacing:.02em;text-transform:none}
 .kick .tag{margin-left:0}
-.cmp{width:100%;max-width:860px;margin-top:22px;border-collapse:separate;border-spacing:0;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;overflow:hidden;font-size:15px}
-.cmp th,.cmp td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line)}.cmp tr:last-child td{border-bottom:0}
-.cmp tr:hover td{background:rgba(34,211,238,.035)}
-.cmp th{font:600 14px "Space Grotesk";color:var(--sub);letter-spacing:.04em;text-transform:uppercase}
-.cmp td.c,.cmp th.c{text-align:center;width:110px}.cmp td.c{font-weight:700;color:var(--accent2)}.cmp td.n{color:var(--sub);font-weight:400}
-.cmp tr.pro td:first-child:after{content:"Premium";font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(34,211,238,.12);color:var(--accent2);margin-left:8px;vertical-align:middle}
 .price .note{color:var(--sub);font-size:14px;margin:-12px 0 20px}
-@media (max-width:700px){.cmp th,.cmp td{padding:11px 10px;font-size:14px}.cmp td.c,.cmp th.c{width:64px}.cmp tr.pro td:first-child:after{display:none}}
+.plan{display:flex;flex-direction:column}.plan ul{flex:1}.plan .btn{align-self:flex-start}
+.plan .amt.beta{background:linear-gradient(135deg,#7cf0ff,#22d3ee 55%,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan .later{display:inline-block;align-self:flex-start;margin:-6px 0 14px;font-size:13px;color:var(--sub);border:1px dashed var(--line2);border-radius:99px;padding:3px 12px}
+.cta-sub{margin:12px 0 0;font-size:14px;color:var(--sub)}.cta-sub b{color:var(--accent2);font-weight:600}
 /* rocco */
 .rocco{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
 .rocco .face{width:240px;height:240px;border-radius:50%;position:relative;animation:rb 4s ease-in-out infinite}
@@ -162,7 +159,8 @@ h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.022em;max-width:760px}
 .moods figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;font-size:13px;color:#46566a;background:linear-gradient(transparent,rgba(246,249,252,.95) 40%);text-align:center}
 @media (max-width:860px){.rocco{grid-template-columns:1fr;gap:26px;justify-items:start}.rocco .face{width:160px;height:160px}}
 /* waitlist */
-.wl{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;background:linear-gradient(180deg,rgba(34,211,238,.07),rgba(16,22,32,.55) 50%),var(--cardS);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:28px;padding:44px;box-shadow:var(--glow)}
+.wl{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:start;background:linear-gradient(180deg,rgba(34,211,238,.05),rgba(16,22,32,.55) 50%),var(--cardS);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;padding:34px 36px}
+.wl h2{font-size:clamp(24px,2.6vw,32px)}.wl .opt{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--sub);margin-bottom:12px}
 .wl form{display:grid;gap:12px}
 .wl label.f{display:grid;gap:6px;font-size:14px;color:var(--sub)}
 .wl input[type=email],.wl input[type=text],.wl select{width:100%;font:inherit;color:var(--text);background:rgba(4,6,10,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;transition:border-color .2s,box-shadow .2s}
@@ -199,17 +197,18 @@ footer h4{color:var(--text);margin:0 0 12px;font-size:15px}footer a{display:bloc
   <nav class="links"><a href="#features">Features</a><a href="#tesla">Tesla</a><a href="#music">Spotify</a><a href="#montreal">Montréal in 3D</a><a href="#tsync">T Sync</a><a href="#rocco">Rocco</a><a href="#pricing">Pricing</a><a href="/fr/" lang="fr">Français</a></nav>
   <span class="sp"></span>
   <a class="btn ghost" href="https://app.mapkoon.com/account.html">Account</a>
-  <a class="btn pri" href="https://app.mapkoon.com/">Open MapKoon</a>
+  <a class="btn pri" href="https://app.mapkoon.com/v2/">Open MapKoon</a>
 </div></header>
 
 <section class="hero" style="padding:0">
   <video class="hv" autoplay muted loop playsinline preload="auto" poster="/vid/hero.jpg" aria-label="MapKoon driving across the Samuel-De Champlain Bridge at night"><source src="/vid/hero.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div>
-      <a class="pill" href="#waitlist"><b></b> Now in beta · Made in Montréal →</a>
+      <a class="pill" href="#pricing"><b></b> Free Open Beta · Made in Montréal →</a>
       <h1>Your Tesla's screen, now a <span>living 3D city.</span></h1>
       <p>MapKoon runs right in your Tesla's browser. Real bridges, landmarks, lanes and turn signals, drawn in 3D around your car as you drive.</p>
-      <div class="cta"><a class="btn pri" href="https://app.mapkoon.com/">Launch in Tesla (app.mapkoon.com) →</a><a class="btn ghost" href="#features">See what it does</a></div>
+      <div class="cta"><a class="btn pri" href="https://app.mapkoon.com/v2/">🚀 Launch MapKoon — Free Open Beta</a><a class="btn ghost" href="#features">See what it does</a></div>
+      <p class="cta-sub"><b>100% free during Open Beta</b> · No signup or install required</p>
     </div>
     <div class="launch glass"><div class="r3d"><img src="/img/rocco-3d.png" alt="Rocco, MapKoon's 3D raccoon co-pilot" width="92" height="92"><div><b>Rocco is ready to ride.</b><span>Your 3D co-pilot lives in the car's browser. No download, no install.</span></div></div><div class="qr"><img src="/img/qr-app.svg" alt="QR code for app.mapkoon.com" width="112" height="112"></div><div class="how"><b>Scan or type</b>Point your phone here, or type <code>app.mapkoon.com</code> in your Tesla's browser and save it to favourites.</div></div>
   </div>
@@ -319,7 +318,7 @@ footer h4{color:var(--text);margin:0 0 12px;font-size:15px}footer a{display:bloc
 </div><figure class="moods"><img src="/img/rocco-moods.png" alt="Rocco's six moods: navigator, winter weather, shopping, EV charging, road works and music" loading="lazy" width="1254" height="836"><figcaption>One raccoon, six moods: Rocco dresses for the road ahead.</figcaption></figure></div></section>
 
 <section id="montreal" style="padding-top:0"><div class="wrap">
-  <div class="kick">Montréal in 3D <span class="tag">Premium</span></div>
+  <div class="kick">Montréal in 3D <span class="tag">Free in Open Beta</span></div>
   <h2>The landmarks you drive past, modelled by hand.</h2>
   <div class="gal">
     <figure class="a"><video data-src="/vid/jc.mp4" poster="/vid/jc.jpg" muted loop playsinline preload="none" aria-label="Pont Jacques-Cartier in 3D"></video><figcaption>Pont Jacques-Cartier</figcaption></figure>
@@ -334,35 +333,34 @@ footer h4{color:var(--text);margin:0 0 12px;font-size:15px}footer a{display:bloc
 
 <section id="pricing" style="padding-top:0"><div class="wrap">
   <div class="kick">Pricing</div>
-  <h2>Free to drive. Premium to go further.</h2>
+  <h2>Free forever. Pro is free during the Open Beta.</h2>
   <div class="price">
-    <div class="plan hot"><h3>Free</h3><div class="amt">$0</div><p class="note">Forever, no card.</p><ul><li>3D map, turn-by-turn and live traffic</li><li>Tesla connection: sync from and send to your car</li><li>Your Tesla's Spotify on the map</li><li>Police and hazard alerts, and Rocco</li></ul><a class="btn pri" href="https://app.mapkoon.com/">Start driving</a></div>
-    <div class="plan"><h3>Premium <span class="tag">14 days free</span></h3><div class="amt">C$3.99<small> /month</small></div><p class="note">or C$34.99 a year (save 27%). Every new driver gets 14 days of Premium free, no card needed.</p><ul><li>Everything in Free</li><li>Montréal's landmarks in 3D</li><li>Weather ahead, faster route alerts</li><li>Parking rules where you stop, themes</li><li>Real weather on the map, Rocco's jokes</li></ul><a class="btn ghost" href="#waitlist">Notify me</a></div>
-  </div>
-  <table class="cmp"><tr><th></th><th class="c">Free</th><th class="c">Premium</th></tr><tr><td>3D map, turn-by-turn and live traffic</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Tesla connection: sync and send to car</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Your Tesla's Spotify on the map</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Turn signals, underground parking, 2D view</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Learns your usual routes</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Police and hazard alerts</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Rocco, your co-pilot</td><td class="c">✓</td><td class="c">✓</td></tr><tr class="pro"><td>Montréal's landmarks in 3D</td><td class="c n">—</td><td class="c">✓</td></tr><tr class="pro"><td>Weather ahead on your route</td><td class="c n">—</td><td class="c">✓</td></tr><tr class="pro"><td>Faster route alerts while driving</td><td class="c n">—</td><td class="c">✓</td></tr><tr class="pro"><td>Parking rules where you stop</td><td class="c n">—</td><td class="c">✓</td></tr><tr class="pro"><td>Themes and Always night</td><td class="c n">—</td><td class="c">✓</td></tr><tr class="pro"><td>Real weather on the map (rain, snow, fog)</td><td class="c n">—</td><td class="c">✓</td></tr><tr class="pro"><td>Rocco's jokes and trip comments</td><td class="c n">—</td><td class="c">✓</td></tr></table>
-</div></section>
-
-<section id="waitlist" style="padding-top:0"><div class="wrap">
-  <div class="wl">
-    <div><div class="kick" id="wl-kick">Join the beta</div><h2 id="wl-h2">Be one of the first 100 drivers.</h2><p class="lead" id="wl-lead" style="margin-top:12px">Leave your email and we'll tell you as soon as MapKoon launches. The first 100 beta testers get Premium free for 6 months.</p>
-      <div class="perk" id="wl-perk"><b>6 months</b><span>of Premium free for the first 100 beta testers</span></div><div class="badge"><img src="/img/founder-badge.png" alt="MapKoon Founder badge" width="72" height="72" loading="lazy"><span>Drivers who choose Premium early become MapKoon <b style="color:var(--text)">Founders</b>.</span></div></div>
-    <form id="wl-form" novalidate>
-      <label class="f">Email<input type="email" name="email" autocomplete="email" required maxlength="120" inputmode="email"></label>
-      <div class="two"><label class="f">First name (optional)<input type="text" name="name" autocomplete="given-name" maxlength="60"></label>
-        <label class="f">Your Tesla (optional)<select name="car"><option value="">Choose…</option><option>Model 3</option><option>Model Y</option><option>Model S</option><option>Model X</option><option>Cybertruck</option><option value="none">Not yet</option></select></label></div>
-      <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="ck" id="wl-betarow"><input type="checkbox" name="beta"><span>I want to be a beta tester: try new features first and send feedback from the car.</span></label>
-      <label class="ck"><input type="checkbox" name="consent" required><span>Email me about MapKoon's launch (and the beta, if checked). I can unsubscribe at any time. <a href="/privacy.html">Privacy policy</a></span></label>
-      <button class="btn pri" type="submit">Join the waitlist</button>
-      <div class="msg" role="status" aria-live="polite"></div>
-    </form>
+    <div class="plan"><h3>MapKoon Free</h3><div class="amt">$0<small> / Forever</small></div><p class="note">No card, no signup.</p><ul><li>3D roads &amp; city buildings</li><li>Turn-by-turn navigation &amp; live traffic</li><li>Supercharger locations</li><li>Rocco co-driver basics</li></ul><a class="btn ghost" href="https://app.mapkoon.com/v2/">Start driving</a></div>
+    <div class="plan hot"><h3>MapKoon Pro <span class="tag">Open Beta</span></h3><div class="amt beta">Free<small> during Open Beta</small></div><span class="later">Optional Pro upgrade coming later</span><ul><li>Custom 3D Tesla models &amp; colors</li><li>Speed camera &amp; school zone alerts</li><li>Montréal Planif-Neige snow alerts</li><li>Custom map themes</li><li>Early access to new features</li></ul><a class="btn pri" href="https://app.mapkoon.com/v2/">🚀 Launch MapKoon</a></div>
   </div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
   <div class="band">
-    <div style="flex:1;min-width:260px"><h2>Ready for your next drive?</h2><p class="lead" style="margin-top:10px">Open your Tesla's browser, go to <b style="color:var(--text)">app.mapkoon.com</b>, or scan the code with your phone.</p></div>
-    <div class="qr"><img src="/img/qr-app.svg" alt="" width="96" height="96" loading="lazy"></div><a class="btn pri" href="https://app.mapkoon.com/">Open MapKoon →</a>
+    <div style="flex:1;min-width:260px"><h2>Ready for your next drive?</h2><p class="lead" style="margin-top:10px">Free during Open Beta. Open your Tesla's browser, go to <b style="color:var(--text)">app.mapkoon.com</b>, or scan the code with your phone.</p></div>
+    <div class="qr"><img src="/img/qr-app.svg" alt="" width="96" height="96" loading="lazy"></div><a class="btn pri" href="https://app.mapkoon.com/v2/">🚀 Launch MapKoon →</a>
+  </div>
+</div></section>
+
+<section id="waitlist" style="padding-top:0" aria-label="Optional email updates"><div class="wrap">
+  <div class="wl">
+    <div><span class="opt">Optional</span><h2>Get notified on major updates &amp; Pro launch perks</h2><p class="lead" style="margin-top:12px">MapKoon is open to everyone now, no email needed to drive. Leave yours only if you'd like a short note when big updates land and when Pro launches, with perks for early drivers.</p>
+      <div class="badge"><img src="/img/founder-badge.png" alt="MapKoon Founder badge" width="72" height="72" loading="lazy"><span>Drivers who choose Pro early become MapKoon <b style="color:var(--text)">Founders</b>.</span></div></div>
+    <form id="wl-form" novalidate>
+      <label class="f">Email<input type="email" name="email" autocomplete="email" required maxlength="120" inputmode="email"></label>
+      <div class="two"><label class="f">First name (optional)<input type="text" name="name" autocomplete="given-name" maxlength="60"></label>
+        <label class="f">Your Tesla (optional)<select name="car"><option value="">Choose…</option><option>Model 3</option><option>Model Y</option><option>Model S</option><option>Model X</option><option>Cybertruck</option><option value="none">Not yet</option></select></label></div>
+      <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="ck" id="wl-betarow"><input type="checkbox" name="beta"><span>I'd like to try new features early and send feedback from the car.</span></label>
+      <label class="ck"><input type="checkbox" name="consent" required><span>Email me about MapKoon's major updates and the Pro launch. I can unsubscribe at any time. <a href="/privacy.html">Privacy policy</a></span></label>
+      <button class="btn pri" type="submit">Notify me</button>
+      <div class="msg" role="status" aria-live="polite"></div>
+    </form>
   </div>
 </div></section>
 
@@ -370,7 +368,7 @@ footer h4{color:var(--text);margin:0 0 12px;font-size:15px}footer a{display:bloc
   <div class="fgrid">
     <div><a class="logo" href="/" style="margin-bottom:12px"><i></i>MapKoon</a><p style="margin:0;max-width:320px">A 3D driving companion for your Tesla's browser. Built in Montréal.</p></div>
     <div><h4>Product</h4><a href="#features">Features</a><a href="#montreal">Montréal in 3D</a><a href="#pricing">Pricing</a></div>
-    <div><h4>Help</h4><a href="#tsync">Tesla T Sync setup</a><a href="mailto:support@mapkoon.com">Support</a><a href="mailto:hello@mapkoon.com">Contact</a><a href="#waitlist">Become a beta tester</a></div>
+    <div><h4>Help</h4><a href="#tsync">Tesla T Sync setup</a><a href="mailto:support@mapkoon.com">Support</a><a href="mailto:hello@mapkoon.com">Contact</a><a href="#waitlist">Update emails</a></div>
     <div><h4>Account</h4><a href="https://app.mapkoon.com/account.html">My account</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/fr/" lang="fr">Français</a></div>
   </div>
   <div class="legal"><span>© 2026 MapKoon. Independent project, not affiliated with, endorsed or sponsored by Tesla, Inc. TESLA is a trademark of Tesla, Inc.</span><span>Map data © OpenStreetMap contributors</span></div>
@@ -383,7 +381,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 V.forEach(function(v){io.observe(v);});})();</script>
 <script>/* waitlist: sent to the MapKoon server, saved privately */
 (function(){var f=document.getElementById('wl-form');if(!f) return;var m=f.querySelector('.msg'),b=f.querySelector('button');
-var T={sending:"Sending…",ok:"You're on the list! We'll email you at launch.",again:"You're already on the list. We'll email you at launch.",email:"Please check your email address.",consent:"Please check the box to agree to the emails.",net:"Couldn't send it. Check your connection and try again."};
+var T={sending:"Sending…",ok:"Thanks! We'll email you about major updates and the Pro launch.",again:"You're already on the list. We'll email you about major updates and the Pro launch.",email:"Please check your email address.",consent:"Please check the box to agree to the emails.",net:"Couldn't send it. Check your connection and try again."};
 function say(t,c){m.textContent=t;m.className='msg '+(c||'');}
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),em=String(d.get('email')||'').trim();
  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){say(T.email,'err');f.email.focus();return;}
@@ -394,13 +392,6 @@ f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f)
    if(x[0]&&x[1].ok){say(x[1].again?T.again:T.ok,'ok');f.reset();b.disabled=false;}else{say(x[1].error==='email'?T.email:x[1].error==='consent'?T.consent:T.net,'err');b.disabled=false;}
  }).catch(function(){say(T.net,'err');b.disabled=false;});
 });})();
-/* beta spots left (from MapKoon's server): the count while there are spots, "the beta is full" and the 14 free days after */
-(function(){fetch('https://tessynav.mznwattar.workers.dev/beta/spots').then(function(r){return r.json();}).then(function(j){
-  if(!j||j.left==null) return;var pk=document.getElementById('wl-perk');if(!pk) return;
-  if(j.left>0){var sp=pk.querySelector('span');if(sp) sp.innerHTML="of Premium free for the first 100 beta testers · <b style=\"font:inherit;font-weight:700;color:inherit\">{n} spots left</b>".replace('{n}',j.left);return;}
-  document.getElementById('wl-kick').textContent="Waitlist";document.getElementById('wl-h2').textContent="The beta is full. Thank you!";document.getElementById('wl-lead').textContent="Leave your email and we'll tell you as soon as MapKoon launches.";pk.innerHTML="<b>14 days</b><span>of Premium free for every new driver. After that, keep the free account or choose Premium.</span>";
-  var br=document.getElementById('wl-betarow');if(br){br.style.display='none';var c=br.querySelector('input');if(c) c.checked=false;}
-}).catch(function(){});})();
 </script>
 </body>
 </html>
