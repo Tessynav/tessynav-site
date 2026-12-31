@@ -162,6 +162,17 @@ html,body{overflow-x:hidden}
 @media (max-width:600px){.tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.tabs .tab{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;font-size:12.5px;line-height:1.25;padding:8px 6px;gap:4px}
 .t thead{display:none}.t,.t tbody,.t tr,.t td{display:block;width:100%}.t tr{padding:12px 14px;border-bottom:1px solid var(--line)}.t tr:last-child{border-bottom:0}.t td,.t tr:last-child td{border:0;padding:3px 0}.t td:last-child{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}.t td:last-child .btn{flex:1 1 auto}.t td[colspan]{text-align:center}.t tbody tr:hover td{background:none}}
 @media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.list{grid-template-columns:1fr}.top{padding:10px 14px;gap:10px}.conn span{display:none}main{padding:16px 14px 50px}.hide-sm{display:none}}
+/* 📈 Live v2 Launch Traffic (the worker's /admin/traffic: daily totals of the visits of app.mapkoon.com/v2/, no personal data) */
+.traf{border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.traf .th{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.traf .th h2{font-size:17px}.traf .th .note{flex:1;min-width:200px}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr);gap:12px}
+.tg .kpi{background:rgba(4,6,10,.42);border:1px solid var(--line)}.tg .kpi small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.tsrc{border-radius:16px;padding:12px 14px;background:rgba(4,6,10,.42);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tsrc>span{color:var(--sub);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.tr{display:grid;grid-template-columns:78px 1fr 74px;gap:10px;align-items:center;font-size:13px}.tr i{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;display:block}
+.tr i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#3b82f6)}.tr em{font-style:normal;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}.tr em b{color:var(--text);font-weight:600}
+.tmore{font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+@media (max-width:860px){.tg{grid-template-columns:1fr 1fr}.tsrc,.tg .kpi:nth-child(3){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -176,6 +187,16 @@ html,body{overflow-x:hidden}
 </header>
 
 <main>
+  <section class="traf glass" id="traf" aria-label="Live v2 launch traffic">
+    <div class="th"><h2>📈 Live v2 Launch Traffic</h2><span class="note" id="tNote">Visits of app.mapkoon.com/v2/ · daily totals only, no cookies or personal data</span><button class="btn sm" id="tRefresh" title="Reload the traffic numbers">⟳</button></div>
+    <div class="tg">
+      <div class="kpi"><b id="tToday">–</b><span>Today's visits</span><small id="tToday2"></small></div>
+      <div class="kpi"><b id="tAll">–</b><span>All-time visits</span><small id="tAll2"></small></div>
+      <div class="kpi"><b id="tTesla">–</b><span>Opened in Tesla browser</span><small id="tTesla2"></small></div>
+      <div class="tsrc"><span>Top sources (all time)</span><div id="tSrc"></div><div class="tmore" id="tMore"></div></div>
+    </div>
+  </section>
+
   <nav class="tabs glass" role="tablist">
     <button class="tab on" role="tab" data-tab="reports" aria-selected="true">📸 User reports <em id="nRep">–</em></button>
     <button class="tab" role="tab" data-tab="beta" aria-selected="false">🧪 Beta &amp; waitlist <em id="nBeta">–</em></button>
@@ -1203,6 +1224,35 @@ function pFollow(){clearTimeout(P.poll);if(Date.now()-P.started>480000) return;
     var ok=r.conclusion==='success',m=$('promMsg');m.className='pmsg '+(ok?'good':'bad');
     m.textContent=ok?'✓ Promoted. Pages publishes it in about a minute; drivers get it at their next update check.':'✕ The run failed: open it on GitHub (it lists any file edited straight in v2/).';
     toast(ok?'✓ Beta promoted to live v2':'✕ Promote failed',!ok,8000);});},5000);}
+/* ---------- 📈 Live v2 Launch Traffic: the worker adds up the daily totals; the GitHub token proves this is MK Admin ---------- */
+var TSRC=[['reddit','Reddit'],['x','X'],['tiktok','TikTok'],['instagram','IG'],['facebook','FB']],TNAME={direct:'Direct',mapkoon:'mapkoon.com',other:'Other sites'};
+function tNum(n){return (n||0).toLocaleString('en-CA');}
+function tPct(a,b){return b?Math.round(a*100/b)+'%':'–';}
+function tEmpty(msg){['tToday','tAll','tTesla'].forEach(function(id){$(id).textContent='–';});['tToday2','tAll2','tTesla2'].forEach(function(id){$(id).textContent='';});
+  $('tSrc').innerHTML='<div class="tmore">'+esc(msg)+'</div>';$('tMore').textContent='';}
+function renderTraffic(j){var a=j.all||{},t=j.today||{},v=a.v||{},tv=t.v||{},max=1,days=j.days||[];
+  $('tToday').textContent=tNum(t.n);
+  var y=days.length>1&&days[days.length-1].day===t.day?days[days.length-2]:null;
+  $('tToday2').textContent=(t.day?new Date(t.day+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'})+' (Montreal)':'')+(y?' · '+tNum(y.n)+' on '+new Date(y.day+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'');
+  $('tAll').textContent=tNum(a.n);$('tAll2').textContent=days.length?'since '+new Date(days[0].day+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}):'no visits yet';
+  $('tTesla').textContent=tPct(a.t,a.n);$('tTesla2').textContent=tNum(a.t)+' of '+tNum(a.n)+(t.n?' · today '+tPct(t.t,t.n):'');
+  TSRC.forEach(function(x){max=Math.max(max,v[x[0]]||0);});
+  var rows=TSRC.map(function(x){return [x[1],v[x[0]]||0,tv[x[0]]||0];}).sort(function(p,q){return q[1]-p[1];});
+  $('tSrc').innerHTML=rows.map(function(r){return '<div class="tr"><span>'+esc(r[0])+'</span><i><b style="width:'+(r[1]?Math.max(3,r[1]*100/max):0)+'%"></b></i><em><b>'+tNum(r[1])+'</b> · '+tPct(r[1],a.n)+'</em></div>';}).join('');
+  var rest=Object.keys(TNAME).filter(function(k){return v[k];}).map(function(k){return TNAME[k]+' '+tNum(v[k]);}),
+      tags=Object.keys(a.s||{}).sort(function(p,q){return a.s[q]-a.s[p];}).slice(0,6).map(function(k){return '?src='+k+' '+tNum(a.s[k]);});
+  $('tMore').textContent=(rest.length?rest.join(' · '):'')+(tags.length?(rest.length?'  |  ':'')+tags.join(' · '):'');
+  $('tNote').textContent='Visits of app.mapkoon.com/v2/ · daily totals only, no cookies or personal data · updated '+new Date(j.at||Date.now()).toLocaleTimeString('en-CA',{timeZone:'America/Montreal',hour:'numeric',minute:'2-digit'});}
+var TR={busy:false};
+function loadTraffic(){if(!S.tok){tEmpty('Connect GitHub in Settings to see the launch traffic.');return Promise.resolve();}
+  if(TR.busy) return Promise.resolve();TR.busy=true;
+  return fetch(SERVER+'/admin/traffic',{headers:{Authorization:'Bearer '+S.tok},cache:'no-store'}).then(function(r){
+    if(r.status===404) throw new Error('The MapKoon server does not count visits yet (deploy worker v21).');
+    return r.json().then(function(j){if(!r.ok||!j.ok) throw new Error(j.why||j.error||('server '+r.status));return j;});})
+  .then(renderTraffic).catch(function(e){tEmpty(e.message||'Traffic unavailable');}).then(function(){TR.busy=false;});}
+$('tRefresh').onclick=loadTraffic;
+setInterval(function(){if(!document.hidden) loadTraffic();},60000);
+
 /* the live badge: now, then every minute while this page is in view */
 setInterval(function(){if(!document.hidden&&!P.poll) pStatus();},60000);
 
@@ -1234,10 +1284,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){hideQr();['
 $('refresh').onclick=function(){S.blobs={};S.hazLoaded=false;load();if(S.tab==='haz'){S.hazLoaded=true;loadHaz();}};
 function conn(on,t){$('conn').classList.toggle('on',on);$('conn').querySelector('span').textContent=t;}
 function load(){show(S.tab);
-  if(!S.tok){conn(false,'GitHub not connected');if(!D) D=freshData();loadData();renderReports();renderBeta();pStatus();return;}
+  if(!S.tok){conn(false,'GitHub not connected');if(!D) D=freshData();loadData();renderReports();renderBeta();pStatus();loadTraffic();return;}
   conn(false,'Loading…');$('rList').innerHTML='<div class="empty glass"><span class="spin"></span></div>';
   loadIssues().then(function(a){S.issues=a;conn(true,'GitHub connected · '+a.length+' issues');loadData();renderReports();renderBeta();}).catch(function(e){conn(false,'GitHub error');$('rList').innerHTML='<div class="empty glass"><b>Couldn\'t load the reports</b>'+esc(e.message)+'</div>';toast(e.message,true);});
-  loadSpots();pStatus();}
+  loadSpots();pStatus();loadTraffic();}
 /* ---------- 1-scan phone sync: the Settings QR opens /admin/#sync=<base64url {t:token,k:key}> ---------- */
 function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4) s+='=';return decodeURIComponent(escape(atob(s)));}
